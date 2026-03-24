@@ -84,6 +84,10 @@ model User {
 
   xp           Int        @default(0)
 
+  referralCode    String?   @unique @map("referral_code") @db.VarChar(20)
+  referrals       Referral[] @relation("ReferrerReferrals")
+  referredBy      Referral[] @relation("ReferredReferrals")
+
   instructedCourses   Course[]             @relation("InstructorCourses")
   applications        Application[]
   progress            UserProgress[]
@@ -167,6 +171,7 @@ model Application {
   enrollments     CourseEnrollment[] @relation("SourceApplication")
   payments        Payment[]
   verificationCodes RegistrationVerificationCode[]
+  referrals       Referral[]
 
   @@index([status])
   @@index([applicantEmail])
@@ -440,4 +445,22 @@ model ForumReply {
   user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("forum_replies")
+}
+
+model Referral {
+  id           BigInt   @id @default(autoincrement())
+  referrerId   BigInt   @map("referrer_id")
+  referredId   BigInt?  @map("referred_id")
+  referredEmail String  @map("referred_email") @db.VarChar(190)
+  applicationId BigInt? @map("application_id")
+  xpAwarded    Boolean  @default(false) @map("xp_awarded")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  referrer    User         @relation("ReferrerReferrals", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred    User?        @relation("ReferredReferrals", fields: [referredId], references: [id], onDelete: SetNull)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([referrerId])
+  @@index([referredEmail])
+  @@map("referrals")
 }

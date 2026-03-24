@@ -15,6 +15,7 @@ const navItems = [
   { href: '/student/live-sessions',  label: 'Canlı Oturumlar', icon: '📡' },
   { href: '/student/badges',         label: 'Rozetler',        icon: '🏆' },
   { href: '/student/leaderboard',    label: 'Liderlik',        icon: '📊' },
+  { href: '/student/referral',       label: 'Referans',        icon: '🔗' },
 ]
 
 export function StudentSidebar({ userName }: { userName: string }) {

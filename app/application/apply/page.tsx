@@ -1,7 +1,13 @@
 import { prisma } from '@/backend/db'
 import { ApplyForm } from './apply-form'
 
-export default async function ApplyPage() {
+export default async function ApplyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ref?: string }>
+}) {
+  const { ref } = await searchParams
+
   const courses = await prisma.course.findMany({
     select: { id: true, title: true, category: true, price: true },
     where: { isPublished: true },
@@ -22,7 +28,7 @@ export default async function ApplyPage() {
         <h1 className="text-2xl font-mono font-bold text-cyber-text mb-2">Başvuru Formu</h1>
         <p className="font-mono text-xs text-cyber-muted">İlgilendiğiniz kursu seçerek başvurunuzu tamamlayın.</p>
       </div>
-      <ApplyForm courses={coursesData} />
+      <ApplyForm courses={coursesData} defaultReferralCode={ref} />
     </div>
   )
 }

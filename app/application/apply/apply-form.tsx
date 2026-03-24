@@ -20,7 +20,7 @@ const BUDGET_OPTIONS = [
   { value: '1000000+', label: '1.000.000+ TRY' },
 ]
 
-export function ApplyForm({ courses }: { courses: Course[] }) {
+export function ApplyForm({ courses, defaultReferralCode }: { courses: Course[]; defaultReferralCode?: string }) {
   const [form, setForm] = useState({
     applicantName: '',
     applicantEmail: '',
@@ -29,6 +29,7 @@ export function ApplyForm({ courses }: { courses: Course[] }) {
     experienceLevel: '',
     budgetRange: '',
     goalText: '',
+    referralCode: defaultReferralCode || '',
   })
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
@@ -112,6 +113,21 @@ export function ApplyForm({ courses }: { courses: Course[] }) {
           rows={5}
           maxLength={4000}
         />
+
+        <div>
+          <label className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest block mb-1">
+            Referans Kodu (opsiyonel)
+          </label>
+          <input
+            name="referralCode"
+            type="text"
+            className="cyber-input w-full"
+            placeholder="EDX-XXXXXX"
+            maxLength={20}
+            value={form.referralCode}
+            onChange={(e) => set('referralCode', e.target.value)}
+          />
+        </div>
 
         <Button type="submit" disabled={loading} className="w-full" size="lg">
           {loading ? 'GÖNDERİLİYOR...' : 'BAŞVURUYU GÖNDER'}

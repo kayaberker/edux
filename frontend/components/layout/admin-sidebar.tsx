@@ -16,6 +16,7 @@ const navItems = [
   { href: '/admin/forum',            label: 'Forum',            icon: '💬' },
   { href: '/admin/live-sessions',    label: 'Canlı Oturumlar',  icon: '📡' },
   { href: '/admin/reports',          label: 'Raporlar',         icon: '▦' },
+  { href: '/admin/referrals',        label: 'Referanslar',      icon: '🔗' },
   { href: '/admin/settings',         label: 'Ayarlar',          icon: '⚙' },
 ]
 
