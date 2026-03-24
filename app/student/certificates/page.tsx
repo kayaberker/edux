@@ -35,6 +35,7 @@ export default async function StudentCertificatesPage() {
                 <Th>Kurs</Th>
                 <Th>Doğrulama Kodu</Th>
                 <Th>Verilme Tarihi</Th>
+                <Th>İndir</Th>
               </tr>
             </thead>
             <tbody>
@@ -51,6 +52,14 @@ export default async function StudentCertificatesPage() {
                   </Td>
                   <Td className="font-mono text-[10px] text-cyber-muted">
                     {new Date(cert.issuedAt).toLocaleDateString('tr-TR')}
+                  </Td>
+                  <Td>
+                    <a
+                      href={`/api/student/certificates/${cert.id.toString()}/pdf`}
+                      className="font-mono text-[10px] text-cyber-green hover:text-cyber-bg hover:bg-cyber-green border border-cyber-green px-2 py-1 transition-colors"
+                    >
+                      PDF İndir
+                    </a>
                   </Td>
                 </tr>
               ))}
