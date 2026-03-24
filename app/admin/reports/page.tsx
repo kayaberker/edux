@@ -30,9 +30,25 @@ export default async function AdminReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest mb-1">// RAPORLAR</div>
-        <h1 className="text-xl font-mono font-bold text-cyber-text">Raporlar</h1>
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest mb-1">// RAPORLAR</div>
+          <h1 className="text-xl font-mono font-bold text-cyber-text">Raporlar</h1>
+        </div>
+        <div className="flex gap-2">
+          <a href="/api/admin/export?type=applications"
+             className="font-mono text-[10px] text-cyber-green border border-cyber-green/40 px-3 py-1.5 hover:bg-cyber-green/10 transition-colors uppercase tracking-widest">
+            ↓ Başvurular CSV
+          </a>
+          <a href="/api/admin/export?type=payments"
+             className="font-mono text-[10px] text-cyber-blue border border-cyber-blue/40 px-3 py-1.5 hover:bg-cyber-blue/10 transition-colors uppercase tracking-widest">
+            ↓ Ödemeler CSV
+          </a>
+          <a href="/api/admin/export?type=users"
+             className="font-mono text-[10px] text-cyber-muted border border-cyber-border px-3 py-1.5 hover:bg-cyber-card transition-colors uppercase tracking-widest">
+            ↓ Kullanıcılar CSV
+          </a>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

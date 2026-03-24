@@ -12,9 +12,15 @@ export default async function AdminApplicationsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest mb-1">// BAŞVURU YÖNETİMİ</div>
-        <h1 className="text-xl font-mono font-bold text-cyber-text">Başvurular</h1>
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest mb-1">// BAŞVURU YÖNETİMİ</div>
+          <h1 className="text-xl font-mono font-bold text-cyber-text">Başvurular</h1>
+        </div>
+        <a href="/api/admin/export?type=applications"
+           className="font-mono text-[10px] text-cyber-green border border-cyber-green/40 px-3 py-1.5 hover:bg-cyber-green/10 transition-colors uppercase tracking-widest">
+          ↓ CSV İndir
+        </a>
       </div>
       <Card>
         <Table>

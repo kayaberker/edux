@@ -1,0 +1,59 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: edux_postgres_prod
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-edux}
+      POSTGRES_USER: ${POSTGRES_USER:-edux}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-edux} -d ${POSTGRES_DB:-edux}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - edux_net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: edux_app
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-edux}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-edux}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?NEXTAUTH_SECRET is required}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:?NEXTAUTH_URL is required}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-EDU-X Academy}
+      MAIL_FROM_EMAIL: ${MAIL_FROM_EMAIL:-no-reply@edux.com}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_SECURE: ${SMTP_SECURE:-ssl}
+      BANK_NAME: ${BANK_NAME:-Halkbank}
+      BANK_IBAN: ${BANK_IBAN:-}
+      NEXT_PUBLIC_BASE_URL: ${NEXTAUTH_URL}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/storage/uploads
+      - logs:/app/storage/logs
+    networks:
+      - edux_net
+
+volumes:
+  pgdata_prod:
+  uploads:
+  logs:
+
+networks:
+  edux_net:
+    driver: bridge

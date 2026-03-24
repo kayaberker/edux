@@ -98,8 +98,8 @@ export function ApplyForm({ courses, defaultReferralCode }: { courses: Course[];
 
         <Input label="Deneyim Seviyesi" value={form.experienceLevel} onChange={(e) => set('experienceLevel', e.target.value)} placeholder="Orta seviye, Başlangıç, vb." />
 
-        <Select label="Butce Araliginiz" value={form.budgetRange} onChange={(e) => set('budgetRange', e.target.value)}>
-          <option value="">Seciniz</option>
+        <Select label="Bütçe Aralığınız" value={form.budgetRange} onChange={(e) => set('budgetRange', e.target.value)}>
+          <option value="">Seçiniz</option>
           {BUDGET_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}

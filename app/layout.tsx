@@ -1,14 +1,45 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 import { auth } from '@/backend/auth'
 import Link from 'next/link'
 import Image from 'next/image'
 import { signOut } from '@/backend/auth'
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://edux.com'
+
 export const metadata: Metadata = {
-  title: 'EDU-X Academy',
-  description: 'VR, AI ve Ileri Kodlama ile kariyerinizi gelistirin.',
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: 'EDU-X Academy — VR, AI ve İleri Kodlama Eğitimleri',
+    template: '%s | EDU-X Academy',
+  },
+  description: 'Türkiye\'nin en seçici dijital eğitim platformu. VR Career Track, AI Business Systems ve Elite Coding Lab ile kariyerinizde seviye atlayın.',
+  keywords: ['VR eğitim', 'AI kursu', 'kodlama bootcamp', 'online eğitim', 'Unity', 'LangChain', 'TypeScript', 'EDU-X'],
+  authors: [{ name: 'EDU-X Academy' }],
+  creator: 'EDU-X Academy',
+  publisher: 'EDU-X Academy',
   manifest: '/manifest.json',
+  openGraph: {
+    type: 'website',
+    locale: 'tr_TR',
+    url: BASE_URL,
+    siteName: 'EDU-X Academy',
+    title: 'EDU-X Academy — VR, AI ve İleri Kodlama Eğitimleri',
+    description: 'Seçici başvuru, küçük kohortlar, proje bazlı öğrenme. VR, AI ve ileri yazılım mühendisliğinde üç kariyer track.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'EDU-X Academy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EDU-X Academy — VR, AI ve İleri Kodlama',
+    description: 'Seçici başvuru, küçük kohortlar, proje bazlı öğrenme.',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -39,9 +70,8 @@ export default async function RootLayout({
       <body>
         <nav className="border-b border-cyber-border bg-cyber-bg-2/90 backdrop-blur-sm sticky top-0 z-50">
           <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <Image src="/logo-edux.svg" alt="EDU-X" width={32} height={32} />
-              <span className="font-mono font-bold text-cyber-green text-sm tracking-widest">EDU-X</span>
+            <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
+              <Image src="/logo-edux.svg" alt="EDU-X Academy" width={135} height={36} priority />
             </Link>
 
             <div className="flex items-center gap-4">
@@ -81,6 +111,7 @@ export default async function RootLayout({
         <main className="min-h-[calc(100vh-56px)]">
           {children}
         </main>
+        <Analytics />
       </body>
     </html>
   )

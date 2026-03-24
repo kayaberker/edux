@@ -11,7 +11,7 @@ export default async function StudentDashboardPage() {
 
   const userId = BigInt(session.user.id)
 
-  const [enrollments, paymentRequests] = await Promise.all([
+  const [enrollments, paymentRequests, user] = await Promise.all([
     prisma.courseEnrollment.findMany({
       where: { userId },
       include: { course: { select: { id: true, title: true, category: true } } },
@@ -27,7 +27,21 @@ export default async function StudentDashboardPage() {
       orderBy: { createdAt: 'desc' },
       take: 8,
     }),
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        xp: true,
+        _count: { select: { applications: true, certificates: true } },
+      },
+    }),
   ])
+
+  const stats = [
+    { label: 'Kayıtlı Kurs',  value: enrollments.length,              color: 'text-cyber-green',  border: 'border-cyber-green/20' },
+    { label: 'Başvuru',        value: user?._count.applications ?? 0,  color: 'text-cyber-blue',   border: 'border-cyber-blue/20'  },
+    { label: 'Sertifika',      value: user?._count.certificates ?? 0,  color: 'text-cyber-pink',   border: 'border-cyber-pink/20'  },
+    { label: 'XP',             value: user?.xp ?? 0,                   color: 'text-cyber-yellow', border: 'border-cyber-yellow/20' },
+  ]
 
   return (
     <div className="space-y-6">
@@ -36,6 +50,16 @@ export default async function StudentDashboardPage() {
         <h1 className="text-xl font-mono font-bold text-cyber-text">
           Merhaba, <span className="text-cyber-green">{session.user.name}</span>
         </h1>
+      </div>
+
+      {/* Stats row */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {stats.map((s) => (
+          <div key={s.label} className={`cyber-card p-4 border ${s.border} flex flex-col gap-1`}>
+            <span className="font-mono text-[10px] text-cyber-muted uppercase tracking-widest">{s.label}</span>
+            <span className={`font-mono text-2xl font-bold ${s.color}`}>{s.value}</span>
+          </div>
+        ))}
       </div>
 
       {/* Enrolled courses */}

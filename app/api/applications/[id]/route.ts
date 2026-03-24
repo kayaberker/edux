@@ -25,18 +25,18 @@ export async function PATCH(
   const applicationId = BigInt(id)
 
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ error: 'Gecersiz istek' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'Geçersiz istek' }, { status: 400 })
 
   const parsed = patchSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json({ error: 'Gecersiz veri' }, { status: 422 })
+    return NextResponse.json({ error: 'Geçersiz veri' }, { status: 422 })
   }
 
   const application = await prisma.application.findUnique({
     where: { id: applicationId },
     include: { course: true },
   })
-  if (!application) return NextResponse.json({ error: 'Bulunamadi' }, { status: 404 })
+  if (!application) return NextResponse.json({ error: 'Başvuru bulunamadı' }, { status: 404 })
 
   await prisma.application.update({
     where: { id: applicationId },

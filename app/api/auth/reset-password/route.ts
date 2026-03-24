@@ -2,7 +2,8 @@ import { prisma } from '@/backend/db'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { randomBytes, createHash } from 'crypto'
-import nodemailer from 'nodemailer'
+import { sendPasswordResetEmail } from '@/backend/modules/mailer/mailer.service'
+import { checkRateLimit, getClientIp } from '@/backend/modules/security/rate-limit'
 
 const schema = z.object({ email: z.string().email() })
 
@@ -10,37 +11,18 @@ function hashToken(token: string): string {
   return createHash('sha256').update(token).digest('hex')
 }
 
-async function sendResetEmail(to: string, name: string, token: string, origin: string) {
-  const resetUrl = `${origin}/reset-password/confirm?token=${token}`
-  const from = `${process.env.MAIL_FROM_NAME || 'EDU-X'} <${process.env.MAIL_FROM_EMAIL || 'no-reply@edux.local'}>`
-  const subject = 'EDU-X Şifre Sıfırlama'
-  const text = `Merhaba ${name},\n\nAşağıdaki linke tıklayarak şifrenizi sıfırlayabilirsiniz:\n${resetUrl}\n\nBu link 24 saat geçerlidir.\nLinki siz talep etmediyseniz bu e-postayı görmezden gelin.\n\nEDU-X Ekibi`
-
-  const host = process.env.SMTP_HOST
-  const user = process.env.SMTP_USER
-  const pass = process.env.SMTP_PASS
-  const port = parseInt(process.env.SMTP_PORT || '465')
-  const secure = (process.env.SMTP_SECURE || 'ssl') === 'ssl'
-
-  try {
-    const transporter = host && user && pass
-      ? nodemailer.createTransport({ host, port, secure, auth: { user, pass } })
-      : nodemailer.createTransport({ sendmail: true })
-    await transporter.sendMail({ from, to, subject, text })
-  } catch {
-    // Log fallback
-    const fs = await import('fs')
-    const path = await import('path')
-    const logDir = path.join(process.cwd(), 'storage', 'logs')
-    fs.mkdirSync(logDir, { recursive: true })
-    fs.appendFileSync(path.join(logDir, 'mail_fallback.log'),
-      `[${new Date().toISOString()}] RESET LINK: ${resetUrl}\n`)
-  }
-}
-
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req)
+  const rl = checkRateLimit(ip, 'reset-password', { windowMs: 15 * 60 * 1000, max: 3 })
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: 'Çok fazla deneme. 15 dakika sonra tekrar deneyin.' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
+    )
+  }
+
   const parsed = schema.safeParse(await req.json())
-  if (!parsed.success) return NextResponse.json({ ok: true }) // Always 200
+  if (!parsed.success) return NextResponse.json({ ok: true })
 
   const { email } = parsed.data
   const user = await prisma.user.findUnique({ where: { email } })
@@ -48,14 +30,16 @@ export async function POST(req: NextRequest) {
   if (user) {
     const token = randomBytes(32).toString('hex')
     const tokenHash = hashToken(token)
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
 
     await prisma.passwordResetToken.create({
       data: { userId: user.id, tokenHash, expiresAt },
     })
 
-    const origin = req.headers.get('origin') || 'http://localhost:3000'
-    await sendResetEmail(email, user.name, token, origin)
+    const origin = req.headers.get('origin') || process.env.NEXTAUTH_URL || 'http://localhost:3000'
+    const resetUrl = `${origin}/reset-password/confirm?token=${token}`
+
+    await sendPasswordResetEmail({ to: email, name: user.name, resetUrl })
   }
 
   return NextResponse.json({ ok: true })

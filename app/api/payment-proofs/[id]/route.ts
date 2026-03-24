@@ -19,10 +19,10 @@ export async function PATCH(
 
   const { id } = await params
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ error: 'Gecersiz istek' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'Geçersiz istek' }, { status: 400 })
 
   const parsed = decisionSchema.safeParse(body)
-  if (!parsed.success) return NextResponse.json({ error: 'Gecersiz karar' }, { status: 422 })
+  if (!parsed.success) return NextResponse.json({ error: 'Geçersiz karar' }, { status: 422 })
 
   const proofId = BigInt(id)
   const adminId = BigInt(session.user.id)
@@ -38,7 +38,7 @@ export async function PATCH(
     },
   })
 
-  if (!proof) return NextResponse.json({ error: 'Bulunamadi' }, { status: 404 })
+  if (!proof) return NextResponse.json({ error: 'Dekont bulunamadı' }, { status: 404 })
 
   // Transaction ile guncelle
   await prisma.$transaction(async (tx) => {

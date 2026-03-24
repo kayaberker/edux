@@ -1,10 +1,9 @@
 import Link from 'next/link'
-import { ChatWidget } from '@/frontend/components/chat-widget'
-import { OwlMascot } from '@/frontend/components/owl-mascot'
 
 const tracks = [
   {
     key: 'VR',
+    href: '/tracks/vr',
     title: 'VR Career Track',
     subtitle: 'Immersive Product Development',
     desc: 'Unity, Unreal ve WebXR ile metaverse ve kurumsal VR ürünleri geliştirin. Sektörün aradığı uzman olun.',
@@ -14,6 +13,7 @@ const tracks = [
   },
   {
     key: 'AI',
+    href: '/tracks/ai',
     title: 'AI Business Systems',
     subtitle: 'Otomasyon & AI Entegrasyonu',
     desc: 'LLM, RAG ve AI pipeline mimarileriyle iş süreçlerini dönüştürün. Gerçek değer yaratın.',
@@ -23,6 +23,7 @@ const tracks = [
   },
   {
     key: 'CODE',
+    href: '/tracks/code',
     title: 'Elite Coding Lab',
     subtitle: 'Advanced Architecture & Production',
     desc: 'Distributed systems, performance engineering ve production-grade kod yazım pratiğiyle zirveye çıkın.',
@@ -79,14 +80,20 @@ export default function HomePage() {
           {tracks.map((track) => (
             <div
               key={track.key}
-              className={`cyber-card p-5 transition-all duration-300 ${track.border} ${track.glow}`}
+              className={`cyber-card p-5 transition-all duration-300 flex flex-col ${track.border} ${track.glow}`}
             >
-              <span className={`font-mono text-[10px] uppercase tracking-widest border px-2 py-0.5 ${track.color} border-current opacity-70`}>
+              <span className={`font-mono text-[10px] uppercase tracking-widest border px-2 py-0.5 ${track.color} border-current opacity-70 self-start`}>
                 {track.key}
               </span>
               <h2 className={`font-mono text-sm font-bold mt-3 mb-1 ${track.color}`}>{track.title}</h2>
               <p className="font-mono text-[10px] text-cyber-green/60 mb-2">{track.subtitle}</p>
-              <p className="font-mono text-[10px] text-cyber-muted leading-relaxed">{track.desc}</p>
+              <p className="font-mono text-[10px] text-cyber-muted leading-relaxed flex-1">{track.desc}</p>
+              <Link
+                href={track.href}
+                className={`mt-4 font-mono text-[10px] border px-3 py-1.5 self-start transition-colors ${track.color} border-current opacity-70 hover:opacity-100`}
+              >
+                Detayları Gör →
+              </Link>
             </div>
           ))}
         </div>
@@ -110,9 +117,6 @@ export default function HomePage() {
           </div>
         </div>
       </div>
-
-      <OwlMascot />
-      <ChatWidget />
     </>
   )
 }

@@ -2,7 +2,6 @@ import { auth } from '@/backend/auth'
 import { prisma } from '@/backend/db'
 import { canAccessCourse } from '@/backend/modules/ai/ai.service'
 import { redirect, notFound } from 'next/navigation'
-import { AiMentor } from '@/frontend/components/ai-mentor'
 import { LessonProgress } from './lesson-progress'
 
 export default async function CoursePage({
@@ -98,7 +97,6 @@ export default async function CoursePage({
         ))}
       </div>
 
-      <AiMentor courseId={courseId} />
     </div>
   )
 }

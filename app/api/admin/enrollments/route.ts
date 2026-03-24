@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ error: 'Gecersiz istek' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'Geçersiz istek' }, { status: 400 })
 
   const { userId, courseId, accessStatus } = body
   if (!userId || !courseId) {

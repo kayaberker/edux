@@ -14,7 +14,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await auth()
   if (!session || session.user.role !== 'ADMIN') {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    return NextResponse.json({ error: 'Yetkisiz' }, { status: 403 })
   }
   const body = await req.json()
   const { title, description, courseId, hostName, meetingUrl, scheduledAt, durationMin, isPublished } = body

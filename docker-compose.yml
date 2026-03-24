@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: edux_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: edux
+      POSTGRES_USER: edux
+      POSTGRES_PASSWORD: edux_secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

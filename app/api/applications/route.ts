@@ -32,7 +32,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await auth()
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ error: 'Gecersiz istek' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'Geçersiz istek' }, { status: 400 })
 
   const parsed = applySchema.safeParse({
     applicantName: sanitizeText(body.applicantName, 120),
@@ -46,11 +46,11 @@ export async function POST(req: NextRequest) {
   })
 
   if (!parsed.success) {
-    return NextResponse.json({ error: 'Gecersiz veri', details: parsed.error.flatten() }, { status: 422 })
+    return NextResponse.json({ error: 'Geçersiz veri', details: parsed.error.flatten() }, { status: 422 })
   }
 
   const course = await prisma.course.findUnique({ where: { id: parsed.data.courseId } })
-  if (!course) return NextResponse.json({ error: 'Kurs bulunamadi' }, { status: 404 })
+  if (!course) return NextResponse.json({ error: 'Kurs bulunamadı' }, { status: 404 })
 
   const application = await prisma.application.create({
     data: {

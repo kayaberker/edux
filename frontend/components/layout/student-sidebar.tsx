@@ -18,7 +18,7 @@ const navItems = [
   { href: '/student/referral',       label: 'Referans',        icon: '🔗' },
 ]
 
-export function StudentSidebar({ userName }: { userName: string }) {
+export function StudentSidebar({ userName, unreadNotifications = 0 }: { userName: string; unreadNotifications?: number }) {
   const pathname = usePathname()
 
   return (
@@ -39,6 +39,7 @@ export function StudentSidebar({ userName }: { userName: string }) {
       <nav className="flex-1 overflow-y-auto py-3">
         {navItems.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + '/')
+          const isNotifications = item.href === '/student/notifications'
           return (
             <Link
               key={item.href}
@@ -50,7 +51,12 @@ export function StudentSidebar({ userName }: { userName: string }) {
                 }`}
             >
               <span className="text-[10px]">{item.icon}</span>
-              {item.label}
+              <span className="flex-1">{item.label}</span>
+              {isNotifications && unreadNotifications > 0 && (
+                <span className="font-mono text-[9px] bg-cyber-green text-cyber-bg px-1.5 py-0.5 rounded-full leading-none">
+                  {unreadNotifications > 99 ? '99+' : unreadNotifications}
+                </span>
+              )}
             </Link>
           )
         })}

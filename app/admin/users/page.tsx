@@ -41,13 +41,19 @@ export default async function AdminUsersPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest mb-1">
-          // KULLANICI YÖNETİMİ
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest mb-1">
+            // KULLANICI YÖNETİMİ
+          </div>
+          <h1 className="text-xl font-mono font-bold text-cyber-text">
+            Kullanıcılar
+          </h1>
         </div>
-        <h1 className="text-xl font-mono font-bold text-cyber-text">
-          Kullanıcılar
-        </h1>
+        <a href="/api/admin/export?type=users"
+           className="font-mono text-[10px] text-cyber-muted border border-cyber-border px-3 py-1.5 hover:bg-cyber-card transition-colors uppercase tracking-widest">
+          ↓ CSV İndir
+        </a>
       </div>
 
       <div className="cyber-section-title">

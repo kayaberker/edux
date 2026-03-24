@@ -12,6 +12,7 @@ export default async function StudentProfilePage() {
     select: {
       id: true, name: true, email: true, phone: true,
       role: true, isEmailVerified: true, createdAt: true, lastLoginAt: true,
+      xp: true,
       _count: { select: { enrollments: true, applications: true, certificates: true } },
     },
   })
@@ -31,6 +32,16 @@ export default async function StudentProfilePage() {
           <div className="cyber-section-title">Hesap Bilgileri</div>
           <Card>
             <div className="space-y-4">
+              {/* Avatar + name row */}
+              <div className="flex items-center gap-4 pb-2 border-b border-cyber-border">
+                <div className="w-12 h-12 rounded-full bg-cyber-green/20 border border-cyber-green/40 flex items-center justify-center font-mono text-sm font-bold text-cyber-green flex-shrink-0">
+                  {user.name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase()}
+                </div>
+                <div>
+                  <div className="font-mono text-sm font-bold text-cyber-text">{user.name}</div>
+                  <div className="font-mono text-[10px] text-cyber-muted mt-0.5">{user.email}</div>
+                </div>
+              </div>
               <div>
                 <div className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest mb-1">Ad Soyad</div>
                 <div className="font-mono text-sm text-cyber-text">{user.name}</div>
@@ -76,7 +87,8 @@ export default async function StudentProfilePage() {
             {[
               { label: 'Kayıtlı Kurs',  value: user._count.enrollments,   color: 'text-cyber-green' },
               { label: 'Başvuru',        value: user._count.applications,  color: 'text-cyber-blue' },
-              { label: 'Sertifika',      value: user._count.certificates,  color: 'text-cyber-yellow' },
+              { label: 'Sertifika',      value: user._count.certificates,  color: 'text-cyber-pink' },
+              { label: 'XP',             value: user.xp,                   color: 'text-cyber-yellow' },
             ].map(stat => (
               <div key={stat.label} className="cyber-card p-4 flex items-center justify-between">
                 <span className="font-mono text-xs text-cyber-muted">{stat.label}</span>

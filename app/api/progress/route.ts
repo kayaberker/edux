@@ -12,13 +12,13 @@ const progressSchema = z.object({
 
 export async function POST(req: NextRequest) {
   const session = await auth()
-  if (!session) return NextResponse.json({ error: 'Giris gerekli' }, { status: 401 })
+  if (!session) return NextResponse.json({ error: 'Giriş gerekli' }, { status: 401 })
 
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ error: 'Gecersiz istek' }, { status: 400 })
+  if (!body) return NextResponse.json({ error: 'Geçersiz istek' }, { status: 400 })
 
   const parsed = progressSchema.safeParse(body)
-  if (!parsed.success) return NextResponse.json({ error: 'Gecersiz veri' }, { status: 422 })
+  if (!parsed.success) return NextResponse.json({ error: 'Geçersiz veri' }, { status: 422 })
 
   const userId = BigInt(session.user.id)
   const { lessonId, isCompleted } = parsed.data
@@ -29,10 +29,10 @@ export async function POST(req: NextRequest) {
     select: { courseId: true },
   })
 
-  if (!lesson) return NextResponse.json({ error: 'Ders bulunamadi' }, { status: 404 })
+  if (!lesson) return NextResponse.json({ error: 'Ders bulunamadı' }, { status: 404 })
 
   const hasAccess = await canAccessCourse(userId, lesson.courseId)
-  if (!hasAccess) return NextResponse.json({ error: 'Erisim izni yok' }, { status: 403 })
+  if (!hasAccess) return NextResponse.json({ error: 'Erişim izni yok' }, { status: 403 })
 
   // Check existing progress to detect incomplete → complete transition
   const existing = await prisma.userProgress.findUnique({

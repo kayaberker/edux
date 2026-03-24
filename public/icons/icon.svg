@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0a0a0f"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="200" font-weight="bold" fill="#00ff9d">X</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Dark background -->
+  <rect width="512" height="512" fill="#0a0a0f"/>
+
+  <!-- Hexagon — flat-top, center (256,256), radius 200 -->
+  <polygon
+    points="456,256 356,429 156,429 56,256 156,83 356,83"
+    fill="none"
+    stroke="#00ff9d"
+    stroke-width="10"
+    stroke-linejoin="round"
+    opacity="0.85"
+  />
+
+  <!-- Vertex circuit nodes -->
+  <circle cx="456" cy="256" r="14" fill="#00ff9d"/>
+  <circle cx="356" cy="429" r="14" fill="#00ff9d"/>
+  <circle cx="156" cy="429" r="14" fill="#00ff9d"/>
+  <circle cx="56"  cy="256" r="14" fill="#00ff9d"/>
+  <circle cx="156" cy="83"  r="14" fill="#00ff9d"/>
+  <circle cx="356" cy="83"  r="14" fill="#00ff9d"/>
+
+  <!-- Inner E — circuit trace style -->
+  <line x1="158" y1="148" x2="158" y2="364" stroke="#00ff9d" stroke-width="16" stroke-linecap="round"/>
+  <line x1="158" y1="148" x2="354" y2="148" stroke="#00ff9d" stroke-width="16" stroke-linecap="round"/>
+  <line x1="158" y1="256" x2="308" y2="256" stroke="#00ff9d" stroke-width="16" stroke-linecap="round"/>
+  <line x1="158" y1="364" x2="354" y2="364" stroke="#00ff9d" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Bar endpoint nodes -->
+  <circle cx="354" cy="148" r="18" fill="#00ff9d"/>
+  <circle cx="308" cy="256" r="18" fill="#00ff9d"/>
+  <circle cx="354" cy="364" r="18" fill="#00ff9d"/>
+  <circle cx="158" cy="256" r="12" fill="#00ff9d" opacity="0.5"/>
+
+  <!-- Connector traces from hexagon vertices to E bars -->
+  <line x1="356" y1="83"  x2="354" y2="148" stroke="#00ff9d" stroke-width="4" opacity="0.35"/>
+  <line x1="356" y1="429" x2="354" y2="364" stroke="#00ff9d" stroke-width="4" opacity="0.35"/>
+  <line x1="456" y1="256" x2="308" y2="256" stroke="#00ff9d" stroke-width="4" opacity="0.2"/>
+</svg>
