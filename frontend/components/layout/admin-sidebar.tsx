@@ -13,6 +13,7 @@ const navItems = [
   { href: '/admin/users',            label: 'Kullanıcılar',     icon: '○' },
   { href: '/admin/certificates',     label: 'Sertifikalar',     icon: '✦' },
   { href: '/admin/announcements',    label: 'Duyurular',        icon: '◈' },
+  { href: '/admin/forum',            label: 'Forum',            icon: '💬' },
   { href: '/admin/reports',          label: 'Raporlar',         icon: '▦' },
   { href: '/admin/settings',         label: 'Ayarlar',          icon: '⚙' },
 ]

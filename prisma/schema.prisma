@@ -95,6 +95,8 @@ model User {
   passwordResetTokens PasswordResetToken[]
   settingUpdates      Setting[]            @relation("SettingUpdates")
   badges              UserBadge[]
+  forumPosts          ForumPost[]
+  forumReplies        ForumReply[]
 
   @@map("users")
 }
@@ -121,6 +123,7 @@ model Course {
   enrollments   CourseEnrollment[]
   certificates  Certificate[]
   announcements Announcement[]
+  forumPosts    ForumPost[]
 
   @@map("courses")
 }
@@ -382,4 +385,39 @@ model UserBadge {
 
   @@unique([userId, badgeId])
   @@map("user_badges")
+}
+
+model ForumPost {
+  id        BigInt       @id @default(autoincrement())
+  userId    BigInt       @map("user_id")
+  courseId  BigInt?      @map("course_id")
+  title     String       @db.VarChar(255)
+  body      String       @db.Text
+  isPinned  Boolean      @default(false) @map("is_pinned")
+  isLocked  Boolean      @default(false) @map("is_locked")
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course  Course?      @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  replies ForumReply[]
+
+  @@index([courseId])
+  @@index([isPinned])
+  @@map("forum_posts")
+}
+
+model ForumReply {
+  id        BigInt   @id @default(autoincrement())
+  postId    BigInt   @map("post_id")
+  userId    BigInt   @map("user_id")
+  body      String   @db.Text
+  isAnswer  Boolean  @default(false) @map("is_answer")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  post ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("forum_replies")
 }
