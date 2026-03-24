@@ -12,6 +12,7 @@ const navItems = [
   { href: '/student/notifications',  label: 'Bildirimler',     icon: '◉' },
   { href: '/student/profile',        label: 'Profilim',        icon: '○' },
   { href: '/student/forum',          label: 'Forum',           icon: '💬' },
+  { href: '/student/live-sessions',  label: 'Canlı Oturumlar', icon: '📡' },
   { href: '/student/badges',         label: 'Rozetler',        icon: '🏆' },
   { href: '/student/leaderboard',    label: 'Liderlik',        icon: '📊' },
 ]

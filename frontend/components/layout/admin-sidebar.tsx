@@ -14,6 +14,7 @@ const navItems = [
   { href: '/admin/certificates',     label: 'Sertifikalar',     icon: '✦' },
   { href: '/admin/announcements',    label: 'Duyurular',        icon: '◈' },
   { href: '/admin/forum',            label: 'Forum',            icon: '💬' },
+  { href: '/admin/live-sessions',    label: 'Canlı Oturumlar',  icon: '📡' },
   { href: '/admin/reports',          label: 'Raporlar',         icon: '▦' },
   { href: '/admin/settings',         label: 'Ayarlar',          icon: '⚙' },
 ]

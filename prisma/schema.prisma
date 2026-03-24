@@ -124,6 +124,7 @@ model Course {
   certificates  Certificate[]
   announcements Announcement[]
   forumPosts    ForumPost[]
+  liveSessions  LiveSession[]
 
   @@map("courses")
 }
@@ -405,6 +406,25 @@ model ForumPost {
   @@index([courseId])
   @@index([isPinned])
   @@map("forum_posts")
+}
+
+model LiveSession {
+  id          BigInt    @id @default(autoincrement())
+  title       String    @db.VarChar(255)
+  description String?   @db.Text
+  courseId    BigInt?   @map("course_id")
+  hostName    String    @map("host_name") @db.VarChar(120)
+  meetingUrl  String    @map("meeting_url") @db.VarChar(500)
+  scheduledAt DateTime  @map("scheduled_at")
+  durationMin Int       @default(60) @map("duration_min")
+  isPublished Boolean   @default(false) @map("is_published")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+
+  @@index([scheduledAt])
+  @@map("live_sessions")
 }
 
 model ForumReply {
