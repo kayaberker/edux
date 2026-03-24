@@ -28,7 +28,13 @@ export default async function AdminPaymentProofsPage() {
             <Th>Başvuran</Th><Th>Referans</Th><Th>Yüklenme</Th><Th>Durum</Th><Th>İndir</Th><Th>İşlem</Th>
           </tr></thead>
           <tbody>
-            {proofs.map((proof) => (
+            {proofs.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="text-center py-8 font-mono text-xs text-cyber-muted">
+                  Henüz dekont yok.
+                </td>
+              </tr>
+            ) : proofs.map((proof) => (
               <tr key={proof.id.toString()}>
                 <Td>
                   <div className="font-mono text-xs text-cyber-text">{proof.paymentRequest.application.applicantName}</div>

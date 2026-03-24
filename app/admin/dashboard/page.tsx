@@ -5,7 +5,7 @@ import { Badge } from '@/frontend/components/ui/badge'
 import Link from 'next/link'
 
 export default async function AdminDashboardPage() {
-  const [appStats, payStats, enrollCount, userCount, recentApps] = await Promise.all([
+  const [appStats, payStats, enrollCount, userCount, recentApps, pendingProofCount] = await Promise.all([
     prisma.application.groupBy({ by: ['status'], _count: true }),
     prisma.paymentRequest.groupBy({ by: ['status'], _count: true }),
     prisma.courseEnrollment.count({ where: { accessStatus: 'ACTIVE' } }),
@@ -15,6 +15,7 @@ export default async function AdminDashboardPage() {
       orderBy: { createdAt: 'desc' },
       include: { course: { select: { title: true } } },
     }),
+    prisma.paymentProof.count({ where: { status: 'PENDING' } }),
   ])
 
   const aMap = Object.fromEntries(appStats.map(s => [s.status, s._count]))
@@ -44,7 +45,7 @@ export default async function AdminDashboardPage() {
           <div className="space-y-2">
             {[
               { href: '/admin/applications',     label: 'Başvuruları İncele',   badge: aMap['PENDING'] ?? 0 },
-              { href: '/admin/payment-proofs',   label: 'Dekontları İncele',    badge: 0 },
+              { href: '/admin/payment-proofs',   label: 'Dekontları İncele',    badge: pendingProofCount },
               { href: '/admin/payment-requests', label: 'Ödeme Talebi Gönder', badge: 0 },
               { href: '/admin/courses',          label: 'Kurs Yönetimi',        badge: 0 },
               { href: '/admin/users',            label: 'Kullanıcılar',         badge: 0 },

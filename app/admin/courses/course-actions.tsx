@@ -18,6 +18,7 @@ interface CourseActionsProps {
     level?: string | null
     maxStudents?: number | null
     duration?: number | null
+    isPublished: boolean
   }
 }
 

@@ -22,7 +22,13 @@ export default async function AdminApplicationsPage() {
             <Th>Ad Soyad</Th><Th>E-posta</Th><Th>Kurs</Th><Th>Tarih</Th><Th>Durum</Th><Th>İşlem</Th>
           </tr></thead>
           <tbody>
-            {applications.map((app) => (
+            {applications.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="text-center py-8 font-mono text-xs text-cyber-muted">
+                  Henüz başvuru yok.
+                </td>
+              </tr>
+            ) : applications.map((app) => (
               <tr key={app.id.toString()}>
                 <Td className="font-mono text-xs text-cyber-text">{app.applicantName}</Td>
                 <Td className="font-mono text-xs text-cyber-muted">{app.applicantEmail}</Td>

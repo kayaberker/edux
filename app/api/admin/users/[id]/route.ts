@@ -42,3 +42,29 @@ export async function PATCH(
     return NextResponse.json({ error: 'Kullanıcı bulunamadı' }, { status: 404 })
   }
 }
+
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const session = await auth()
+  if (!session || session.user.role !== 'ADMIN') {
+    return NextResponse.json({ error: 'Yetkisiz' }, { status: 401 })
+  }
+
+  const { id } = await params
+
+  if (id === session.user.id) {
+    return NextResponse.json(
+      { error: 'Kendinizi silemezsiniz' },
+      { status: 400 }
+    )
+  }
+
+  try {
+    await prisma.user.delete({ where: { id: BigInt(id) } })
+    return NextResponse.json({ ok: true })
+  } catch {
+    return NextResponse.json({ error: 'Kullanıcı bulunamadı veya silinemedi' }, { status: 404 })
+  }
+}

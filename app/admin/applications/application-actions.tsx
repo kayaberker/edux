@@ -16,6 +16,8 @@ export function ApplicationActions({ id, currentStatus, notes: initialNotes }: P
   const [loading, setLoading] = useState(false)
   const [open, setOpen] = useState(false)
 
+  const [pendingStatus, setPendingStatus] = useState<string | null>(null)
+
   async function update(status: string) {
     setLoading(true)
     await fetch(`/api/applications/${id}`, {
@@ -25,6 +27,7 @@ export function ApplicationActions({ id, currentStatus, notes: initialNotes }: P
     })
     setLoading(false)
     setOpen(false)
+    setPendingStatus(null)
     router.refresh()
   }
 
@@ -32,21 +35,14 @@ export function ApplicationActions({ id, currentStatus, notes: initialNotes }: P
     return <span className="font-mono text-[10px] text-cyber-muted">İşlem yapıldı</span>
   }
 
-  return (
-    <div className="flex flex-col gap-2">
-      {open && (
-        <textarea
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Admin notu (opsiyonel)"
-          rows={2}
-          className="cyber-input text-xs w-full"
-        />
-      )}
+  // Step 1: choose action → show note textarea
+  // Step 2: confirm with note → send request
+  if (!open) {
+    return (
       <div className="flex gap-2">
         <Button
           size="sm"
-          onClick={() => { setOpen(true); update('APPROVED') }}
+          onClick={() => { setPendingStatus('APPROVED'); setOpen(true) }}
           disabled={loading}
           className="text-xs"
         >
@@ -55,17 +51,44 @@ export function ApplicationActions({ id, currentStatus, notes: initialNotes }: P
         <Button
           variant="danger"
           size="sm"
-          onClick={() => { setOpen(true); update('REJECTED') }}
+          onClick={() => { setPendingStatus('REJECTED'); setOpen(true) }}
           disabled={loading}
           className="text-xs"
         >
           Reddet
         </Button>
-        {!open && (
-          <Button variant="secondary" size="sm" onClick={() => setOpen(true)} className="text-xs">
-            Not Ekle
-          </Button>
-        )}
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-2 min-w-[200px]">
+      <textarea
+        value={notes}
+        onChange={(e) => setNotes(e.target.value)}
+        placeholder="Admin notu (opsiyonel)"
+        rows={2}
+        className="cyber-input text-xs w-full"
+      />
+      <div className="flex gap-2">
+        <Button
+          size="sm"
+          variant={pendingStatus === 'APPROVED' ? 'primary' : 'danger'}
+          onClick={() => update(pendingStatus!)}
+          disabled={loading}
+          className="text-xs"
+        >
+          {loading ? '...' : pendingStatus === 'APPROVED' ? 'Onayla' : 'Reddet'}
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => { setOpen(false); setPendingStatus(null) }}
+          disabled={loading}
+          className="text-xs"
+        >
+          İptal
+        </Button>
       </div>
     </div>
   )

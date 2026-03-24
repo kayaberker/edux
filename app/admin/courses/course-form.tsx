@@ -15,6 +15,7 @@ interface EditCourse {
   level?: string | null
   maxStudents?: number | null
   duration?: number | null
+  isPublished?: boolean
 }
 
 interface CourseFormProps {
@@ -33,6 +34,7 @@ export function CourseForm({ editCourse, onSuccess }: CourseFormProps) {
     level:       editCourse?.level       ?? '',
     maxStudents: editCourse?.maxStudents?.toString() ?? '',
     duration:    editCourse?.duration?.toString()    ?? '',
+    isPublished: editCourse?.isPublished ?? false,
   })
   const [loading, setLoading] = useState(false)
   const [error, setError]     = useState('')
@@ -72,6 +74,7 @@ export function CourseForm({ editCourse, onSuccess }: CourseFormProps) {
         level:       form.level || undefined,
         maxStudents: form.maxStudents ? parseInt(form.maxStudents) : undefined,
         duration:    form.duration    ? parseInt(form.duration)    : undefined,
+        isPublished: form.isPublished,
       }),
     })
 
@@ -159,6 +162,18 @@ export function CourseForm({ editCourse, onSuccess }: CourseFormProps) {
             onChange={e => handleChange('duration', e.target.value)}
             placeholder="40"
           />
+        </div>
+        <div className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            id="isPublished"
+            checked={form.isPublished}
+            onChange={e => setForm(f => ({ ...f, isPublished: e.target.checked }))}
+            className="accent-cyber-green"
+          />
+          <label htmlFor="isPublished" className="font-mono text-xs text-cyber-muted cursor-pointer">
+            Yayınla
+          </label>
         </div>
         <Button type="submit" disabled={loading} className="w-full">
           {loading ? 'KAYDEDİLİYOR...' : editCourse ? 'GÜNCELLE' : 'KURS OLUŞTUR'}
