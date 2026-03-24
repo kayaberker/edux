@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { auth } from '@/backend/auth'
 import Link from 'next/link'
@@ -8,6 +8,23 @@ import { signOut } from '@/backend/auth'
 export const metadata: Metadata = {
   title: 'EDU-X Academy',
   description: 'VR, AI ve Ileri Kodlama ile kariyerinizi gelistirin.',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'EDU-X Academy',
+  },
+  icons: {
+    icon: '/icons/icon.svg',
+    apple: '/icons/icon-192.png',
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#00ff9d',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
 }
 
 export default async function RootLayout({
