@@ -11,6 +11,8 @@ const navItems = [
   { href: '/student/certificates',   label: 'Sertifikalarım',  icon: '✦' },
   { href: '/student/notifications',  label: 'Bildirimler',     icon: '◉' },
   { href: '/student/profile',        label: 'Profilim',        icon: '○' },
+  { href: '/student/badges',         label: 'Rozetler',        icon: '🏆' },
+  { href: '/student/leaderboard',    label: 'Liderlik',        icon: '📊' },
 ]
 
 export function StudentSidebar({ userName }: { userName: string }) {
