@@ -15,7 +15,7 @@
 }
 
 body {
-  background-color: var(--cyber-bg);
+  background-color: #050810;
   color: #e0f0ff;
   font-family: 'Inter', system-ui, sans-serif;
   min-height: 100vh;
@@ -23,6 +23,53 @@ body {
     linear-gradient(rgba(0,255,200,0.015) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0,255,200,0.015) 1px, transparent 1px);
   background-size: 40px 40px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Light theme overrides ── */
+html.light body {
+  background-color: #f4f7fb;
+  color: #0a1628;
+  background-image:
+    linear-gradient(rgba(0,150,120,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,150,120,0.04) 1px, transparent 1px);
+}
+
+html.light .bg-cyber-bg   { background-color: #f4f7fb !important; }
+html.light .bg-cyber-bg-2 { background-color: #eaf0f9 !important; }
+html.light .bg-cyber-card { background-color: #ffffff !important; }
+html.light .bg-cyber-card-2 { background-color: #f0f5fc !important; }
+
+html.light .text-cyber-text  { color: #0a1628 !important; }
+html.light .text-cyber-muted { color: #4a6a8a !important; }
+
+html.light .border-cyber-border { border-color: #c8d8ec !important; }
+
+html.light .cyber-card {
+  background-color: #ffffff !important;
+  border-color: #c8d8ec !important;
+}
+
+html.light nav.border-b {
+  background-color: rgba(234, 240, 249, 0.95) !important;
+  border-color: #c8d8ec !important;
+}
+
+html.light footer {
+  background-color: rgba(234, 240, 249, 0.5) !important;
+  border-color: #c8d8ec !important;
+}
+
+/* Accent colors stay vibrant on light */
+html.light .text-cyber-green { color: #009f80 !important; }
+html.light .border-cyber-green { border-color: #009f80 !important; }
+html.light .cyber-btn {
+  border-color: #009f80 !important;
+  color: #009f80 !important;
+}
+html.light .cyber-btn:hover {
+  background-color: #009f80 !important;
+  color: #ffffff !important;
 }
 
 ::-webkit-scrollbar { width: 4px; height: 4px; }

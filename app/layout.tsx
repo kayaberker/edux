@@ -5,6 +5,8 @@ import { auth } from '@/backend/auth'
 import Link from 'next/link'
 import Image from 'next/image'
 import { signOut } from '@/backend/auth'
+import { ThemeProvider } from '@/frontend/components/theme-provider'
+import { ThemeToggle } from '@/frontend/components/theme-toggle'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://edux.com'
 
@@ -66,8 +68,9 @@ export default async function RootLayout({
   const session = await auth()
 
   return (
-    <html lang="tr">
+    <html lang="tr" suppressHydrationWarning>
       <body>
+      <ThemeProvider>
         <nav className="border-b border-cyber-border bg-cyber-bg-2/90 backdrop-blur-sm sticky top-0 z-50">
           <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
             <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
@@ -75,6 +78,7 @@ export default async function RootLayout({
             </Link>
 
             <div className="flex items-center gap-4">
+              <ThemeToggle />
               {session ? (
                 <>
                   {session.user.role === 'ADMIN' && (
@@ -111,7 +115,35 @@ export default async function RootLayout({
         <main className="min-h-[calc(100vh-56px)]">
           {children}
         </main>
+
+        <footer className="border-t border-cyber-border bg-cyber-bg-2/50 mt-auto">
+          <div className="max-w-5xl mx-auto px-4 py-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="font-mono text-[10px] text-cyber-muted/50 uppercase tracking-widest">
+                © {new Date().getFullYear()} EDU-X Academy · Tüm hakları saklıdır.
+              </div>
+              <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 justify-center">
+                {[
+                  { href: '/about', label: 'Hakkımızda' },
+                  { href: '/contact', label: 'İletişim' },
+                  { href: '/terms', label: 'Kullanım Koşulları' },
+                  { href: '/privacy', label: 'Gizlilik Sözleşmesi' },
+                ].map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="font-mono text-[10px] text-cyber-muted/60 hover:text-cyber-green transition-colors uppercase tracking-widest"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </footer>
+
         <Analytics />
+      </ThemeProvider>
       </body>
     </html>
   )
