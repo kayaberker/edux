@@ -28,7 +28,7 @@ export default async function AdminCoursesPage() {
     _count: { lessons: number; enrollments: number }
   }
 
-  const serialized = serialize(courses) as SerializedCourse[]
+  const serialized = serialize(courses) as unknown as SerializedCourse[]
 
   return (
     <div className="space-y-6">

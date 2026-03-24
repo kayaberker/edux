@@ -28,7 +28,7 @@ export default async function AdminUsersPage() {
     },
   })
 
-  const serialized = serialize(users) as Array<{
+  const serialized = serialize(users) as unknown as Array<{
     id: string
     name: string
     email: string
