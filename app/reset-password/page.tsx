@@ -1,66 +1,77 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import { Input } from '@/frontend/components/ui/input'
+import { Button } from '@/frontend/components/ui/button'
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
-  const [done, setDone] = useState(false)
+  const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
     setLoading(true)
-    await fetch('/api/auth/reset-password', {
+    const res = await fetch('/api/auth/reset-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email }),
     })
     setLoading(false)
-    setDone(true)
+    if (res.ok) {
+      setSent(true)
+    } else {
+      setError('Bir hata oluştu. Lütfen tekrar deneyin.')
+    }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cyber-bg px-4">
+    <div className="min-h-screen bg-cyber-bg flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="font-mono font-bold text-cyber-green text-2xl tracking-widest mb-1">EDU-X</div>
-          <div className="font-mono text-[10px] text-cyber-muted uppercase tracking-widest">Şifre Sıfırlama</div>
+        <div className="text-center mb-8">
+          <div className="font-mono text-cyber-green text-lg font-bold tracking-widest mb-1">EDU-X</div>
+          <div className="font-mono text-[11px] text-cyber-muted uppercase tracking-widest">// ŞİFRE SIFIRLAMA</div>
         </div>
+
         <div className="cyber-card p-6">
-          {done ? (
-            <div className="space-y-4">
-              <div className="font-mono text-xs text-cyber-green border border-cyber-green/30 bg-cyber-green/5 rounded-cyber px-3 py-2">
-                Eğer bu e-posta adresi sistemimizde kayıtlıysa, sıfırlama bağlantısı gönderildi.
+          {sent ? (
+            <div className="text-center space-y-4">
+              <div className="font-mono text-xs text-cyber-green border border-cyber-green/30 bg-cyber-green/5 rounded-cyber px-3 py-3">
+                E-posta adresinize sıfırlama linki gönderildi. Lütfen gelen kutunuzu kontrol edin.
               </div>
-              <Link href="/login" className="block text-center font-mono text-xs text-cyber-muted hover:text-cyber-green transition-colors">
+              <Link href="/login" className="font-mono text-xs text-cyber-muted hover:text-cyber-text transition-colors">
                 ← Giriş sayfasına dön
               </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {error && <div className="font-mono text-xs text-cyber-red border border-cyber-red/30 bg-cyber-red/5 rounded-cyber px-3 py-2">{error}</div>}
-              <div>
-                <label className="cyber-label">E-posta Adresi</label>
-                <input
+            <>
+              {error && (
+                <div className="font-mono text-xs text-cyber-red border border-cyber-red/30 bg-cyber-red/5 rounded-cyber px-3 py-2 mb-4">
+                  {error}
+                </div>
+              )}
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <Input
+                  label="E-posta Adresi"
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  required
-                  className="cyber-input w-full mt-1"
                   placeholder="ornek@email.com"
+                  required
+                  autoComplete="email"
                 />
-              </div>
-              <button type="submit" disabled={loading} className="cyber-btn w-full">
-                {loading ? 'GÖNDERİLİYOR...' : 'SIFIRLAMA BAĞLANTISI GÖNDER'}
-              </button>
-              <div className="text-center">
-                <Link href="/login" className="font-mono text-[10px] text-cyber-muted hover:text-cyber-green transition-colors">
+                <Button type="submit" disabled={loading} className="w-full">
+                  {loading ? 'GÖNDERİLİYOR...' : 'SIFIRLAMA LİNKİ GÖNDER'}
+                </Button>
+              </form>
+              <p className="text-center font-mono text-[10px] text-cyber-muted mt-4">
+                <Link href="/login" className="hover:text-cyber-text transition-colors">
                   ← Giriş sayfasına dön
                 </Link>
-              </div>
-            </form>
+              </p>
+            </>
           )}
         </div>
       </div>

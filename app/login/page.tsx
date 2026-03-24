@@ -28,7 +28,7 @@ export default function LoginPage() {
     setLoading(false)
 
     if (res?.error) {
-      setError('E-posta veya sifre hatali.')
+      setError('E-posta veya şifre hatalı.')
       return
     }
 
@@ -36,53 +36,56 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="max-w-sm mx-auto px-4 py-16">
-      <div className="text-center mb-8">
-        <h1 className="text-2xl font-bold text-text mb-1">Giris Yap</h1>
-        <p className="text-text-muted text-sm">EDU-X hesabiniza erisin</p>
-      </div>
+    <div className="min-h-screen bg-cyber-bg flex items-center justify-center px-4">
+      <div className="w-full max-w-sm">
+        <div className="text-center mb-8">
+          <div className="font-mono text-cyber-green text-lg font-bold tracking-widest mb-1">EDU-X</div>
+          <h1 className="text-xl font-mono font-bold text-cyber-text mb-1">Giriş Yap</h1>
+          <p className="font-mono text-xs text-cyber-muted">EDU-X hesabınıza erişin</p>
+        </div>
 
-      <div className="bg-card border border-card-border rounded-card p-6">
-        {error && (
-          <div className="bg-error-bg border border-error-border text-error-text text-sm rounded-lg px-4 py-3 mb-4">
-            {error}
-          </div>
-        )}
+        <div className="cyber-card p-6">
+          {error && (
+            <div className="font-mono text-xs text-cyber-red border border-cyber-red/30 bg-cyber-red/5 rounded-cyber px-3 py-2 mb-4">
+              {error}
+            </div>
+          )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            label="E-posta"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="ornek@email.com"
-            required
-            autoComplete="email"
-          />
-          <Input
-            label="Sifre"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            required
-            autoComplete="current-password"
-          />
-          <Button type="submit" disabled={loading} className="w-full">
-            {loading ? 'Giris yapiliyor...' : 'Giris Yap'}
-          </Button>
-        </form>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              label="E-posta"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="ornek@email.com"
+              required
+              autoComplete="email"
+            />
+            <Input
+              label="Şifre"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+              autoComplete="current-password"
+            />
+            <Button type="submit" disabled={loading} className="w-full">
+              {loading ? 'GİRİŞ YAPILIYOR...' : 'GİRİŞ YAP'}
+            </Button>
+          </form>
 
-        <p className="text-center text-xs text-text-muted mt-4">
-          Hesabiniz yok mu?{' '}
-          <Link href="/register" className="text-accent hover:underline">
-            Kayit Ol
-          </Link>
-        </p>
-        <div className="text-center mt-2">
-          <Link href="/reset-password" className="font-mono text-[10px] text-cyber-muted hover:text-cyber-green transition-colors">
-            Şifremi Unuttum
-          </Link>
+          <p className="text-center font-mono text-[10px] text-cyber-muted mt-4">
+            Hesabınız yok mu?{' '}
+            <Link href="/register" className="text-cyber-green hover:text-cyber-text transition-colors">
+              Kayıt Ol
+            </Link>
+          </p>
+          <p className="text-center font-mono text-[10px] text-cyber-muted mt-2">
+            <Link href="/reset-password" className="hover:text-cyber-text transition-colors">
+              Şifremi Unuttum
+            </Link>
+          </p>
         </div>
       </div>
     </div>
