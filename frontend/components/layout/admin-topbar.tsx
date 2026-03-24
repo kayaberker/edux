@@ -34,7 +34,7 @@ export async function AdminTopbar() {
             type="submit"
             className="font-mono text-[10px] text-cyber-muted hover:text-cyber-red uppercase tracking-widest transition-colors"
           >
-            CIKIS
+            ÇIKIŞ
           </button>
         </form>
       </div>
