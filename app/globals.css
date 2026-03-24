@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyber-bg: #050810;
+  --cyber-card: #0d1425;
+  --cyber-border: #1a2a4a;
+  --cyber-green: #00ffc8;
+  --cyber-blue: #00c8ff;
+  --cyber-pink: #ff00c8;
+  --cyber-yellow: #ffc800;
+}
+
+body {
+  background-color: var(--cyber-bg);
+  color: #e0f0ff;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(0,255,200,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,200,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #050810; }
+::-webkit-scrollbar-thumb { background: #1a2a4a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #00ffc840; }
+
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-card border border-cyber-border rounded-cyber p-4
+           hover:border-cyber-green/30 transition-colors duration-200;
+  }
+
+  .cyber-card-glow {
+    @apply cyber-card hover:shadow-cyber-sm;
+  }
+
+  .cyber-btn {
+    @apply border border-cyber-green text-cyber-green font-mono text-xs
+           uppercase tracking-widest px-4 py-2 rounded-cyber
+           hover:bg-cyber-green hover:text-black
+           transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .cyber-btn-blue {
+    @apply border border-cyber-blue text-cyber-blue font-mono text-xs
+           uppercase tracking-widest px-4 py-2 rounded-cyber
+           hover:bg-cyber-blue hover:text-black
+           transition-all duration-150;
+  }
+
+  .cyber-btn-danger {
+    @apply border border-cyber-red text-cyber-red font-mono text-xs
+           uppercase tracking-widest px-4 py-2 rounded-cyber
+           hover:bg-cyber-red hover:text-white
+           transition-all duration-150;
+  }
+
+  .cyber-badge {
+    @apply font-mono text-[10px] uppercase tracking-widest
+           border px-2 py-0.5 rounded-sm;
+  }
+  .cyber-badge-green  { @apply border-cyber-green/60 text-cyber-green bg-cyber-green/10; }
+  .cyber-badge-blue   { @apply border-cyber-blue/60 text-cyber-blue bg-cyber-blue/10; }
+  .cyber-badge-yellow { @apply border-cyber-yellow/60 text-cyber-yellow bg-cyber-yellow/10; }
+  .cyber-badge-pink   { @apply border-cyber-pink/60 text-cyber-pink bg-cyber-pink/10; }
+  .cyber-badge-red    { @apply border-cyber-red/60 text-cyber-red bg-cyber-red/10; }
+  .cyber-badge-muted  { @apply border-cyber-border text-cyber-muted; }
+
+  .cyber-input {
+    @apply w-full bg-cyber-bg-2 border border-cyber-border rounded-cyber
+           px-3 py-2 text-cyber-text text-sm font-mono
+           placeholder:text-cyber-muted
+           focus:outline-none focus:border-cyber-green/60 focus:ring-1 focus:ring-cyber-green/30
+           transition-colors;
+  }
+
+  .cyber-label {
+    @apply font-mono text-[10px] uppercase tracking-widest text-cyber-muted mb-1 block;
+  }
+
+  .cyber-table th {
+    @apply font-mono text-[10px] uppercase tracking-widest text-cyber-muted
+           border-b border-cyber-border px-4 py-2 text-left;
+  }
+  .cyber-table td {
+    @apply px-4 py-3 text-sm border-b border-cyber-border/50 text-cyber-text;
+  }
+  .cyber-table tr:hover td { @apply bg-cyber-card-2/50; }
+
+  .cyber-section-title {
+    @apply font-mono text-[11px] uppercase tracking-widest text-cyber-green
+           mb-4 flex items-center gap-2 before:content-['//'] before:text-cyber-muted;
+  }
+
+  .cyber-stat-value {
+    @apply text-3xl font-mono font-bold text-cyber-text leading-none;
+  }
+  .cyber-stat-label {
+    @apply font-mono text-[9px] uppercase tracking-widest text-cyber-muted mt-1;
+  }
+}
+
+.cyber-glow-green { box-shadow: 0 0 0 1px rgba(0,255,200,0.5), 0 0 12px rgba(0,255,200,0.2); }
+.cyber-glow-blue  { box-shadow: 0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.2); }
+
+.cyber-cursor::after {
+  content: '_';
+  color: #00ffc8;
+  animation: flicker 1.2s step-end infinite;
+}
+
+/* Legacy compat */
+.bg-card { background-color: #0d1425; }
+.border-card-border { border-color: #1a2a4a; }
+.rounded-card { border-radius: 8px; }
+.text-accent { color: #00ffc8; }
+.text-text { color: #e0f0ff; }
+.text-text-muted { color: #5a7a9a; }
+.bg-accent-btn { background-color: #00c8a0; }
+
+/* Slider (legacy) */
+.slider-container { overflow: hidden; position: relative; }
+.slider-track { display: flex; transition: transform 0.5s ease-in-out; }
+.slider-slide { min-width: 100%; }
+
+/* Owl mascot pulse (legacy) */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+.speaking-pulse { animation: pulse-ring 1s ease-in-out infinite; }
