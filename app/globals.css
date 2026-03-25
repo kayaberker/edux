@@ -1,131 +1,151 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --cyber-bg: #050810;
-  --cyber-card: #0d1425;
-  --cyber-border: #1a2a4a;
-  --cyber-green: #00ffc8;
-  --cyber-blue: #00c8ff;
-  --cyber-pink: #ff00c8;
-  --cyber-yellow: #ffc800;
+  --cyber-bg:     #05091A;
+  --cyber-card:   #0D1830;
+  --cyber-border: #1A2E52;
+  --cyber-green:  #06D6A0;
+  --cyber-blue:   #4A90E2;
+  --cyber-violet: #8B5CF6;
+  --cyber-amber:  #F5A623;
 }
 
 body {
-  background-color: #050810;
-  color: #e0f0ff;
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #05091A;
+  color: #E8F0FE;
+  font-family: 'DM Sans', system-ui, sans-serif;
   min-height: 100vh;
+  /* Gradient mesh — academic night sky */
   background-image:
-    linear-gradient(rgba(0,255,200,0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,255,200,0.015) 1px, transparent 1px);
-  background-size: 40px 40px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+    radial-gradient(ellipse 100% 70% at 50% -10%, rgba(74, 144, 226, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 85%, rgba(6, 214, 160, 0.04) 0%, transparent 55%);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ── Light theme overrides ── */
 html.light body {
-  background-color: #f4f7fb;
-  color: #0a1628;
+  background-color: #F0F4FF;
+  color: #0D1B3E;
   background-image:
-    linear-gradient(rgba(0,150,120,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,150,120,0.04) 1px, transparent 1px);
+    radial-gradient(ellipse 100% 70% at 50% -10%, rgba(74, 144, 226, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 85%, rgba(6, 214, 160, 0.03) 0%, transparent 55%);
 }
 
-html.light .bg-cyber-bg   { background-color: #f4f7fb !important; }
-html.light .bg-cyber-bg-2 { background-color: #eaf0f9 !important; }
-html.light .bg-cyber-card { background-color: #ffffff !important; }
-html.light .bg-cyber-card-2 { background-color: #f0f5fc !important; }
+html.light .bg-cyber-bg   { background-color: #F0F4FF !important; }
+html.light .bg-cyber-bg-2 { background-color: #E6ECF8 !important; }
+html.light .bg-cyber-card { background-color: #FFFFFF !important; }
+html.light .bg-cyber-card-2 { background-color: #F5F8FF !important; }
 
-html.light .text-cyber-text  { color: #0a1628 !important; }
-html.light .text-cyber-muted { color: #4a6a8a !important; }
+html.light .text-cyber-text  { color: #0D1B3E !important; }
+html.light .text-cyber-muted { color: #4A6696 !important; }
 
-html.light .border-cyber-border { border-color: #c8d8ec !important; }
+html.light .border-cyber-border { border-color: #B8CCE8 !important; }
 
 html.light .cyber-card {
-  background-color: #ffffff !important;
-  border-color: #c8d8ec !important;
+  background-color: #FFFFFF !important;
+  border-color: #C8D8EE !important;
+  box-shadow: 0 1px 4px rgba(74, 144, 226, 0.06) !important;
 }
 
 html.light nav.border-b {
-  background-color: rgba(234, 240, 249, 0.95) !important;
-  border-color: #c8d8ec !important;
+  background-color: rgba(240, 244, 255, 0.95) !important;
+  border-color: #C8D8EE !important;
 }
 
 html.light footer {
-  background-color: rgba(234, 240, 249, 0.5) !important;
-  border-color: #c8d8ec !important;
+  background-color: rgba(230, 236, 248, 0.5) !important;
+  border-color: #C8D8EE !important;
 }
 
-/* Accent colors stay vibrant on light */
-html.light .text-cyber-green { color: #009f80 !important; }
-html.light .border-cyber-green { border-color: #009f80 !important; }
+html.light .text-cyber-green  { color: #00A87A !important; }
+html.light .border-cyber-green { border-color: #00A87A !important; }
+html.light .text-cyber-blue   { color: #2563EB !important; }
+html.light .border-cyber-blue { border-color: #2563EB !important; }
+
 html.light .cyber-btn {
-  border-color: #009f80 !important;
-  color: #009f80 !important;
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
+  color: #ffffff !important;
 }
-html.light .cyber-btn:hover {
-  background-color: #009f80 !important;
+html.light .cyber-btn-blue {
+  border-color: #2563EB !important;
+  color: #2563EB !important;
+}
+html.light .cyber-btn-blue:hover {
+  background-color: #2563EB !important;
   color: #ffffff !important;
 }
 
+/* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: #050810; }
-::-webkit-scrollbar-thumb { background: #1a2a4a; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #00ffc840; }
+::-webkit-scrollbar-track { background: #05091A; }
+::-webkit-scrollbar-thumb { background: #1A2E52; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(74, 144, 226, 0.5); }
 
+/* ── Component classes ── */
 @layer components {
+
+  /* Card */
   .cyber-card {
-    @apply bg-cyber-card border border-cyber-border rounded-cyber p-4
-           hover:border-cyber-green/30 transition-colors duration-200;
+    @apply bg-cyber-card border border-cyber-border rounded-xl p-4
+           hover:border-cyber-blue/30 transition-all duration-200
+           hover:shadow-[0_4px_24px_rgba(74,144,226,0.08)];
   }
 
   .cyber-card-glow {
-    @apply bg-cyber-card border border-cyber-border rounded-cyber p-4
-           hover:border-cyber-green/30 transition-colors duration-200
-           hover:shadow-cyber-sm;
+    @apply bg-cyber-card border border-cyber-border rounded-xl p-4
+           hover:border-cyber-blue/40 transition-all duration-200
+           hover:shadow-[0_4px_32px_rgba(74,144,226,0.12)]
+           hover:-translate-y-px;
   }
 
+  /* Buttons */
   .cyber-btn {
-    @apply border border-cyber-green text-cyber-green font-mono text-xs
-           uppercase tracking-widest px-4 py-2 rounded-cyber
-           hover:bg-cyber-green hover:text-black
-           transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center
+           bg-gradient-to-r from-cyber-blue to-[#5E72E4]
+           text-white font-mono text-xs font-semibold uppercase tracking-widest
+           px-4 py-2 rounded-cyber cursor-pointer border-0
+           hover:opacity-90 hover:shadow-cyber-blue active:scale-[0.98]
+           transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:opacity-40 disabled:active:scale-100;
   }
 
   .cyber-btn-blue {
-    @apply border border-cyber-blue text-cyber-blue font-mono text-xs
+    @apply inline-flex items-center justify-center
+           border border-cyber-blue text-cyber-blue font-mono text-xs
            uppercase tracking-widest px-4 py-2 rounded-cyber
-           hover:bg-cyber-blue hover:text-black
+           hover:bg-cyber-blue hover:text-white
            transition-all duration-150;
   }
 
   .cyber-btn-danger {
-    @apply border border-cyber-red text-cyber-red font-mono text-xs
+    @apply inline-flex items-center justify-center
+           border border-cyber-red text-cyber-red font-mono text-xs
            uppercase tracking-widest px-4 py-2 rounded-cyber
            hover:bg-cyber-red hover:text-white
            transition-all duration-150;
   }
 
+  /* Badges */
   .cyber-badge {
     @apply font-mono text-[10px] uppercase tracking-widest
-           border px-2 py-0.5 rounded-sm;
+           border px-2 py-0.5 rounded-full;
   }
-  .cyber-badge-green  { @apply border-cyber-green/60 text-cyber-green bg-cyber-green/10; }
-  .cyber-badge-blue   { @apply border-cyber-blue/60 text-cyber-blue bg-cyber-blue/10; }
-  .cyber-badge-yellow { @apply border-cyber-yellow/60 text-cyber-yellow bg-cyber-yellow/10; }
-  .cyber-badge-pink   { @apply border-cyber-pink/60 text-cyber-pink bg-cyber-pink/10; }
-  .cyber-badge-red    { @apply border-cyber-red/60 text-cyber-red bg-cyber-red/10; }
-  .cyber-badge-muted  { @apply border-cyber-border text-cyber-muted; }
+  .cyber-badge-green  { @apply border-cyber-green/50  text-cyber-green  bg-cyber-green/8;  }
+  .cyber-badge-blue   { @apply border-cyber-blue/50   text-cyber-blue   bg-cyber-blue/8;   }
+  .cyber-badge-yellow { @apply border-cyber-yellow/50 text-cyber-yellow bg-cyber-yellow/8; }
+  .cyber-badge-pink   { @apply border-cyber-pink/50   text-cyber-pink   bg-cyber-pink/8;   }
+  .cyber-badge-red    { @apply border-cyber-red/50    text-cyber-red    bg-cyber-red/8;    }
+  .cyber-badge-muted  { @apply border-cyber-border    text-cyber-muted; }
 
+  /* Input */
   .cyber-input {
     @apply w-full bg-cyber-bg-2 border border-cyber-border rounded-cyber
            px-3 py-2 text-cyber-text text-sm font-mono
-           placeholder:text-cyber-muted
-           focus:outline-none focus:border-cyber-green/60 focus:ring-1 focus:ring-cyber-green/30
+           placeholder:text-cyber-muted/40
+           focus:outline-none focus:border-cyber-blue/60 focus:ring-1 focus:ring-cyber-blue/20
            transition-colors;
   }
 
@@ -133,20 +153,24 @@ html.light .cyber-btn:hover {
     @apply font-mono text-[10px] uppercase tracking-widest text-cyber-muted mb-1 block;
   }
 
+  /* Table */
   .cyber-table th {
     @apply font-mono text-[10px] uppercase tracking-widest text-cyber-muted
            border-b border-cyber-border px-4 py-2 text-left;
   }
   .cyber-table td {
-    @apply px-4 py-3 text-sm border-b border-cyber-border/50 text-cyber-text;
+    @apply px-4 py-3 text-sm border-b border-cyber-border/40 text-cyber-text;
   }
   .cyber-table tr:hover td { @apply bg-cyber-card-2/50; }
 
+  /* Section title */
   .cyber-section-title {
-    @apply font-mono text-[11px] uppercase tracking-widest text-cyber-green
-           mb-4 flex items-center gap-2 before:content-['//'] before:text-cyber-muted;
+    @apply font-mono text-[11px] uppercase tracking-widest text-cyber-blue
+           mb-4 flex items-center gap-2
+           before:content-['//'] before:text-cyber-green/60;
   }
 
+  /* Stats */
   .cyber-stat-value {
     @apply text-3xl font-mono font-bold text-cyber-text leading-none;
   }
@@ -155,40 +179,47 @@ html.light .cyber-btn:hover {
   }
 }
 
-.cyber-glow-green { box-shadow: 0 0 0 1px rgba(0,255,200,0.5), 0 0 12px rgba(0,255,200,0.2); }
-.cyber-glow-blue  { box-shadow: 0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.2); }
+/* ── Glow effects ── */
+.cyber-glow-green { box-shadow: 0 0 0 1px rgba(6,214,160,0.4), 0 0 20px rgba(6,214,160,0.12); }
+.cyber-glow-blue  { box-shadow: 0 0 0 1px rgba(74,144,226,0.4), 0 0 20px rgba(74,144,226,0.12); }
 
-@keyframes flicker {
-  0%, 100% { opacity: 1; }
-  95%       { opacity: 0.97; }
-  96%       { opacity: 0.82; }
-  97%       { opacity: 1; }
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, #4A90E2 0%, #06D6A0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
+/* ── Cursor blink ── */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
 .cyber-cursor::after {
   content: '_';
-  color: #00ffc8;
-  animation: flicker 1.2s step-end infinite;
+  color: #06D6A0;
+  animation: cursor-blink 1s step-end infinite;
 }
 
-/* Legacy compat */
-.bg-card { background-color: #0d1425; }
-.border-card-border { border-color: #1a2a4a; }
-.rounded-card { border-radius: 8px; }
-.text-accent { color: #00ffc8; }
-.text-text { color: #e0f0ff; }
-.text-text-muted { color: #5a7a9a; }
-.bg-accent-btn { background-color: #00c8a0; }
+/* ── Legacy compat ── */
+.bg-card           { background-color: #0D1830; }
+.border-card-border { border-color: #1A2E52; }
+.rounded-card      { border-radius: 12px; }
+.text-accent       { color: #4A90E2; }
+.text-text         { color: #E8F0FE; }
+.text-text-muted   { color: #6A8AB8; }
+.bg-accent-btn     { background: linear-gradient(135deg, #4A90E2, #5E72E4); }
 
 /* Slider (legacy) */
 .slider-container { overflow: hidden; position: relative; }
-.slider-track { display: flex; transition: transform 0.5s ease-in-out; }
-.slider-slide { min-width: 100%; }
+.slider-track     { display: flex; transition: transform 0.5s ease-in-out; }
+.slider-slide     { min-width: 100%; }
 
 /* Owl mascot pulse (legacy) */
 @keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.15); opacity: 0.4; }
+  0%   { transform: scale(1); opacity: 0.8; }
+  50%  { transform: scale(1.15); opacity: 0.4; }
   100% { transform: scale(1); opacity: 0.8; }
 }
 .speaking-pulse { animation: pulse-ring 1s ease-in-out infinite; }

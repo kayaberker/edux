@@ -18,7 +18,7 @@ export default async function StudentReferralPage() {
 
   const serialized = JSON.parse(JSON.stringify(serialize(referrals)))
   const totalXP = referrals.filter(r => r.xpAwarded).length * 100
-  const applyUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/application/apply?ref=${referralCode}`
+  const applyUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3002'}/application/apply?ref=${referralCode}`
 
   return (
     <div className="space-y-6">

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#00ff9d',
+  themeColor: '#4A90E2',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -71,39 +71,52 @@ export default async function RootLayout({
     <html lang="tr" suppressHydrationWarning>
       <body>
       <ThemeProvider>
-        <nav className="border-b border-cyber-border bg-cyber-bg-2/90 backdrop-blur-sm sticky top-0 z-50">
+        {/* Navbar */}
+        <nav className="border-b border-cyber-border bg-cyber-bg-2/90 backdrop-blur-md sticky top-0 z-50">
           <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-            <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
-              <Image src="/logo-edux.svg" alt="EDU-X Academy" width={135} height={36} priority />
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2.5 hover:opacity-85 transition-opacity group">
+              <Image src="/logo-edux.svg" alt="EDU-X Academy" width={130} height={34} priority />
             </Link>
 
-            <div className="flex items-center gap-4">
+            {/* Nav actions */}
+            <div className="flex items-center gap-1">
               <ThemeToggle />
+
               {session ? (
                 <>
                   {session.user.role === 'ADMIN' && (
-                    <Link href="/admin/dashboard" className="font-mono text-[10px] text-cyber-muted hover:text-cyber-green uppercase tracking-widest transition-colors">
+                    <Link
+                      href="/admin/dashboard"
+                      className="px-3 py-1.5 text-sm text-cyber-muted hover:text-cyber-blue transition-colors rounded-lg hover:bg-cyber-blue/8"
+                    >
                       Admin Panel
                     </Link>
                   )}
-                  <Link href="/student/dashboard" className="font-mono text-[10px] text-cyber-muted hover:text-cyber-text uppercase tracking-widest transition-colors">
+                  <Link
+                    href="/student/dashboard"
+                    className="px-3 py-1.5 text-sm text-cyber-muted hover:text-cyber-text transition-colors rounded-lg hover:bg-cyber-card"
+                  >
                     Dashboard
                   </Link>
                   <form action={async () => {
                     'use server'
                     await signOut({ redirectTo: '/' })
                   }}>
-                    <button className="font-mono text-[10px] text-cyber-muted hover:text-cyber-red uppercase tracking-widest transition-colors">
+                    <button className="px-3 py-1.5 text-sm text-cyber-muted hover:text-cyber-red transition-colors rounded-lg hover:bg-cyber-red/8">
                       Çıkış
                     </button>
                   </form>
                 </>
               ) : (
                 <>
-                  <Link href="/application/apply" className="font-mono text-[10px] text-cyber-muted hover:text-cyber-text uppercase tracking-widest transition-colors">
+                  <Link
+                    href="/application/apply"
+                    className="px-3 py-1.5 text-sm text-cyber-muted hover:text-cyber-text transition-colors rounded-lg hover:bg-cyber-card"
+                  >
                     Başvur
                   </Link>
-                  <Link href="/login" className="cyber-btn text-[10px] px-3 py-1.5">
+                  <Link href="/login" className="cyber-btn text-[11px] px-4 py-2 ml-1">
                     Giriş Yap
                   </Link>
                 </>
@@ -116,23 +129,30 @@ export default async function RootLayout({
           {children}
         </main>
 
+        {/* Footer */}
         <footer className="border-t border-cyber-border bg-cyber-bg-2/50 mt-auto">
           <div className="max-w-5xl mx-auto px-4 py-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-              <div className="font-mono text-[10px] text-cyber-muted/50 uppercase tracking-widest">
-                © {new Date().getFullYear()} EDU-X Academy · Tüm hakları saklıdır.
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              {/* Brand */}
+              <div className="flex flex-col items-center md:items-start gap-1">
+                <span className="font-display text-sm font-bold text-cyber-text tracking-wide">EDU-X Academy</span>
+                <span className="text-xs text-cyber-muted/60">
+                  © {new Date().getFullYear()} · Tüm hakları saklıdır.
+                </span>
               </div>
+
+              {/* Links */}
               <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 justify-center">
                 {[
-                  { href: '/about', label: 'Hakkımızda' },
+                  { href: '/about',   label: 'Hakkımızda' },
                   { href: '/contact', label: 'İletişim' },
-                  { href: '/terms', label: 'Kullanım Koşulları' },
-                  { href: '/privacy', label: 'Gizlilik Sözleşmesi' },
+                  { href: '/terms',   label: 'Kullanım Koşulları' },
+                  { href: '/privacy', label: 'Gizlilik' },
                 ].map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="font-mono text-[10px] text-cyber-muted/60 hover:text-cyber-green transition-colors uppercase tracking-widest"
+                    className="text-xs text-cyber-muted/60 hover:text-cyber-blue transition-colors"
                   >
                     {link.label}
                   </Link>
