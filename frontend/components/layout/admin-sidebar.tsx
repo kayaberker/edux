@@ -4,38 +4,38 @@ import { usePathname } from 'next/navigation'
 
 const navGroups = [
   {
-    label: 'Genel',
+    label: 'Ana Menü',
     items: [
-      { href: '/admin/dashboard',        label: 'Dashboard',        icon: '⊞' },
-      { href: '/admin/users',            label: 'Kullanıcılar',     icon: '○' },
-      { href: '/admin/reports',          label: 'Raporlar',         icon: '▦' },
+      { href: '/admin/dashboard', label: 'Dashboard', icon: 'dashboard' },
+      { href: '/admin/reports',   label: 'Raporlar',  icon: 'analytics' },
     ],
   },
   {
-    label: 'İçerik',
+    label: 'Yönetim',
     items: [
-      { href: '/admin/courses',          label: 'Kurslar',          icon: '◉' },
-      { href: '/admin/lessons',          label: 'Dersler',          icon: '▷' },
-      { href: '/admin/announcements',    label: 'Duyurular',        icon: '◈' },
-      { href: '/admin/live-sessions',    label: 'Canlı Oturumlar',  icon: '📡' },
-      { href: '/admin/forum',            label: 'Forum',            icon: '💬' },
+      { href: '/admin/courses',       label: 'Kurslar',         icon: 'auto_stories' },
+      { href: '/admin/lessons',       label: 'Dersler',         icon: 'school' },
+      { href: '/admin/announcements', label: 'Duyurular',       icon: 'campaign' },
+      { href: '/admin/live-sessions', label: 'Canlı Oturumlar', icon: 'live_tv' },
+      { href: '/admin/forum',         label: 'Forum',           icon: 'forum' },
     ],
   },
   {
     label: 'Öğrenciler',
     items: [
-      { href: '/admin/applications',     label: 'Başvurular',       icon: '◎' },
-      { href: '/admin/enrollments',      label: 'Kayıtlar',         icon: '◈' },
-      { href: '/admin/payment-proofs',   label: 'Dekontlar',        icon: '◆' },
-      { href: '/admin/payment-requests', label: 'Ödeme Talepleri',  icon: '◇' },
-      { href: '/admin/certificates',     label: 'Sertifikalar',     icon: '✦' },
-      { href: '/admin/referrals',        label: 'Referanslar',      icon: '🔗' },
+      { href: '/admin/applications',     label: 'Başvurular',      icon: 'description' },
+      { href: '/admin/enrollments',      label: 'Kayıtlar',        icon: 'how_to_reg' },
+      { href: '/admin/payment-proofs',   label: 'Dekontlar',       icon: 'receipt_long' },
+      { href: '/admin/payment-requests', label: 'Ödeme Talepleri', icon: 'payments' },
+      { href: '/admin/certificates',     label: 'Sertifikalar',    icon: 'workspace_premium' },
+      { href: '/admin/users',            label: 'Kullanıcılar',    icon: 'group' },
+      { href: '/admin/referrals',        label: 'Referanslar',     icon: 'share' },
     ],
   },
   {
-    label: 'Sistem',
+    label: 'Yapılandırma',
     items: [
-      { href: '/admin/settings', label: 'Ayarlar', icon: '⚙' },
+      { href: '/admin/settings', label: 'Ayarlar', icon: 'settings' },
     ],
   },
 ]
@@ -44,51 +44,58 @@ export function AdminSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="w-56 flex-shrink-0 bg-cyber-bg-2 border-r border-cyber-border flex flex-col h-screen sticky top-0">
-      {/* Logo */}
-      <div className="h-14 flex items-center px-5 border-b border-cyber-border">
-        <span className="font-display font-bold text-cyber-text text-sm tracking-wide">EDU-X</span>
-        <span className="text-[9px] font-mono text-cyber-yellow bg-cyber-yellow/10 border border-cyber-yellow/25 px-1.5 py-0.5 rounded-full ml-2 uppercase tracking-widest">
-          Admin
-        </span>
+    <aside
+      className="w-64 flex-shrink-0 flex flex-col h-screen sticky top-0 z-40"
+      style={{ background: '#1a1f31', boxShadow: '64px 0 64px rgba(74,144,226,0.04)' }}
+    >
+      {/* Brand */}
+      <div className="px-8 pt-8 pb-8">
+        <h1 className="text-xl font-headline font-bold text-on-surface tracking-tight">EDU-X Admin</h1>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-3 space-y-0.5 px-3">
+      <nav className="flex-1 overflow-y-auto px-4 space-y-6 pb-4">
         {navGroups.map((group) => (
           <div key={group.label}>
-            <div className="font-mono text-[9px] uppercase tracking-widest text-cyber-muted/40 px-2 pt-3 pb-1.5">
+            <p className="px-4 mb-2 text-[10px] font-label text-on-surface-variant uppercase tracking-widest">
               {group.label}
+            </p>
+            <div className="space-y-0.5">
+              {navGroups.flatMap(g => g.items).filter(i => i.href === pathname || (i.href !== '/admin/dashboard' && pathname.startsWith(i.href + '/')))
+                .length > 0 ? null : null}
+              {group.items.map((item) => {
+                const active =
+                  pathname === item.href ||
+                  (item.href !== '/admin/dashboard' && pathname.startsWith(item.href + '/'))
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center space-x-3 px-4 py-2.5 rounded-lg transition-all duration-200
+                      ${active
+                        ? 'bg-primary/10 text-primary border-l-2 border-primary'
+                        : 'text-on-surface/50 hover:bg-surface-container-high hover:text-on-surface border-l-2 border-transparent'
+                      }`}
+                  >
+                    <span
+                      className="material-symbols-outlined text-xl shrink-0"
+                      style={active ? { fontVariationSettings: "'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24" } : undefined}
+                    >
+                      {item.icon}
+                    </span>
+                    <span className="font-label text-xs">{item.label}</span>
+                  </Link>
+                )
+              })}
             </div>
-            {group.items.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== '/admin/dashboard' && pathname.startsWith(item.href + '/'))
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all duration-150
-                    ${active
-                      ? 'text-cyber-yellow bg-cyber-yellow/10 font-medium'
-                      : 'text-cyber-muted hover:text-cyber-text hover:bg-cyber-card/80'
-                    }`}
-                >
-                  <span className={`text-[11px] w-4 text-center shrink-0 ${active ? 'text-cyber-yellow' : 'text-cyber-muted/60'}`}>
-                    {item.icon}
-                  </span>
-                  <span className="truncate">{item.label}</span>
-                </Link>
-              )
-            })}
           </div>
         ))}
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t border-cyber-border">
-        <div className="font-mono text-[9px] text-cyber-muted/30 uppercase tracking-widest">
-          EDU-X v1.0.0
+      <div className="px-6 pb-8 border-t border-outline-variant/15 pt-6">
+        <div className="font-label text-[9px] text-on-surface-variant/30 uppercase tracking-widest">
+          EDU-X v2.0.0
         </div>
       </div>
     </aside>

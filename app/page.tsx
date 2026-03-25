@@ -2,158 +2,250 @@ import Link from 'next/link'
 
 const tracks = [
   {
-    key: 'VR',
-    href: '/tracks/vr',
-    title: 'VR Career Track',
-    subtitle: 'Immersive Product Development',
-    desc: 'Unity, Unreal ve WebXR ile metaverse ve kurumsal VR ürünleri geliştirin. Sektörün aradığı uzman olun.',
-    accentColor: 'text-cyber-pink',
-    barClass: 'from-cyber-pink/70 via-cyber-pink/30 to-transparent',
-    dotClass: 'bg-cyber-pink',
-    badgeClass: 'text-cyber-pink border-cyber-pink/30 bg-cyber-pink/8',
-  },
-  {
-    key: 'AI',
+    key: 'Track 01',
     href: '/tracks/ai',
-    title: 'AI Business Systems',
-    subtitle: 'Otomasyon & AI Entegrasyonu',
-    desc: 'LLM, RAG ve AI pipeline mimarileriyle iş süreçlerini dönüştürün. Gerçek değer yaratın.',
-    accentColor: 'text-cyber-blue',
-    barClass: 'from-cyber-blue/70 via-cyber-blue/30 to-transparent',
-    dotClass: 'bg-cyber-blue',
-    badgeClass: 'text-cyber-blue border-cyber-blue/30 bg-cyber-blue/8',
+    title: 'Artificial Intelligence',
+    desc: 'Neural networks, LLM optimizasyonu ve veri mimarisi üzerine kurgulanmış derin eğitim.',
+    modules: '12 Modül',
+    icon: 'psychology',
+    accent: 'text-primary',
+    iconBg: 'bg-primary/10',
+    hoverBorder: 'hover:border-primary/40',
+    topBar: 'bg-primary',
+    circleHover: 'hover:bg-primary hover:text-on-primary',
   },
   {
-    key: 'CODE',
-    href: '/tracks/code',
-    title: 'Elite Coding Lab',
-    subtitle: 'Advanced Architecture & Production',
-    desc: 'Distributed systems, performance engineering ve production-grade kod yazım pratiğiyle zirveye çıkın.',
-    accentColor: 'text-cyber-green',
-    barClass: 'from-cyber-green/70 via-cyber-green/30 to-transparent',
-    dotClass: 'bg-cyber-green',
-    badgeClass: 'text-cyber-green border-cyber-green/30 bg-cyber-green/8',
+    key: 'Track 02',
+    href: '/tracks/vr',
+    title: 'Virtual Reality',
+    desc: 'Sürükleyici deneyimler tasarlayın. Unity, Unreal Engine ve Spatial Computing dünyasına adım atın.',
+    modules: '08 Modül',
+    icon: 'view_in_ar',
+    accent: 'text-tertiary',
+    iconBg: 'bg-tertiary/10',
+    hoverBorder: 'hover:border-tertiary/40',
+    topBar: 'bg-tertiary',
+    circleHover: 'hover:bg-tertiary hover:text-on-tertiary',
   },
-]
-
-const steps = [
-  'Başvurunuzu doldurun',
-  'Ekibimiz değerlendirir',
-  'Banka transfer bilgileri iletilir',
-  'Dekontu yükleyin, erişim aktif olsun',
+  {
+    key: 'Track 03',
+    href: '/tracks/code',
+    title: 'Advanced Fullstack',
+    desc: 'Modern web ekosistemleri, Distributed Systems ve mikroservis mimarileri ile tanışın.',
+    modules: '15 Modül',
+    icon: 'terminal',
+    accent: 'text-secondary',
+    iconBg: 'bg-secondary/10',
+    hoverBorder: 'hover:border-secondary/40',
+    topBar: 'bg-secondary',
+    circleHover: 'hover:bg-secondary hover:text-on-secondary',
+  },
 ]
 
 const features = [
-  '7/24 AI Mentor',
-  'Vimeo Altyapısı',
-  'Seçici Kabul',
-  'Küçük Kohortlar',
-  'Sertifika',
-  'Proje Bazlı',
+  { icon: 'verified_user', label: 'Global Sertifika',        color: 'text-primary'   },
+  { icon: 'bolt',          label: 'Hızlandırılmış Öğrenme', color: 'text-secondary' },
+  { icon: 'military_tech', label: 'Premium Mentorluk',        color: 'text-tertiary'  },
+  { icon: 'groups',        label: 'Küçük Kohortlar',          color: 'text-primary'   },
+  { icon: 'live_tv',       label: 'Canlı Oturumlar',          color: 'text-secondary' },
+]
+
+const steps = [
+  { num: '01', title: 'Keşfet & Tanımla',        desc: 'AI asistanımız hedeflerinize göre size özel müfredat hazırlar.' },
+  { num: '02', title: 'Derinlemesine Uygulama',  desc: 'Gerçek dünya projeleri ve lab ortamlarında yetkinlik kazanın.' },
+  { num: '03', title: 'Mentorluk & Feedback',    desc: 'Sektörün en iyilerinden birebir kod incelemesi alın.' },
+  { num: '04', title: 'Mezuniyet & Kariyer',     desc: 'Sertifikanızı alın ve partner şirketlerimize öncelikli başvurun.' },
 ]
 
 export default function HomePage() {
   return (
-    <div className="max-w-5xl mx-auto px-4">
+    <div className="bg-surface text-on-surface selection:bg-primary/30">
 
       {/* ── Hero ── */}
-      <section className="pt-20 pb-16 text-center relative">
-        {/* Ambient glow */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-b from-cyber-blue/6 to-transparent rounded-full blur-3xl" />
+      <section className="relative min-h-[860px] flex flex-col items-center justify-center px-6 overflow-hidden">
+        {/* Atmospheric gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/8 to-transparent pointer-events-none" />
+
+        <div className="relative z-10 max-w-5xl w-full flex flex-col items-start md:items-center text-left md:text-center">
+          {/* Enrollment badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full border border-outline-variant/20 bg-surface-container-lowest/50 backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#40efb7] animate-pulse-dot" />
+            <span className="font-label text-[0.6875rem] text-secondary uppercase tracking-widest">Kayıt Açık — 2024</span>
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-5xl md:text-8xl font-headline font-extrabold leading-[0.9] tracking-tighter mb-8 lowercase text-on-surface">
+            Kariyerinizde <br />
+            <span className="gradient-text">Seviye Atlayın</span>
+          </h1>
+
+          <p className="text-on-surface-variant max-w-2xl text-lg md:text-xl font-body leading-relaxed mb-12">
+            Geleceğin teknolojilerini bugünden keşfedin. AI, VR ve Yazılım dünyasında uzmanlaşmak için
+            premium eğitim kürasyonumuza katılın.
+          </p>
+
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link
+              href="/tracks/ai"
+              className="bg-primary text-on-primary px-10 py-4 rounded-full font-headline font-bold text-lg hover:brightness-110 transition-all shadow-[0_0_40px_-10px_rgba(164,201,255,0.35)]"
+            >
+              Eğitimleri İncele
+            </Link>
+            <Link
+              href="/application/apply"
+              className="px-10 py-4 rounded-full border border-primary/20 text-primary font-headline font-bold text-lg hover:bg-primary/5 transition-colors"
+            >
+              Başvuruyu Başlat
+            </Link>
+          </div>
         </div>
 
-        {/* Eyebrow badge */}
-        <div className="inline-flex items-center gap-2 bg-cyber-blue/8 border border-cyber-blue/20 rounded-full px-4 py-1.5 mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse-soft inline-block" />
-          <span className="font-mono text-[10px] text-cyber-blue uppercase tracking-widest">
-            Next-Gen Edu Platform
-          </span>
+        {/* Hero visual */}
+        <div className="mt-20 w-full max-w-6xl rounded-xl overflow-hidden border border-outline-variant/15 glass-card relative aspect-[21/9]">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-surface-container to-secondary/10" />
+          <div className="absolute inset-0 flex items-center justify-center gap-16 opacity-20">
+            <span className="material-symbols-outlined text-[8rem] text-primary">psychology</span>
+            <span className="material-symbols-outlined text-[8rem] text-tertiary">view_in_ar</span>
+            <span className="material-symbols-outlined text-[8rem] text-secondary">terminal</span>
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
         </div>
-
-        {/* Headline */}
-        <h1 className="font-display text-5xl md:text-6xl font-bold leading-[1.1] mb-5 text-cyber-text">
-          Kariyerinizde
-          <br />
-          <span className="gradient-text">Seviye Atlayın.</span>
-        </h1>
-
-        {/* Subtitle */}
-        <p className="text-cyber-muted text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-          VR, yapay zeka ve ileri kodlama alanlarında seçici kohortlar.
-          Proje bazlı öğrenme, uzman mentorluk, gerçek kariyer çıktıları.
-        </p>
-
-        <Link href="/application/apply" className="cyber-btn px-8 py-3 text-sm">
-          Başvuruyu Başlat →
-        </Link>
       </section>
 
-      {/* ── How it works ── */}
-      <section className="mb-12">
-        <div className="cyber-card p-6">
-          <div className="font-mono text-[10px] text-cyber-blue/70 uppercase tracking-widest mb-5">
-            // Nasıl Çalışır?
+      {/* ── Feature pills ── */}
+      <section className="py-12 px-6 flex flex-wrap justify-center gap-4">
+        {features.map((f) => (
+          <div
+            key={f.label}
+            className="px-6 py-3 rounded-full bg-surface-container-high border border-outline-variant/10 flex items-center gap-3"
+          >
+            <span className={`material-symbols-outlined text-lg ${f.color}`}>{f.icon}</span>
+            <span className="font-label text-[0.6875rem] text-on-surface uppercase tracking-widest">{f.label}</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {steps.map((step, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <span className="font-mono text-[11px] font-bold text-cyber-green/60 mt-0.5 shrink-0 w-5">
-                  0{i + 1}
-                </span>
-                <span className="text-sm text-cyber-muted leading-snug">{step}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </section>
 
       {/* ── Track cards ── */}
-      <section className="mb-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {tracks.map((track) => (
+      <section className="py-24 px-8 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div className="max-w-xl">
+            <h2 className="text-4xl font-headline font-bold mb-4 text-on-surface">Uzmanlık Alanları</h2>
+            <p className="text-on-surface-variant font-body">Sektör liderleri tarafından hazırlanan derinlemesine öğrenme rotaları.</p>
+          </div>
+          <Link href="/application/apply" className="font-label text-primary text-sm flex items-center gap-2 cursor-pointer group">
+            Tüm Katalog
+            <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {tracks.map((t) => (
             <Link
-              key={track.key}
-              href={track.href}
-              className="cyber-card-glow p-6 flex flex-col group cursor-pointer"
+              key={t.key}
+              href={t.href}
+              className={`group relative glass-card p-8 rounded-xl border border-outline-variant/10 ${t.hoverBorder} transition-all duration-500 block`}
             >
-              {/* Gradient top bar */}
-              <div className={`h-0.5 w-full rounded-full bg-gradient-to-r ${track.barClass} mb-5`} />
+              {/* Sliding top bar */}
+              <div className={`absolute top-0 left-0 w-full h-1 ${t.topBar} scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-t-xl`} />
 
-              {/* Badge */}
-              <span className={`font-mono text-[10px] uppercase tracking-widest border px-2.5 py-0.5 rounded-full self-start mb-4 ${track.badgeClass}`}>
-                {track.key}
-              </span>
+              <div className={`mb-8 w-14 h-14 rounded-lg ${t.iconBg} flex items-center justify-center`}>
+                <span className={`material-symbols-outlined text-3xl ${t.accent}`}>{t.icon}</span>
+              </div>
 
-              <h2 className={`text-sm font-bold mb-1 ${track.accentColor}`}>
-                {track.title}
-              </h2>
-              <p className="text-[11px] text-cyber-muted/70 mb-3 font-mono">{track.subtitle}</p>
-              <p className="text-[12px] text-cyber-muted leading-relaxed flex-1">{track.desc}</p>
+              <span className={`font-label text-[0.6875rem] ${t.accent} mb-2 block uppercase tracking-widest`}>{t.key}</span>
+              <h3 className="text-2xl font-headline font-bold mb-4 text-on-surface">{t.title}</h3>
+              <p className="text-on-surface-variant text-sm mb-8 leading-relaxed font-body">{t.desc}</p>
 
-              <span className={`mt-5 font-mono text-[10px] uppercase tracking-widest flex items-center gap-1 group-hover:gap-2 transition-all duration-200 ${track.accentColor}`}>
-                Detayları Gör <span className="transition-transform group-hover:translate-x-0.5">→</span>
-              </span>
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-label text-on-surface-variant">{t.modules}</span>
+                <button className={`w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center ${t.circleHover} transition-colors`}>
+                  <span className="material-symbols-outlined">chevron_right</span>
+                </button>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* ── Feature pills ── */}
-      <section className="mb-16">
-        <div className="flex flex-wrap gap-2.5 justify-center">
-          {features.map((f) => (
-            <span
-              key={f}
-              className="font-mono text-[10px] text-cyber-muted border border-cyber-border px-4 py-2 rounded-full uppercase tracking-widest hover:border-cyber-blue/40 hover:text-cyber-blue transition-colors"
-            >
-              {f}
-            </span>
-          ))}
+      {/* ── How it works ── */}
+      <section className="py-24 bg-surface-container-low/30 px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-headline font-bold mb-4 text-on-surface">Nasıl Çalışır?</h2>
+            <p className="font-label text-on-surface-variant text-xs uppercase tracking-[0.3em]">Modern Eğitim Metodolojisi</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[280px]">
+            <div className="md:col-span-4 glass-card p-8 rounded-xl flex flex-col justify-between border border-outline-variant/10">
+              <div className="text-5xl font-headline font-extrabold text-primary/20">01</div>
+              <div>
+                <h4 className="text-xl font-headline font-bold mb-2">{steps[0].title}</h4>
+                <p className="text-sm text-on-surface-variant leading-relaxed font-body">{steps[0].desc}</p>
+              </div>
+            </div>
+
+            <div className="md:col-span-8 glass-card rounded-xl border border-outline-variant/10 overflow-hidden relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/5" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-10">
+                <span className="material-symbols-outlined text-[12rem] text-primary">code</span>
+              </div>
+              <div className="relative z-10 p-8 h-full flex flex-col justify-between">
+                <div className="text-5xl font-headline font-extrabold text-secondary/20">02</div>
+                <div className="max-w-md">
+                  <h4 className="text-xl font-headline font-bold mb-2">{steps[1].title}</h4>
+                  <p className="text-sm text-on-surface-variant font-body">{steps[1].desc}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="md:col-span-7 glass-card p-8 rounded-xl flex flex-col justify-between border border-outline-variant/10">
+              <div className="text-5xl font-headline font-extrabold text-tertiary/20">03</div>
+              <div className="flex items-center gap-12">
+                <div className="max-w-xs">
+                  <h4 className="text-xl font-headline font-bold mb-2">{steps[2].title}</h4>
+                  <p className="text-sm text-on-surface-variant font-body">{steps[2].desc}</p>
+                </div>
+                <div className="hidden md:block flex-1 border-t border-dashed border-outline-variant/30" />
+              </div>
+            </div>
+
+            <div className="md:col-span-5 bg-gradient-to-br from-primary/20 to-secondary/20 p-8 rounded-xl flex flex-col justify-between border border-primary/20">
+              <div className="text-5xl font-headline font-extrabold text-on-surface/10">04</div>
+              <div>
+                <h4 className="text-xl font-headline font-bold mb-2">{steps[3].title}</h4>
+                <p className="text-sm text-on-surface/70 font-body">{steps[3].desc}</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <p className="text-center text-[11px] text-cyber-muted/40 font-mono uppercase tracking-widest mt-6">
-          Sınırlı kontenjan · Erken başvur
-        </p>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="py-32 px-8">
+        <div className="max-w-5xl mx-auto rounded-3xl bg-surface-container-highest border border-outline-variant/10 p-12 md:p-20 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 blur-[100px] rounded-full" />
+          <h2 className="text-4xl md:text-6xl font-headline font-bold mb-8 relative z-10">
+            Geleceği <span className="italic font-light">Kodlamaya</span> Hazır mısınız?
+          </h2>
+          <p className="text-on-surface-variant text-lg mb-12 max-w-2xl mx-auto relative z-10 font-body">
+            7 günlük ücretsiz deneme sürecini başlatın ve akademi kütüphanesinin tüm derinliklerine erişim sağlayın.
+          </p>
+          <div className="flex flex-col md:flex-row justify-center gap-6 relative z-10">
+            <Link
+              href="/application/apply"
+              className="bg-primary text-on-primary px-12 py-5 rounded-full font-headline font-bold text-xl hover:shadow-[0_0_30px_rgba(164,201,255,0.3)] transition-all"
+            >
+              Hemen Başla
+            </Link>
+            <Link
+              href="/contact"
+              className="px-12 py-5 rounded-full border border-outline-variant text-on-surface font-headline font-bold text-xl hover:bg-surface-container transition-colors"
+            >
+              Bize Ulaşın
+            </Link>
+          </div>
+        </div>
       </section>
 
     </div>

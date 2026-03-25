@@ -10,57 +10,117 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Primary palette — Midnight Academia
-        'cyber-bg':     '#05091A',   // deep midnight navy
-        'cyber-bg-2':   '#08102B',   // sidebar / secondary bg
-        'cyber-card':   '#0D1830',   // card surface
-        'cyber-card-2': '#112040',   // elevated card
-        'cyber-border': '#1A2E52',   // blue-tinted border
-        'cyber-green':  '#06D6A0',   // teal-emerald (was neon green)
-        'cyber-blue':   '#4A90E2',   // electric blue (primary)
-        'cyber-pink':   '#8B5CF6',   // violet (was neon pink)
-        'cyber-yellow': '#F5A623',   // warm amber / gold
-        'cyber-red':    '#EF4444',   // rose red
-        'cyber-text':   '#E8F0FE',   // soft blue-white
-        'cyber-muted':  '#6A8AB8',   // steel blue-grey
-        // Legacy compat
-        bg: '#05091A',
-        card: '#0D1830',
-        'card-border': '#1A2E52',
-        text: '#E8F0FE',
-        'text-muted': '#6A8AB8',
-        accent: '#4A90E2',
-        'accent-btn': '#4A90E2',
-        'border-light': '#1A2E52',
-        'error-bg': '#1A0B14',
-        'error-border': '#EF4444',
-        'error-text': '#FCA5A5',
+        // ── Stitch "Academic Luminary" surface hierarchy ──────────────────
+        'surface':                   '#0e1224',
+        'surface-dim':               '#0e1224',
+        'surface-container-lowest':  '#080d1e',
+        'surface-container-low':     '#161b2c',
+        'surface-container':         '#1a1f31',
+        'surface-container-high':    '#25293b',
+        'surface-container-highest': '#2f3447',
+        'surface-bright':            '#34384b',
+        'surface-variant':           '#2f3447',
+
+        // ── Stitch text / on-colors ───────────────────────────────────────
+        'on-surface':         '#dee1fa',
+        'on-surface-variant': '#c1c7d3',
+        'on-background':      '#dee1fa',
+        'outline':            '#8b919d',
+        'outline-variant':    '#414751',
+        'inverse-surface':    '#dee1fa',
+        'inverse-on-surface': '#2b3042',
+
+        // ── Stitch accent colors ──────────────────────────────────────────
+        'primary':                '#a4c9ff',
+        'primary-container':      '#4d93e5',
+        'primary-fixed':          '#d4e3ff',
+        'primary-fixed-dim':      '#a4c9ff',
+        'on-primary':             '#00315d',
+        'on-primary-container':   '#002a51',
+        'on-primary-fixed':       '#001c39',
+        'on-primary-fixed-variant':'#004883',
+        'inverse-primary':        '#0060ac',
+        'surface-tint':           '#a4c9ff',
+
+        'secondary':              '#40efb7',
+        'secondary-fixed':        '#54fdc4',
+        'secondary-fixed-dim':    '#27e0a9',
+        'secondary-container':    '#00d29c',
+        'on-secondary':           '#003827',
+        'on-secondary-container': '#00543d',
+        'on-secondary-fixed':     '#002116',
+        'on-secondary-fixed-variant': '#00513b',
+
+        'tertiary':               '#ffb955',
+        'tertiary-fixed':         '#ffddb4',
+        'tertiary-fixed-dim':     '#ffb955',
+        'tertiary-container':     '#c68200',
+        'on-tertiary':            '#452b00',
+        'on-tertiary-container':  '#3c2500',
+        'on-tertiary-fixed':      '#291800',
+        'on-tertiary-fixed-variant': '#633f00',
+
+        'error':                  '#ffb4ab',
+        'error-container':        '#93000a',
+        'on-error':               '#690005',
+        'on-error-container':     '#ffdad6',
+
+        // ── cyber-* aliases (legacy compat — maps to Stitch tokens) ──────
+        'cyber-bg':     '#0e1224',
+        'cyber-bg-2':   '#1a1f31',
+        'cyber-card':   '#25293b',
+        'cyber-card-2': '#2f3447',
+        'cyber-border': '#414751',
+        'cyber-green':  '#40efb7',
+        'cyber-blue':   '#a4c9ff',
+        'cyber-pink':   '#c77dff',
+        'cyber-yellow': '#ffb955',
+        'cyber-red':    '#ffb4ab',
+        'cyber-text':   '#dee1fa',
+        'cyber-muted':  '#8b919d',
+
+        // ── other legacy aliases ──────────────────────────────────────────
+        bg: '#0e1224',
+        card: '#25293b',
+        'card-border': '#414751',
+        text: '#dee1fa',
+        'text-muted': '#8b919d',
+        accent: '#a4c9ff',
+        'accent-btn': '#4d93e5',
+        'border-light': '#414751',
+        'error-bg': '#1A0812',
+        'error-border': '#ffb4ab',
+        'error-text': '#ffdad6',
         'success-bg': '#051A14',
-        'success-border': '#06D6A0',
-        'success-text': '#06D6A0',
+        'success-border': '#40efb7',
+        'success-text': '#40efb7',
       },
       fontFamily: {
-        sans:    ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Syne', 'system-ui', 'sans-serif'],
-        mono:    ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+        sans:     ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        body:     ['Manrope', 'system-ui', 'sans-serif'],
+        display:  ['Syne', 'system-ui', 'sans-serif'],
+        headline: ['Syne', 'system-ui', 'sans-serif'],
+        mono:     ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+        label:    ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
       },
       borderRadius: {
-        card:  '12px',
-        cyber: '8px',
+        card:  '0.75rem',
+        cyber: '0.75rem',
+        full:  '9999px',
       },
       boxShadow: {
-        'cyber-green': '0 4px 24px rgba(6,214,160,0.12)',
-        'cyber-blue':  '0 4px 24px rgba(74,144,226,0.15)',
-        'cyber-pink':  '0 4px 24px rgba(139,92,246,0.12)',
-        'cyber-sm':    '0 2px 8px rgba(74,144,226,0.10)',
-        'card':        '0 1px 3px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.2)',
-        'card-hover':  '0 4px 32px rgba(74,144,226,0.12)',
+        'cyber-green': '0 0 20px rgba(64,239,183,0.15)',
+        'cyber-blue':  '0 8px 24px rgba(164,201,255,0.25)',
+        'cyber-pink':  '0 0 20px rgba(199,125,255,0.15)',
+        'cyber-sm':    '0 2px 8px rgba(164,201,255,0.12)',
+        'card':        '0 64px 64px rgba(0,0,0,0.4)',
+        'card-hover':  '0 8px 32px rgba(164,201,255,0.15)',
+        'ambient':     '64px 0 64px rgba(74,144,226,0.06)',
       },
       animation: {
-        'fade-in':       'fade-in 0.2s ease-out',
+        'fade-in':    'fade-in 0.2s ease-out',
         'slide-in-left': 'slide-in-left 0.3s ease-out',
-        'float':         'float 6s ease-in-out infinite',
-        'pulse-soft':    'pulse-soft 3s ease-in-out infinite',
+        'pulse-dot':  'pulse-dot 2s ease-in-out infinite',
       },
       keyframes: {
         'fade-in': {
@@ -71,13 +131,9 @@ const config: Config = {
           '0%':   { transform: 'translateX(-100%)', opacity: '0' },
           '100%': { transform: 'translateX(0)', opacity: '1' },
         },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%':      { transform: 'translateY(-8px)' },
-        },
-        'pulse-soft': {
-          '0%, 100%': { opacity: '0.6' },
-          '50%':      { opacity: '1' },
+        'pulse-dot': {
+          '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+          '50%':      { opacity: '1',   transform: 'scale(1.2)' },
         },
       },
     },
