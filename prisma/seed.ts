@@ -156,12 +156,331 @@ async function main() {
   // ─── DERSLER — VR PRODUCT BUILDER ────────────────────────────────────────
 
   const vrLessons = [
-    { orderNo: 1, title: 'XR Ekosistemi & Donanıma Giriş', transcript: 'Meta Quest 3, HTC Vive XR Elite ve Apple Vision Pro donanım ekosistemi. Geliştirici modu aktivasyonu, Unity Hub kurulumu, XR Interaction Toolkit 3.0 yapılandırması. İlk sahneyi oluştur ve headset\'e deploy et.' },
-    { orderNo: 2, title: 'Unity ile Temel VR Etkileşimi', transcript: 'XR Ray Interactor, Direct Interactor ve Socket Interactor bileşenleri. Grab, select ve activate event\'leri. VR locomotion sistemleri: teleportation, continuous movement ve snap turn.' },
-    { orderNo: 3, title: 'VR UI/UX Tasarım Prensipleri', transcript: 'Spatial UI tasarımı: World Space Canvas, distance-based text rendering, gaze-based interaction. Rahatsız edici deneyimlerden kaçınma: cybersickness, FOV optimizasyonu, frame rate önemi.' },
-    { orderNo: 4, title: 'Unreal Engine & Photorealistik VR', transcript: 'Unreal 5 VR template kurulumu. Lumen global illumination ve Nanite virtualized geometry. Blueprint VR interaction sistemi. Forward renderer vs deferred: VR için doğru tercih.' },
-    { orderNo: 5, title: 'WebXR ile Tarayıcı Tabanlı AR/VR', transcript: 'WebXR Device API, Three.js VRButton entegrasyonu. Babylon.js ile cross-platform XR deneyimleri. A-Frame ile hızlı prototipleme. PWA+WebXR ile app store\'suz dağıtım.' },
-    { orderNo: 6, title: 'Kapstone: Kurumsal VR Ürün Geliştirme', transcript: 'Eğitim simülatörü veya sanal showroom tasarımı. Proje planlaması, sprint döngüleri, müşteri gereksinimleri analizi. Demo day hazırlığı, sunum teknikleri ve portfolyo oluşturma.' },
+    {
+      orderNo: 1,
+      title: 'XR Ekosistemi & Donanıma Giriş',
+      transcript: `Sanal gerçeklik (VR), artırılmış gerçeklik (AR) ve karma gerçeklik (MR) teknolojileri artık yalnızca oyun endüstrisine özgü değil; eğitim, sağlık, mimarlık, perakende ve savunma sektörlerinde milyarlarca dolarlık pazar oluşturuyor. Bu ders, bir XR geliştiricisi olarak ilk adımlarınızı atacağınız ekosistemi derinlemesine tanımanızı sağlayacak.
+
+**Donanım Ekosistemi**
+
+Meta Quest 3, bağımsız çalışabilen (standalone) ve PC bağlantılı (PCVR) iki modda kullanılabilen hibrit bir headset'tir. 2064×2208 piksel çözünürlük, 120Hz ekran, pancake lens teknolojisi ve renk passthrough ile gerçek dünya ile sanal dünyayı harmanlayan MR deneyimler sunar. Geliştirici modu için Meta Developer Hub uygulamasını bilgisayarınıza kurmanız ve cihazı USB-C ile bağladıktan sonra ADB (Android Debug Bridge) komutlarını aktif etmeniz gerekir.
+
+HTC Vive XR Elite, kurumsal pazar için tasarlanmıştır. 110 derece görüş alanı, göz takibi (eye tracking) ve yüz tanıma sensörleri ile enterprise uygulamalar için güçlü bir platform sunar. OpenXR standardına tam uyumu sayesinde Unity ve Unreal projelerinizi minimum değişiklikle Vive'e aktarabilirsiniz.
+
+Apple Vision Pro, "spatial computing" kavramını yeniden tanımlıyor. visionOS işletim sistemi, SwiftUI tabanlı bir geliştirme ortamı sunar. Ancak bu cihazın geliştiricisi olmak için Xcode 15+ ve bir Mac bilgisayar zorunludur. Gaze (bakış), pinch (parmak sıkıştırma) ve voice input ile çalışan yeni bir etkileşim paradigması öğrenmeniz gerekecek.
+
+**Geliştirme Ortamının Kurulumu**
+
+Unity Hub 3.x'i indirip kurduğunuzda, Unity Editor'ün LTS (Long Term Support) sürümünü tercih edin — şu an için Unity 2022.3 LTS en kararlı seçenektir. Editor kurulumunda "Android Build Support" ve "Windows Build Support (IL2CPP)" modüllerini mutlaka işaretleyin; Meta Quest hedefleniyorsa Android modülü, PCVR hedefleniyorsa Windows modülü kullanılır.
+
+Package Manager üzerinden XR Interaction Toolkit 3.0'ı projenize ekleyin. Bu paket, VR etkileşiminin temel bileşenlerini — ray casting, grab, UI interaction — hazır şekilde sağlar. Ayrıca XR Plugin Management paketini kurarak hedef platformunuzu seçin: OpenXR veya Oculus XR Plugin.
+
+**İlk Sahneyi Oluşturmak**
+
+Yeni bir Unity projesi açtığınızda, şu GameObject hiyerarşisini kurun: XR Origin (Camera Offset altında Main Camera ve iki Controller nesnesi), XR Interaction Manager ve bir adet Plane (zemin). XR Origin, kullanıcının dünya uzayındaki konumunu ve yönünü yönetir.
+
+Build Settings'te platforma geçiş yapın (Android veya Windows), Player Settings'te Company Name ve Product Name doldurun. Meta Quest için Minimum API Level'ı Android 10 (API 29) olarak ayarlayın, Scripting Backend'i IL2CPP yapın. "Build And Run" dediğinizde proje cihaza yüklenecek ve gözlüğü taktığınızda zemin düzlemi göreceksiniz.
+
+Bu temel kurulum üzerine sonraki derslerde etkileşim, fizik ve UI katmanları inşa edeceğiz. XR geliştirme, masaüstü uygulamadan farklı bir zihniyet gerektirir: kullanıcı artık ekrana bakıp tıklamıyor, fiziksel olarak dünyayla etkileşiyor. Bu zihinsel dönüşümü erken benimsemek, ilerleyen derslerde tasarım kararlarınızı doğrudan etkileyecek.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Unity ile Temel VR Etkileşimi',
+      transcript: `VR'ın masaüstü uygulamalardan en kritik farkı etkileşim modelidir. Fare ve klavye yoktur; kullanıcı elleriyle, bakışıyla ve sesiyle dünyayı manipüle eder. Unity'nin XR Interaction Toolkit (XIT), bu etkileşimleri standart bir API ile soyutlar.
+
+**Interactor ve Interactable Sistemi**
+
+XIT iki temel kavram üzerine kuruludur: Interactor (etkileşimi başlatan — kontrolcü) ve Interactable (etkileşime giren — nesne). Interactor türleri:
+
+- **XR Ray Interactor**: Kontrolcüden uzak mesafeye ışın gönderir. UI butonlarına tıklamak ve uzaktaki nesneleri seçmek için kullanılır. Işının görsel temsili olan XR Interactor Line Visual bileşeniyle birlikte kullanılır.
+- **XR Direct Interactor**: Fiziksel temas gerektirir — kontrolcü nesneyle aynı collider alanında olmalıdır. Nesneleri eline almak için ideal.
+- **XR Socket Interactor**: Belirli bir pozisyona nesne "yerleştirmek" için kullanılır. Puzzle oyunları, raf sistemleri, bulmaca mekanikleri için vazgeçilmezdir.
+
+Bir nesneyi etkileşilebilir yapmak için XR Grab Interactable bileşenini ekleyin. Movement Type'ı seçmeniz gerekir:
+- **Instantaneous**: Nesne anında el pozisyonuna geçer. Hızlı ama fizik gerçekçiliği düşük.
+- **Kinematic**: Kinematic Rigidbody kullanır, daha düzgün hareket sağlar.
+- **Velocity Tracking**: Gerçek fizik simülasyonu — nesne fırlatılabilir, momentumu korunur.
+
+**Grab Olayları ve Scriptleme**
+
+XR Grab Interactable, Unity Event sistemiyle entegredir. selectEntered ve selectExited olaylarına subscribe olarak nesne alındığında ve bırakıldığında özel davranışlar tetikleyebilirsiniz:
+
+\`\`\`csharp
+public class GlowOnGrab : MonoBehaviour {
+    [SerializeField] Material defaultMat, glowMat;
+    Renderer rend;
+    void Awake() => rend = GetComponent<Renderer>();
+    public void OnGrab() => rend.material = glowMat;
+    public void OnRelease() => rend.material = defaultMat;
+}
+\`\`\`
+
+Bu scripti nesneye ekleyin, Inspector'da XR Grab Interactable'ın selectEntered olayına OnGrab metodunu, selectExited'a OnRelease'i bağlayın.
+
+**Locomotion Sistemleri**
+
+VR'da hareket, bulantı (simulator sickness) riskini taşır. Üç temel locomotion yaklaşımı vardır:
+
+1. **Teleportation**: Kullanıcı ray ile bir noktayı işaret eder, joystick'e basınca oraya "ışınlanır". Cybersickness en az bu yöntemde görülür. Locomotion System + Teleportation Provider + Teleportation Area/Anchor bileşenleri ile kurulur.
+2. **Continuous Movement**: Joystick ile yürüme simülasyonu. Konforu artırmak için vignette (kenar karartma) efekti eklemek önerilir. Continuous Move Provider bileşeni kullanılır.
+3. **Snap Turn**: Joystick ile 45° veya 90°'lik anlık dönüşler. Smooth turn'e göre daha az bulantı yaratır.
+
+**Fizik ve Collider Optimizasyonu**
+
+VR'da 90 FPS altına düşmek kullanıcıda fiziksel rahatsızlık yaratır. Collider sayısını minimize edin: karmaşık mesh collider yerine birkaç primitive collider (box, sphere, capsule) kombinasyonu tercih edin. Rigidbody'li nesnelerde Interpolate'i "Interpolate" olarak ayarlayın — bu, fizik güncelleme hızı ile render hızı arasındaki titreşimi ortadan kaldırır.
+
+Bu derste öğrendikleriniz, bir sonraki adım olan spatial UI tasarımının temelini oluşturuyor. Etkileşim sistemini iyi anlamadan UI akışı tasarlamaya çalışmak, kullanıcıyı boşlukta bırakır.`,
+    },
+    {
+      orderNo: 3,
+      title: 'VR UI/UX Tasarım Prensipleri',
+      transcript: `Mobil veya web UX kuralları VR'da işe yaramaz. Üç boyutlu bir uzayda yaşayan bir kullanıcı için tasarım yaparken insan fizyolojisi, biliş ve VR'a özgü kısıtlamalar rehberiniz olmalıdır.
+
+**Spatial UI Temelleri**
+
+Unity Canvas'ı düz ekran modundan çıkarıp "World Space" moduna alın. Bu Canvas artık 3D uzayda bir nesne gibi davranır. Tasarım kuralları:
+
+- **Okuma mesafesi**: UI panellerini kullanıcıdan 0.5m ile 2m arasında konumlandırın. 0.5m altı göz yorgunluğu, 2m üstü okunabilirlik sorunu yaratır.
+- **Angular size**: Metinlerin görsel boyutunu derece cinsinden düşünün. 0.5° altındaki elementler rahatça okunamaz. 1m mesafedeki bir UI için en az 12pt büyüklük önerilir.
+- **Eğim açısı**: UI panelini hafif yukarı eğin (5-10°). İnsan, düz ileri bakışta hafif aşağıya baktığı için düz paneller boyun gerginliğine yol açar.
+
+**Gaze-Based Interaction**
+
+Kullanıcı bakışını bir UI elementine yönelttiğinde tetiklenen dwell timer mekanizması, kontrolcü gerektirmeyen saf bakış tabanlı etkileşim sağlar. Unity'de bunu uygulamak için bir CoroutineTimer ve Gaze Interactor kombinasyonu kullanabilirsiniz. Ancak dwell süresi 1.5 saniyenin altında olmalı; uzun bekleme süresi kullanıcıyı yıldırır.
+
+**Cybersickness: Nedenleri ve Önlemleri**
+
+Cybersickness, görsel hareket ile vestibuler sistem (iç kulak) arasındaki uyumsuzluktan kaynaklanır. Önlemler:
+
+1. **90 FPS hedefi**: Tüm optimizasyonlarınızı bu hedef etrafında kurun. Profiler'da CPU ve GPU frametime'larını izleyin.
+2. **Vignette efekti**: Joystick hareketi sırasında ekran kenarlarını karartın. Bu, periferik görüşü sınırlayarak beynin "hareket" sinyalini zayıflatır.
+3. **Acceleration'ı minimize edin**: Ani hız değişimleri bulantıyı tetikler. Hızlanma ve yavaşlamayı yumuşak eğrilerle yapın.
+4. **Stable reference frame**: Sabit bir "cockpit" veya "nose" (sahte burun) referans çerçevesi, beynin dünyayı sabit algılamasına yardımcı olur.
+5. **Teleportation önceliği**: Continuous movement yerine teleportation seçeneği sunmak, hassas kullanıcılar için şarttır.
+
+**Renk ve Kontrast**
+
+OLED ekranlar gerçek siyahı gösterebilir, bu da koyu temaların parlaklık tüketimini azaltmasını sağlar (Quest'in pil ömrü açısından da önemli). Mavi ağırlıklı renklerden kaçının — VR kullanımında göz yorgunluğunu artırır. Fresnel lenslerin yarattığı "god ray" efekti, yüksek kontrastlı kenarları (siyah arka plan üzerinde beyaz metin gibi) bulanıklaştırabilir; bu nedenle tam siyah yerine koyu gri (#111111) kullanmak daha iyi sonuç verir.
+
+**Ses Tasarımının UX'teki Rolü**
+
+3D spatial audio, VR'da UX'in ayrılmaz parçasıdır. Unity'nin Audio Source bileşenine "Spatial Blend" değeri 1 (tamamen 3D) ayarlayarak ses, uzayda konumlanır. UI feedback sesleri (buton tıklama, grab) kullanıcıya etkileşimin gerçekleştiğini doğrular. Earcons (kısa, anlamlı sesler) görsel arayüze olan bağımlılığı azaltır ve daha sezgisel bir deneyim yaratır.
+
+**Accessibility**
+
+VR'da erişilebilirlik henüz olgunlaşmamış bir alan olsa da temel prensipler şunlardır: tek elle kullanım desteği, renk körlüğü için yalnızca renge dayanmayan ikonlar, ayarlanabilir UI ölçeği ve dwell-time alternatifi olarak ses komutu desteği.
+
+Bu derste öğrendiklerinizi bir sonraki adımda Unreal Engine'in photorealistik pipeline'ına uygulayacaksınız; ancak UX prensipleri motordan bağımsızdır — Unreal'de de aynı kurallar geçerlidir.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Unreal Engine & Photorealistik VR',
+      transcript: `Unity genel amaçlı VR geliştirme için ideal olsa da photorealistik görsel kalite gerektiren mimarlık visualizasyonu, otomotiv konfigüratörü veya sanat enstalasyonu gibi projelerde Unreal Engine 5 rakipsizdir. Bu ders, Unreal'in VR pipeline'ını ve performans optimizasyonunu kapsar.
+
+**Unreal 5 VR Şablonu Kurulumu**
+
+Epic Games Launcher'dan Unreal Engine 5.3+ indirin. Yeni proje oluştururken "Virtual Reality" şablonunu seçin; bu şablon, temel VR karakteri, locomotion ve etkileşim sistemini hazır getirir. "VRPawn" Blueprint'i, karakter hareket ve etkileşim mantığını içerir — bunu incelemek, Unreal'in Blueprint sistemini anlamak için en iyi başlangıç noktasıdır.
+
+Project Settings'te, XR → OpenXR'ı etkinleştirin. Ek olarak "Meta XR" plugin'ini Marketplace'ten yükleyerek Quest-spesifik optimizasyonlara erişebilirsiniz.
+
+**Lumen ve Nanite: VR için Gerçekler**
+
+Unreal 5'in en dikkat çekici özellikleri olan Lumen (dinamik global illumination) ve Nanite (virtualized geometry) VR'da dikkatli kullanılmalıdır:
+
+- **Lumen**: Gerçek zamanlı global illumination hesaplar. PCVR'da (RTX 3080+) kabul edilebilir performans sunar, ancak standalone headset'lerde (Quest) kullanılamaz — baked lighting'e dönmeniz gerekir. Lumen aktifken r.Lumen.TraceMeshSDFs.Allow konsol değişkenini 0'a çekerek kalite/performans dengesini ayarlayabilirsiniz.
+- **Nanite**: Milyonlarca poligonlu modelleri otomatik LOD ile yönetir. Ancak şeffaf materyaller, dekal ve bazı özel shader türleriyle uyumsuzdur. VR'da Nanite aktifken GPU profiling kritiktir.
+
+**Blueprint ile VR Etkileşimi**
+
+Unreal'de VR etkileşimi C++ veya Blueprint ile yazılabilir. Başlangıç için Blueprint önerilir:
+
+1. VRPawn Blueprint'ini açın.
+2. "MotionController" bileşenlerine sağ tıklayıp "Get Motion Controller Data" nodunu ekleyin.
+3. "Line Trace by Channel" ile ışın atın, "Break Hit Result" ile çarpışan aktörü alın.
+4. Aktörün "Grab Component" interface'ini implement edip etmediğini kontrol edin.
+5. Implement ediyorsa "Grab" fonksiyonunu çağırın.
+
+Bu arayüz (interface) tabanlı yaklaşım, farklı etkileşim türlerini — grab, push, turn, slide — merkezi bir sistemde yönetmenizi sağlar.
+
+**Forward Renderer vs Deferred: VR Seçimi**
+
+Unreal varsayılan olarak Deferred Rendering kullanır, ancak VR için Forward Rendering çok daha verimlidir:
+
+- Deferred Rendering: Çok geçişli, yüksek kaliteli ışıklandırma. Masaüstü oyunlar için ideal.
+- Forward Rendering: Tek geçişli, daha az bellek band genişliği. MSAA (Multi-Sample Anti-Aliasing) desteği sunar; VR'daki "jagged edge" sorununu çözer.
+
+Project Settings → Rendering → Forward Shading'i etkinleştirdiğinizde MSAA 4x ile berrak kenarlı render elde edersiniz, GPU yükü ise %15-25 düşer.
+
+**Baked Lighting ve Lightmass**
+
+Standalone VR hedefliyorsanız tüm ışıklandırmayı texture'a pişirin (bake edin). Lightmass GPU (GPU Lightmass plugin) kullanarak 10x daha hızlı bake süresi elde edin. Lightmap çözünürlüklerini dikkatli seçin: büyük statik nesneler için 512, küçük detaylar için 128 yeterlidir. Toplam lightmap belleği 256MB'ı aşmamalıdır.
+
+**Performans Profiling**
+
+Unreal'in yerleşik GPU Visualizer'ını (Ctrl+Shift+, kısayolu) kullanarak her render geçişinin ne kadar sürdüğünü görün. VR'da hedef: 11.1ms frame time (90 FPS). Sorunlu alanlar genellikle Draw Calls (Instanced Static Mesh ile azaltın) ve Translucency (şeffaf materyalleri minimize edin) olur.
+
+Unreal ile elde ettiğiniz photorealistik kalite, mimarlık ve ürün visualizasyonu pazarında ciddi rekabet avantajı sağlar. Bir sonraki derste bu bilgiyi tarayıcı ortamına taşıyan WebXR ile buluşacaksınız.`,
+    },
+    {
+      orderNo: 5,
+      title: 'WebXR ile Tarayıcı Tabanlı AR/VR',
+      transcript: `Unity ve Unreal uygulamaları kurulum gerektirirken WebXR, kullanıcının tarayıcıyı açıp URL'ye gitmesiyle anında VR/AR deneyim yaşamasını sağlar. Bu, B2C ürün demoları, eğitim platformları ve sanat galerilerinde dağıtım sürtünmesini sıfıra indiren devrim niteliğinde bir avantajdır.
+
+**WebXR Device API**
+
+WebXR, W3C standardıdır ve tüm modern tarayıcılarda (Chrome 79+, Edge, Firefox Reality) desteklenir. Temel API:
+
+\`\`\`javascript
+async function startVR() {
+  if (!navigator.xr) { alert('WebXR desteklenmiyor'); return; }
+  const supported = await navigator.xr.isSessionSupported('immersive-vr');
+  if (!supported) { alert('VR modu yok'); return; }
+  const session = await navigator.xr.requestSession('immersive-vr', {
+    requiredFeatures: ['local-floor'],
+    optionalFeatures: ['hand-tracking', 'hit-test'],
+  });
+  // session.requestAnimationFrame döngüsü başlatılır
+}
+\`\`\`
+
+Session açıldıktan sonra her frame'de session.requestAnimationFrame ile pose verileri (konum, rotasyon) alınır ve WebGL veya WebGPU ile sahne render edilir.
+
+**Three.js ile VR**
+
+Three.js, WebGL'in üzerine kurulu popüler bir 3D kütüphanesidir. VR entegrasyonu için VRButton yardımcısı kullanılır:
+
+\`\`\`javascript
+import * as THREE from 'three';
+import { VRButton } from 'three/addons/webxr/VRButton.js';
+import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.xr.enabled = true;
+document.body.appendChild(VRButton.createButton(renderer));
+
+// Controller modelleri
+const controllerModelFactory = new XRControllerModelFactory();
+const controller1 = renderer.xr.getController(0);
+const grip1 = renderer.xr.getControllerGrip(0);
+grip1.add(controllerModelFactory.createControllerModel(grip1));
+scene.add(controller1, grip1);
+
+renderer.setAnimationLoop(function() {
+  renderer.render(scene, camera);
+});
+\`\`\`
+
+**Babylon.js: Daha Kapsamlı WebXR Çözümü**
+
+Babylon.js, WebXR için daha yüksek seviyeli API sunar. WebXRDefaultExperience tek satırda tam VR deneyimi kurar:
+
+\`\`\`javascript
+const xrHelper = await scene.createDefaultXRExperienceAsync({
+  floorMeshes: [ground],
+  optionalFeatures: true,
+});
+// Teleportation otomatik etkin
+// Controller mesh'leri otomatik yüklenir
+// Physics integration hazır
+\`\`\`
+
+Babylon'un Inspector aracı (sahneye \`scene.debugLayer.show()\` ekleyerek açılır), performans metrikleri ve sahne ağacı incelemesi için güçlü bir araçtır.
+
+**A-Frame: Hızlı Prototipleme**
+
+A-Frame, HTML etiketleriyle VR sahnesi tanımlamanızı sağlar. JavaScript bilmeden VR prototipi oluşturabilirsiniz:
+
+\`\`\`html
+<html>
+  <head><script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script></head>
+  <body>
+    <a-scene>
+      <a-box position="-1 0.5 -3" color="#4CC3D9" shadow></a-box>
+      <a-sphere position="0 1.25 -5" color="#EF2D5E" shadow></a-box>
+      <a-sky color="#ECECEC"></a-sky>
+    </a-scene>
+  </body>
+</html>
+\`\`\`
+
+Mobil tarayıcıda açın, gyroscope ile 360° deneyim; WebXR destekli cihazda VR moduna geçin.
+
+**PWA + WebXR: Uygulama Mağazasız Dağıtım**
+
+Progressive Web App (PWA) tekniğiyle WebXR uygulamanızı ana ekrana eklenebilir, offline çalışabilir ve push notification gönderebilir hale getirebilirsiniz. manifest.json'a "display": "standalone" eklemek ve bir Service Worker kaydetmek yeterlidir. Quest'in tarayıcısında "Add to Home Screen" ile uygulamanız launcher'da görünür — App Lab'e veya Mağaza'ya başvuru gerektirmez.
+
+**Performans: WebXR'ın Sınırları**
+
+WebXR, native uygulamalara kıyasla %20-40 daha yüksek CPU/GPU overhead taşır. Bu sınırı aşmak için:
+- glTF/GLB formatı kullanın (OBJ/FBX yerine) — tarayıcı optimize eder.
+- Draco sıkıştırması ile model boyutunu %70-80 azaltın.
+- KTX2 / Basis texture formatı ile VRAM tüketimini düşürün.
+- Frustum culling ve instancing'i manuel olarak uygulayın.
+
+WebXR, düşük bariyer dağıtım modeli sayesinde pazara giriş hızında rakipsizdir. Bir sonraki ve son dersimizde bu derslerde edindiğiniz tüm bilgileri gerçek bir kurumsal ürüne dönüştüreceğiz.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Kapstone: Kurumsal VR Ürün Geliştirme',
+      transcript: `Bu son ders, program boyunca öğrendiklerinizi bir araya getirerek gerçek bir kurumsal VR ürünü teslim etmenizi sağlayacak. Bir eğitim simülatörü veya sanal showroom inşa ederek süreçten geçeceksiniz.
+
+**Proje Seçimi ve Kapsam Tanımı**
+
+İki proje seçeneği sunulmaktadır:
+
+**Seçenek A — Yangın Güvenliği Eğitim Simülatörü**: Bir fabrika ortamında yangın söndürme tüpü kullanımını öğreten etkileşimli VR simülasyonu. Kullanıcı tüpü alır, pimi çeker, nişan alır ve yangını söndürür. Başarı/başarısızlık metrikleri kayıt altına alınır.
+
+**Seçenek B — Otomobil Konfigüratörü VR Showroom**: Kullanıcının otomobilin rengini, döşemesini ve jant tasarımını değiştirebildiği, aracın içine girip oturabildiği sanal bir galeri. Sonunda konfigürasyonu e-posta ile gönderme seçeneği.
+
+Her iki proje de ortak bir mimari yapıya sahiptir: Sahne Yönetimi, Etkileşim Katmanı, Veri Takip ve UI/UX.
+
+**Sprint Planlaması (6 Hafta)**
+
+- **Hafta 1**: Gereksinimlerin belirlenmesi, kullanıcı senaryolarının (user story) yazılması, teknik mimari kararı (Unity/Unreal/WebXR). Çıktı: Product Backlog ve teknik mimari dökümanı.
+- **Hafta 2**: Core loop implementasyonu — temel etkileşim, locomotion, ilk interactable nesne. Çıktı: Oynanabilir prototip.
+- **Hafta 3**: Görsel ve ses tasarımı — materyaller, ışıklandırma, spatial audio, UI panelleri. Çıktı: Görsel açıdan yeterli demo.
+- **Hafta 4**: Veri takibi ve backend entegrasyonu — kullanıcı oturumu, başarı metrikleri, REST API bağlantısı. Çıktı: Çalışan backend.
+- **Hafta 5**: Kullanıcı testi ve iterasyon — 5 kişiyle playtest, cybersickness raporu, UX düzeltmeleri. Çıktı: Test raporu ve revize build.
+- **Hafta 6**: Polishing ve demo hazırlığı — bug fix, performans optimizasyonu, sunum materyalleri. Çıktı: Release build + portfolyo dökümanı.
+
+**Müşteri Gereksinimleri Analizi**
+
+Kurumsal bir müşteriye sunum yaparken şu soruları yanıtlamanız beklenir:
+
+1. Hangi donanım platformu hedefleniyor? (Mevcut cihaz envanteri?)
+2. Kullanıcı profili nedir? (Teknik yetkinlik, yaş, fiziksel kısıtlar?)
+3. Başarı metrikleri neler? (Tamamlanma oranı, süre, hata sayısı?)
+4. Mevcut LMS veya CRM ile entegrasyon gerekli mi?
+5. GDPR/KVKK uyumluluğu nasıl sağlanacak?
+
+Bu sorular, teknik kararları doğrudan etkiler: Eğer müşterinin mevcut 50 adet Meta Quest 2'si varsa, Unreal'in PCVR özelliklerini kullanmak anlamsızdır.
+
+**Performans Audit Checklist**
+
+Teslim öncesi şu listeyi kontrol edin:
+- [ ] 90 FPS (standalone) / 120 FPS (PCVR) kararlı mı?
+- [ ] Oyun başlangıcından ilk etkileşilebilir nesneye kadar 3 saniye altında mı?
+- [ ] APK / executable boyutu makul mi? (Quest için 1GB altı önerilir)
+- [ ] Tüm UI elementleri 0.5m-2m mesafede okunabilir mi?
+- [ ] Teleportation çalışıyor ve teleport alanları net işaretlenmiş mi?
+- [ ] Ses seviyesi headset maksimumunda kulağa zarar vermeyecek düzeyde mi?
+- [ ] Crash analitik sistemi entegre mi? (Sentry veya Unity Analytics)
+
+**Demo Day Hazırlığı**
+
+Demo sunarken üç anlatı katmanını hazırlayın:
+1. **Problem**: "Yangın güvenliği eğitimi her yıl 40 saat yüz yüze eğitim gerektiriyor ve simülasyon imkânı yok."
+2. **Çözüm**: "VR simülatörümüz, her çalışan için bireysel, ölçeklenebilir ve güvenli pratik ortamı sunar."
+3. **Sonuç**: "Pilot programda %73 oranında öğrenme hızı artışı ve %40 oranında eğitim maliyeti düşüşü gözlemlendi."
+
+ROI (Return on Investment) hesaplaması müşteriyi ikna etmenin en güçlü yoludur. Prototiple birlikte hazırladığınız ROI analizi, satış sürecini kısaltır.
+
+**Portfolyo Dökümanı**
+
+Her proje için şunları belgeleyin: teknik kararlar ve gerekçeleri (ADR formatında), performans benchmark'ları (başlangıç vs final), kullanıcı testi bulguları, bilinen sınırlamalar ve gelecek geliştirme yol haritası. Bu döküman, iş görüşmelerinde teknik yetkinliğinizi somutlaştırır ve danışmanlık tekliflerinizde referans olarak kullanılır.
+
+Bu programı tamamladınız. XR geliştirme, hızla büyüyen ve uzman açığının büyük olduğu bir alan. Öğrendiklerinizi gerçek projelerde uygulayın, topluluklara katılın (AWE, VRARA, XR Association) ve portfolyonuzu canlı tutun.`,
+    },
   ]
 
   for (const lesson of vrLessons) {
