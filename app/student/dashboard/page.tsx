@@ -11,7 +11,7 @@ export default async function StudentDashboardPage() {
 
   const userId = BigInt(session.user.id)
 
-  const [enrollments, paymentRequests, user] = await Promise.all([
+  const [enrollments, paymentRequests, user, announcements] = await Promise.all([
     prisma.courseEnrollment.findMany({
       where: { userId },
       include: { course: { select: { id: true, title: true, category: true } } },
@@ -34,6 +34,11 @@ export default async function StudentDashboardPage() {
         _count: { select: { applications: true, certificates: true } },
       },
     }),
+    prisma.announcement.findMany({
+      where: { targetRole: { in: ['ALL', 'STUDENT'] } },
+      orderBy: { createdAt: 'desc' },
+      take: 3,
+    }),
   ])
 
   const stats = [
@@ -51,6 +56,27 @@ export default async function StudentDashboardPage() {
           Merhaba, <span className="text-cyber-green">{session.user.name}</span>
         </h1>
       </div>
+
+      {/* DUYURULAR */}
+      {announcements.length > 0 && (
+        <div>
+          <div className="cyber-section-title">Duyurular</div>
+          <div className="space-y-3">
+            {announcements.map((a) => (
+              <div key={a.id.toString()} className="cyber-card flex gap-3 items-start">
+                <span className="text-lg mt-0.5">📢</span>
+                <div className="flex-1 min-w-0">
+                  <p className="font-mono text-xs font-bold text-cyber-text">{a.title}</p>
+                  <p className="font-mono text-xs text-cyber-muted mt-0.5 leading-relaxed">{a.body}</p>
+                  <p className="font-mono text-[10px] text-cyber-muted/60 mt-1">
+                    {new Date(a.createdAt).toLocaleDateString('tr-TR')}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Stats row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
