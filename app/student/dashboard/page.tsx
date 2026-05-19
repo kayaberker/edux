@@ -11,10 +11,19 @@ export default async function StudentDashboardPage() {
 
   const userId = BigInt(session.user.id)
 
-  const [enrollments, paymentRequests, user, announcements] = await Promise.all([
+  const [enrollments, paymentRequests, user, announcements, completedProgress] = await Promise.all([
     prisma.courseEnrollment.findMany({
       where: { userId },
-      include: { course: { select: { id: true, title: true, category: true } } },
+      include: {
+        course: {
+          select: {
+            id: true,
+            title: true,
+            category: true,
+            _count: { select: { lessons: true } },
+          },
+        },
+      },
       orderBy: { enrolledAt: 'desc' },
     }),
     prisma.paymentRequest.findMany({
@@ -39,7 +48,17 @@ export default async function StudentDashboardPage() {
       orderBy: { createdAt: 'desc' },
       take: 3,
     }),
+    prisma.userProgress.findMany({
+      where: { userId, isCompleted: true },
+      select: { lesson: { select: { courseId: true } } },
+    }),
   ])
+
+  const completedByCourse = completedProgress.reduce((acc, p) => {
+    const id = p.lesson.courseId.toString()
+    acc[id] = (acc[id] ?? 0) + 1
+    return acc
+  }, {} as Record<string, number>)
 
   const stats = [
     { label: 'Kayıtlı Kurs',  value: enrollments.length,              color: 'text-cyber-green',  border: 'border-cyber-green/20' },
@@ -91,37 +110,71 @@ export default async function StudentDashboardPage() {
       {/* Enrolled courses */}
       <div>
         <div className="cyber-section-title">Kayıtlı Kurslarım</div>
-        <Card>
-          {enrollments.length === 0 ? (
-            <p className="font-mono text-xs text-cyber-muted text-center py-6">
-              Henüz kayıtlı kursunuz yok.{' '}
-              <Link href="/application/apply" className="text-cyber-green hover:underline">Başvur →</Link>
-            </p>
-          ) : (
-            <Table>
-              <thead><tr>
-                <Th>Kurs</Th><Th>Kategori</Th><Th>Durum</Th><Th>İşlem</Th>
-              </tr></thead>
-              <tbody>
-                {enrollments.map((e) => (
-                  <tr key={e.id.toString()}>
-                    <Td className="font-mono text-xs text-cyber-text">{e.course.title}</Td>
-                    <Td><Badge status={e.course.category} /></Td>
-                    <Td><Badge status={e.accessStatus} /></Td>
-                    <Td>
-                      {e.accessStatus === 'ACTIVE' && (
-                        <Link href={`/student/course/${e.course.id}`}
-                              className="font-mono text-[10px] text-cyber-green hover:text-cyber-text uppercase tracking-widest transition-colors">
-                          Kursa Git →
-                        </Link>
-                      )}
-                    </Td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          )}
-        </Card>
+        {enrollments.length === 0 ? (
+          <p className="font-mono text-xs text-[#8b919d] py-4">
+            Henüz kayıtlı kursunuz yok.{' '}
+            <Link href="/application/apply" className="text-[#40efb7] hover:underline">
+              Başvur →
+            </Link>
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {enrollments.map((e) => {
+              const completedCount = completedByCourse[e.course.id.toString()] ?? 0
+              const totalCount = e.course._count.lessons
+              const pct = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100)
+              return (
+                <div key={e.id.toString()} className="cyber-card flex flex-col gap-3 p-4">
+                  {/* Kategori + başlık */}
+                  <div>
+                    <span className="font-mono text-[10px] text-[#8b919d] uppercase tracking-widest">
+                      {e.course.category}
+                    </span>
+                    <p className="font-mono text-sm font-bold text-[#dee1fa] mt-0.5 line-clamp-2">
+                      {e.course.title}
+                    </p>
+                  </div>
+
+                  {/* İlerleme çubuğu */}
+                  {totalCount > 0 && (
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="font-mono text-[10px] text-[#8b919d]">
+                          {completedCount} / {totalCount} ders
+                        </span>
+                        <span className="font-mono text-[10px] text-[#40efb7]">%{pct}</span>
+                      </div>
+                      <div className="h-1 bg-[#414751] rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#40efb7] rounded-full transition-all duration-500"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Aksiyon */}
+                  <div className="mt-auto pt-1">
+                    {e.accessStatus === 'ACTIVE' && pct === 100 ? (
+                      <span className="font-mono text-[10px] text-[#40efb7] font-bold">
+                        ✓ Tamamlandı
+                      </span>
+                    ) : e.accessStatus === 'ACTIVE' ? (
+                      <Link
+                        href={`/student/course/${e.course.id}`}
+                        className="font-mono text-[10px] text-[#40efb7] hover:text-[#dee1fa] uppercase tracking-widest transition-colors"
+                      >
+                        Kursa Git →
+                      </Link>
+                    ) : (
+                      <Badge status={e.accessStatus} />
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       {/* Payment requests */}
