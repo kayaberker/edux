@@ -20,6 +20,10 @@ enum CourseCategory {
   VR
   AI
   CODE
+  CYBER
+  CLOUD
+  BLOCKCHAIN
+  DATA
 }
 
 enum ApplicationStatus {
