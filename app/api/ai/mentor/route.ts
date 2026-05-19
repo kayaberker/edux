@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/backend/auth'
-import { askMentor, canAccessCourse, ChatMessage } from '@/backend/modules/ai/ai.service'
+import { askMentor, canAccessCourse } from '@/backend/modules/ai/ai.service'
 import { z } from 'zod'
 
 const chatMessageSchema = z.object({
   role: z.enum(['user', 'model']),
-  text: z.string().min(1),
+  text: z.string().min(1).max(2000),
 })
 
 const mentorSchema = z.object({
@@ -23,14 +23,18 @@ export async function POST(req: NextRequest) {
   const parsed = mentorSchema.safeParse(body)
   if (!parsed.success) return NextResponse.json({ error: 'Geçersiz veri' }, { status: 422 })
 
+  if (!process.env.GEMINI_API_KEY) {
+    return NextResponse.json({ error: 'AI servisi aktif değil' }, { status: 503 })
+  }
+
   const userId = BigInt(session.user.id)
   const hasAccess = await canAccessCourse(userId, parsed.data.courseId)
   if (!hasAccess) return NextResponse.json({ error: 'Erişim izni yok' }, { status: 403 })
 
-  if (!process.env.GEMINI_API_KEY) {
-    return NextResponse.json({ error: 'AI servisi yapılandırılmamış' }, { status: 503 })
+  try {
+    const answer = await askMentor(parsed.data.courseId, parsed.data.messages)
+    return NextResponse.json({ ok: true, answer })
+  } catch {
+    return NextResponse.json({ error: 'Yanıt alınamadı' }, { status: 500 })
   }
-
-  const answer = await askMentor(parsed.data.courseId, parsed.data.messages as ChatMessage[])
-  return NextResponse.json({ ok: true, answer })
 }

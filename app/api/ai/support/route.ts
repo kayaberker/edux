@@ -13,10 +13,14 @@ export async function POST(req: NextRequest) {
   const parsed = supportSchema.safeParse(body)
   if (!parsed.success) return NextResponse.json({ error: 'Geçersiz veri' }, { status: 422 })
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.GEMINI_API_KEY) {
     return NextResponse.json({ ok: true, answer: 'AI servisi şu an aktif değil. Lütfen destek ekibimizle iletişime geçin.' })
   }
 
-  const answer = await askSupport(parsed.data.question)
-  return NextResponse.json({ ok: true, answer })
+  try {
+    const answer = await askSupport(parsed.data.question)
+    return NextResponse.json({ ok: true, answer })
+  } catch {
+    return NextResponse.json({ error: 'Yanıt alınamadı' }, { status: 500 })
+  }
 }
