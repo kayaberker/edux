@@ -1175,14 +1175,255 @@ Bu programda LLM mimarisi, prompt mühendisliği, RAG, agent sistemleri, otomasy
   // ─── DERSLER — ELITE CODING LAB ───────────────────────────────────────────
 
   const codeLessons = [
-    { orderNo: 1, title: 'TypeScript Derinlemesine: Type System & Patterns', transcript: 'Advanced generics, conditional types, mapped types ve template literal types. Decorator pattern, dependency injection. Branded types ve phantom types ile type-safe API\'lar. tsc compiler API ve code generation.' },
-    { orderNo: 2, title: 'Backend Mimarisi: Clean Architecture & DDD', transcript: 'Clean Architecture katmanları: domain, application, infrastructure. Domain-Driven Design taktikleri: entity, value object, aggregate, repository. CQRS ve event sourcing ile read/write ayrımı.' },
-    { orderNo: 3, title: 'Distributed Systems: Microservices & Mesajlaşma', transcript: 'Microservice decomposition stratejileri. Kafka ile event streaming, RabbitMQ ile task queuing. Distributed transactions: saga pattern, outbox pattern. Service mesh: Istio temelleri.' },
-    { orderNo: 4, title: 'Veritabanı Mühendisliği: PostgreSQL Internals', transcript: 'MVCC, WAL ve vacuum mekanizmaları. B-tree, GIN, GiST index yapıları. Query planner: EXPLAIN ANALYZE okuma. Partitioning, sharding ve logical replication. Connection pooling: PgBouncer yapılandırması.' },
-    { orderNo: 5, title: 'DevOps: Docker, Kubernetes & CI/CD', transcript: 'Multi-stage Dockerfile optimizasyonu. Kubernetes: pod, deployment, service, ingress. Helm chart yazımı. GitHub Actions ile CI pipeline. ArgoCD ile GitOps ve progressive delivery.' },
-    { orderNo: 6, title: 'Performans Mühendisliği & Profiling', transcript: 'Node.js flame graph analizi ile V8 profiling. Load testing: k6 ile senaryo yazımı ve threshold belirleme. N+1 query tespiti ve Dataloader pattern. Redis caching stratejileri: cache-aside, write-through.' },
-    { orderNo: 7, title: 'Güvenlik: OWASP & Production Sertleştirme', transcript: 'OWASP Top 10: SQL injection, XSS, CSRF, IDOR önleme teknikleri. JWT güvenliği: alg confusion, key confusion saldırıları. Rate limiting ve bot koruması. Secrets management: HashiCorp Vault entegrasyonu.' },
-    { orderNo: 8, title: 'Kapstone: Production-Grade Sistem Teslimi', transcript: 'Sıfırdan ölçeklenebilir bir SaaS platformu inşa et. Architecture Decision Records (ADR) yazımı. Production checklist: monitoring, alerting, runbook. Live deployment ve load test altında demo.' },
+    {
+      orderNo: 1,
+      title: 'TypeScript Derinlemesine: Type System & Patterns',
+      transcript: `Bu ders, TypeScript'in yüzeysel kullanımından derinine geçişi kapsar. Senior bir TypeScript geliştiricisinin günlük araç seti olan ileri tip sistemi özelliklerini ve tasarım kalıplarını öğreniyoruz.
+
+Advanced Generics
+Generics, TypeScript'in en güçlü özelliğidir. Temel kullanımın ötesinde: Conditional Types (T extends U ? X : Y), infer anahtar kelimesi ile tip çıkarımı, Mapped Types ile mevcut tipleri dönüştürme ve Template Literal Types ile string tip kombinasyonları. Örneğin EventMap tipini kullanarak on('click', handler) çağrısında handler'ın otomatik olarak doğru Event tipini almasını sağlamak, üst düzey generic kullanımına örnektir.
+
+Branded Types ve Phantom Types
+Primitive tiplerin yanlış kullanımını derleme zamanında yakalamak için branded (damgalı) tipler kullanılır. Örneğin UserId ve OrderId her ikisi de string olsa da birbirinin yerine kullanılmamalıdır. Brand tekniği, tip düzeyinde bu güvenceyi verir: type UserId = string & { readonly _brand: "UserId" }. Bu sayede kullanıcı ID'sini sipariş ID'si yerine geçirme hatası runtime yerine derleme anında yakalanır.
+
+Decorator Pattern
+TypeScript dekoratörleri sınıf, metot, accessor, özellik ve parametre üzerinde çalışır. Gerçek dünya kullanımı: @Injectable() ile dependency injection, @Log() ile otomatik loglama, @Validate() ile giriş doğrulama. Dekoratörler çapraz kesişen endişeleri (cross-cutting concerns) kod tekrarı olmadan çözer.
+
+Dependency Injection Container
+Büyük uygulamalarda bağımlılık yönetimi için DI container kaçınılmazdır. tsyringe veya InversifyJS kütüphaneleri, servis bağımlılıklarını merkezi olarak tanımlamanızı ve test sırasında mock'larla değiştirmenizi sağlar.
+
+tsc Compiler API
+TypeScript'in compiler API'si, kaynak kodu AST (Abstract Syntax Tree) olarak okuyup dönüştürmenizi sağlar. Kullanım alanları: kod üretimi (prisma, graphql-codegen), linting kuralları, otomatik migration araçları. Büyük monorepolarda özel kod kalitesi araçları geliştirmek için güçlü bir temeldir.
+
+Strict Mode ve Tip Güvenliği
+tsconfig.json'da "strict": true ayrı ayrı şu bayrakları açar: strictNullChecks, noImplicitAny, strictFunctionTypes, strictPropertyInitialization. Her biri farklı kategorideki hataları yakalar. Büyük bir kodu strict mode'a geçirmek aşamalı yapılır: @ts-nocheck ile başlayıp dosya dosya temizleme stratejisi en yaygın yaklaşımdır.
+
+Pratik Uygulama
+Bu derste şunları yapın: (1) Mevcut bir JavaScript projesini TypeScript'e migrate edin. (2) Generic bir Repository<T> arayüzü tasarlayın. (3) Branded types ile Domain Model'inizi tip güvenceli hale getirin. (4) En az bir dekoratör yazın ve test edin.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Backend Mimarisi: Clean Architecture & Domain-Driven Design',
+      transcript: `Büyük uygulamaların zamanla bakımı zorlaşır. Bu ders, on yıllar boyunca ölçeklenebilen ve test edilebilen backend mimarileri inşa etmenin yolunu öğretiyor.
+
+Clean Architecture'ın Katmanları
+Robert C. Martin'in Clean Architecture modeli, kodu dört eşmerkezli halkada düzenler. İçten dışa: Entities (iş kuralları), Use Cases (uygulama mantığı), Interface Adapters (kontrolcüler, presenter'lar) ve Frameworks & Drivers (veritabanı, web framework, UI). Kritik kural: bağımlılık yalnızca dışarıdan içeriye akar. Bir Use Case, veritabanı detaylarını bilmez; sadece Repository arayüzüyle konuşur.
+
+Domain-Driven Design Taktikleri
+DDD, karmaşık iş alanlarını yazılıma doğru yansıtmak için bir dil ve model seti sunar.
+
+Entity: Kimliğiyle tanımlanan nesne. Order bir entity'dir; ID değişmeden içerik değişebilir.
+Value Object: Kimliği değil değeri önemli olan nesne. Money(100, "TRY") bir value object'tir; iki ayrı Money(100, "TRY") nesnesi birbirine eşittir.
+Aggregate: Birlikte değişen entity ve value object kümesi. Order, OrderLine'ları içerir; Order kökten yönetilir.
+Repository: Aggregate köklerini saklamak ve almak için soyutlama. Veritabanı detayları interface'in arkasına gizlenir.
+Domain Events: Bir iş olayını temsil eden mesaj. "OrderPlaced", "PaymentReceived" gibi. Farklı bounded context'ler bu olaylar üzerinden iletişim kurar.
+
+CQRS: Okuma ve Yazma Ayrımı
+Command Query Responsibility Segregation, okuma ve yazma modellerini birbirinden ayırır. Yazma tarafı (Command) normalize edilmiş domain modeli kullanır; okuma tarafı (Query) denormalize, hızlı sorgu için optimize edilmiş view model'ler kullanır. Bu ayrım, yüksek trafikli sistemlerde hem performans hem de bakım kolaylığı sağlar.
+
+Event Sourcing
+Geleneksel yaklaşım: nesnenin son halini veritabanına kaydeder. Event sourcing: her değişikliği olay olarak kaydeder. Hesap bakiyesi 1000 TL yerine [Deposit(500), Deposit(700), Withdraw(200)] olarak saklanır. Avantajlar: tam denetim izi, zaman yolculuğu (belirli bir andaki duruma dönme), event replay ile yeni projeksiyon üretme.
+
+Bounded Context ve Ubiquitous Language
+Büyük sistemlerde tek bir domain modeli yerine sınırlı bağlamlar (bounded context) tercih edilir. Satış bağlamında "Customer" ile Destek bağlamındaki "Customer" farklı niteliklere sahip olabilir. Her bounded context kendi ubiquitous language'ini (iş ve teknik ekibin ortak dili) geliştirir.
+
+Ne Zaman Kullanmalı?
+CRUD ağırlıklı, basit iş kurallarına sahip uygulamalar için DDD overkill olabilir. Karmaşık iş mantığı, birden fazla ekip, yıllarca sürecek geliştirme — bu koşullar DDD'yi zorunlu kılar. Mimari karar verirken YAGNI (You Aren't Gonna Need It) ilkesini unutmayın.`,
+    },
+    {
+      orderNo: 3,
+      title: 'Distributed Systems: Microservices & Event-Driven Architecture',
+      transcript: `Monolitik mimarinin sınırlarını aştıktan sonra microservices ve event-driven sistemler devreye girer. Bu ders, dağıtık sistemlerin temel sorunlarını ve çözümlerini kapsar.
+
+Microservice Decomposition Stratejileri
+Bir monolit nasıl parçalanır? İki temel strateji:
+
+Domain decomposition: Bounded context sınırlarını servis sınırları olarak kullanmak. "Sipariş Servisi", "Envanter Servisi", "Bildirim Servisi" gibi.
+Capability decomposition: İş yeteneklerine göre bölme. Nadiren önerilir; domain sınırları genellikle daha stabilidir.
+
+Strangler Fig Pattern: Monolitin yanına yeni servisler inşa ederek, trafiği kademeli olarak yeni servislere yönlendirmek. Büyük bang rewrite'ın riskini ortadan kaldırır.
+
+Apache Kafka ile Event Streaming
+Kafka, yüksek hacimli event stream'leri için endüstri standardıdır. Temel kavramlar: Topic (event kategorisi), Partition (paralellik ve ölçeklenme birimi), Consumer Group (yük dengeleme), Offset (okuma pozisyonu). Producer bir topic'e event yazar; birden fazla consumer group bağımsız olarak aynı event'i tüketebilir — bu, fan-out senaryoları için güçlüdür. Sipariş oluşturulduğunda: Ödeme Servisi, Envanter Servisi ve Bildirim Servisi aynı event'i alır ve bağımsız işler.
+
+Saga Pattern: Dağıtık Transaction
+Microservices'te geleneksel ACID transaction mümkün değildir. Saga pattern, bir iş sürecini yerel transactionlar zinciri olarak modeller. Choreography Saga: her servis event yayar ve diğer servislerin eventlerine abone olur; merkezi koordinasyon yoktur. Orchestration Saga: merkezi bir orkestratör her adımı çağırır ve başarısız adımlarda compensating action tetikler.
+
+Outbox Pattern: Güvenilir Event Yayınlama
+"Veritabanına yaz VE Kafka'ya event yayımla" işlemi atomik değildir. İkisi arasında sistem çökerse tutarsızlık oluşur. Outbox pattern: event'leri veritabanındaki "outbox" tablosuna aynı transaction içinde yaz; ayrı bir process bu tabloyu okuyarak Kafka'ya iletir. Bu "at-least-once delivery" garantisi sağlar; idempotency ile "exactly-once" semantiğine yaklaşılır.
+
+Service Mesh: Istio
+Servisler arası iletişimi yönetmek için service mesh kullanılır. Istio, her pod'a bir sidecar proxy (Envoy) ekler. Bu proxy: mutual TLS (mTLS) ile şifreleme, circuit breaker, retry, timeout, traffic shaping ve distributed tracing sağlar. Uygulama kodu altyapı detaylarıyla uğraşmaz.
+
+Operasyonel Zorluklar
+Microservices'e geçişin gerçek maliyeti: servis keşfi (service discovery), distributed tracing (Jaeger, Zipkin), log aggregation (ELK Stack), health check'ler, deployment complexity artışı. Bu operasyonel yük için hazır olmadan monolitten ayrılmak "distributed monolith" yaratır — en kötü senaryo.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Veritabanı Mühendisliği: PostgreSQL Internals & Optimizasyon',
+      transcript: `PostgreSQL dünyanın en gelişmiş açık kaynak ilişkisel veritabanıdır. Bu ders, yüzeysel kullanımdan gerçek mühendisliğe geçişi sağlar.
+
+MVCC: Çok Sürümlü Eşzamanlılık Kontrolü
+PostgreSQL'in eşzamanlılık modeli MVCC'ye (Multi-Version Concurrency Control) dayanır. Her transaction, o ana ait veritabanının tutarlı bir snapshot'ını görür. Yazma işlemleri okuma işlemlerini, okuma işlemleri yazma işlemlerini bloklamaz. Bunun mümkün olması için her satır birden fazla versiyon (tuple) saklayabilir. Eski versiyonlar VACUUM işlemiyle temizlenir.
+
+WAL: Write-Ahead Log
+Veri bütünlüğünün temeli. Her değişiklik önce WAL'a yazılır, sonra disk'teki gerçek sayfaya uygulanır. Sistem çöktüğünde WAL replay edilerek veritabanı tutarlı duruma getirilir. WAL aynı zamanda streaming replication'ın veri taşıyıcısıdır; standby sunucular primary'den WAL dosyalarını alarak senkronize olur.
+
+Index Yapıları
+B-tree: Varsayılan index tipi. Eşitlik (=) ve aralık (<, >, BETWEEN) sorgularında çalışır.
+GIN (Generalized Inverted Index): Diziler, JSON ve full-text search için ideal. "Bu kelimeyi içeren satırları bul" sorguları GIN olmadan table scan gerektirir.
+GiST (Generalized Search Tree): Coğrafi veri (PostGIS), geometri ve özel veri tipleri için. Yakınlık sorguları (K-NN search) GiST gerektirir.
+BRIN (Block Range Index): Çok büyük sıralı tablolar için. Zaman serisi verisi, log tabloları için kullanışlıdır; minimal alan kaplar.
+Partial Index: Sadece belirli satırları indeksler. "WHERE is_active = true" koşuluyla sadece aktif kullanıcıları indekslemek, index boyutunu küçültür ve sorguları hızlandırır.
+
+EXPLAIN ANALYZE Okuma
+Sorgu performans sorunlarını teşhis etmenin birincil yolu. "Seq Scan" büyük tablolarda tehlike işareti: index yoktur veya planner kullanmıyor. "Rows Removed by Filter" yüksekse index seçici değildir. "Hash Join" vs "Nested Loop" seçimi tabloların boyutuna göre yapılır; yanlış tercih büyük yavaşlamalara yol açar. "cost=X..Y" satırda X başlangıç maliyeti, Y toplam maliyet; "actual time=X..Y" gerçek çalışma süresini gösterir.
+
+Partitioning
+Büyük tablolar (100M+ satır) için partitioning kaçınılmazdır. Range partitioning: tarihe göre aylık/yıllık partition. List partitioning: ülke veya kategori gibi discrete değerlere göre. Hash partitioning: eşit dağılım için. Partition pruning sayesinde planner sadece ilgili partition'ları tarar.
+
+Connection Pooling: PgBouncer
+PostgreSQL her bağlantı için yeni bir işlem (process) başlatır. 10.000 eşzamanlı bağlantı 10.000 process demektir. PgBouncer, transaction pooling modunda çalışarak az sayıda fiziksel bağlantıyla çok sayıda uygulama bağlantısına hizmet verir. max_client_conn ve default_pool_size değerleri dikkatli ayarlanmalıdır.
+
+Pratik Performans Checklist
+- Tüm foreign key'lerde index var mı?
+- Sık sorgulanan sütunlarda index var mı?
+- N+1 query var mı? (application log'dan tespit)
+- autovacuum düzenli çalışıyor mu?
+- slow query log aktif mi? (log_min_duration_statement = 500ms)
+- Tablo istatistikleri güncel mi? (ANALYZE)`,
+    },
+    {
+      orderNo: 5,
+      title: 'DevOps: Docker, Kubernetes & Modern CI/CD',
+      transcript: `"Bende çalışıyor" artık geçerli bir mazeret değil. Bu ders, geliştirme ortamından production'a tutarlı ve güvenilir yazılım teslimini sağlayan DevOps pratiklerini kapsar.
+
+Docker: Konteyner Temelleri
+Docker, uygulamayı bağımlılıklarıyla birlikte izole bir container'da paketler. Multi-stage Dockerfile, final image boyutunu dramatik azaltır: build aşamasında derleyici ve araçlar bulunur, final aşamada sadece çalışma zamanı bileşenleri kalır. Node.js uygulaması için tipik optimizasyon: node:20-alpine base image, sadece production bağımlılıklarını yükleme (.dockerignore ile node_modules hariç tutma), non-root kullanıcıyla çalıştırma. Sonuç: 1.2 GB yerine 180 MB image.
+
+Kubernetes: Konteyner Orkestrasyonu
+Kubernetes (K8s), container'ları ölçekte çalıştırmak için endüstri standardıdır. Temel objeler: Pod (bir veya daha fazla container), Deployment (Pod'ların kaç kopya çalışacağını ve nasıl güncelleneceğini tanımlar), Service (Pod'lara sabit IP ve DNS adı sağlar), Ingress (HTTP/HTTPS trafiğini servislere yönlendirir), ConfigMap ve Secret (yapılandırma ve hassas verileri kod dışında yönetir). Rolling update ile sıfır kesinti güncellemesi: yeni Pod'lar ayağa kalkar, eski Pod'lar kademeli olarak kapatılır. Rollback tek komutla yapılır.
+
+Helm: Kubernetes Paket Yöneticisi
+Helm chart, Kubernetes manifest'lerini şablonlayan ve sürümlendiren bir paket yapısıdır. Aynı chart farklı values.yaml dosyalarıyla development, staging ve production ortamlarında farklı yapılandırmalarla kullanılabilir. Topluluk chart'ları (NGINX, PostgreSQL, Redis) Artifact Hub üzerinden bulunabilir.
+
+GitHub Actions: CI Pipeline
+Her push'ta otomatik çalışan bir CI pipeline şunları yapmalı: bağımlılık kurulumu, lint kontrolü, unit ve integration testleri, build doğrulaması, Docker image build ve registry'e push, güvenlik taraması (Trivy veya Snyk). Pull request'e merge edilmeden önce tüm bu adımlar yeşil olmalıdır.
+
+ArgoCD ile GitOps
+GitOps, infrastructure ve uygulama konfigürasyonunu Git'te tanımlar; ArgoCD Git'i sürekli izleyerek cluster'ı istenen duruma getirir. Deployment'lar artık komut çalıştırarak değil, Git commit yaparak gerçekleştirilir. Bu, tam denetlenebilirlik ve kolayca rollback imkanı sağlar.
+
+Progressive Delivery
+Tüm kullanıcılara aynı anda yeni versiyon vermek risklidir. Argo Rollouts ile: Canary deployment (%5 → %20 → %50 → %100), Blue-Green deployment (iki ortam arasında anlık geçiş), A/B testing (farklı kullanıcı segmentlerine farklı versiyon). Metrikler (hata oranı, latency) otomatik analiz edilir; eşik aşılırsa rollback tetiklenir.
+
+Monitoring Stack
+Prometheus (metrik toplama) + Grafana (görselleştirme) + Alertmanager (uyarı) kombinasyonu Kubernetes monitoring'in standart yığınıdır. Loki ile log aggregation ve Jaeger ile distributed tracing eklendiğinde tam observability elde edilir. "Four Golden Signals": latency, traffic, errors, saturation.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Performans Mühendisliği: Profiling, Caching & Load Testing',
+      transcript: `Performans sorunları production'da baş gösterir; ancak teşhis edilmeden çözülemez. Bu ders, sistemlerin neden yavaş olduğunu tespit etmenin ve hızlandırmanın yollarını öğretiyor.
+
+Node.js Profiling: V8 ve Flame Graph
+Node.js'in tek thread mimarisi, CPU-bound işlemlerde tüm event loop'u bloklayabilir. V8 profiler etkinleştirildiğinde her fonksiyonun ne kadar CPU zamanı tükettiği ölçülür. Sonuçlar speedscope.app veya VS Code'un CPU profiler'ında flame graph olarak görselleştirilir. Flame graph'ta yatay eksen CPU süresi (genişlik), dikey eksen call stack derinliğidir. "Hot path" — en geniş ve yüksek olan kolon — optimize edilecek ilk noktadır.
+
+Node.js Specific Sorunlar
+Event loop lag: Bir operasyon 10ms'den uzun süre event loop'u bloklamasın. clinic.js aracı bu problemi tespit eder. Worker threads: CPU-yoğun görevler (image processing, crypto) için worker thread kullanın. Stream API: Büyük dosyaları bellekte tutmak yerine stream ile pipe edin.
+
+Load Testing: k6
+k6, JavaScript ile senaryo yazılan açık kaynak load testing aracıdır. Virtual user sayısı, ramp-up süresi, hedef RPS (request per second) ve threshold'lar tanımlanır. Threshold aşılırsa pipeline başarısız sayılır. Gerçekçi senaryo: kullanıcı login yapar, ürün listesine bakar, sepete ekler, checkout yapar — tüm bu adımlar k6 script'inde tanımlanır ve %95 percentile response time 200ms altında kalacak şekilde threshold belirlenir.
+
+N+1 Query Problemi
+ORM kullanan uygulamaların en yaygın performans killerı. 100 kullanıcı çekerken her kullanıcının siparişleri için ayrı query = 101 query. Çözüm: eager loading (Prisma'da "include"), DataLoader pattern (N sorguyu 1'e indirger, batch eder). Query log'larını izleyerek N+1 tespiti yapın.
+
+Redis Caching Stratejileri
+Cache-aside: Uygulama önce cache'e bakar; miss olursa veritabanından okur ve cache'e yazar. En yaygın ve esnek strateji.
+Write-through: Veriye yazarken hem veritabanına hem cache'e yazılır. Cache daima günceldir ama yazma yavaşlar.
+Write-behind: Cache'e yaz, veritabanı güncellemeyi asenkron yap. En hızlı yazma performansı ama veri kaybı riski.
+TTL ve Cache Invalidation: "Önbellekte iki zor şey vardır: cache invalidation ve isimlendirme." Her cache entry'nin ne zaman geçersiz olacağını önceden düşünün.
+
+Database Query Optimizasyonu
+Slow query log'unda ilk 10 sorguya odaklanın. EXPLAIN ANALYZE ile fiziksel planı okuyun. Index eksik mi? Sütun selectivity düşük mü? JOIN sırası doğru mu? Connection pool tükeniyor mu? Bu soruları yanıtlamadan "sunucuyu büyütelim" çözüme gitmek pahalıdır ve problemi ertelemekten ibarettir.
+
+Sonuç: Performans Kültürü
+Performans tek seferlik bir iş değil, sürekli bir pratiktir. Her sprint'te bir performance budget (bütçe) belirleyin: sayfa yükleme 2 saniye altı, API endpoint 100ms altı. CI'da otomatik performans testi ekleyin. Regresyon hemen görülür.`,
+    },
+    {
+      orderNo: 7,
+      title: 'Güvenlik: OWASP Top 10 & Production Sertleştirme',
+      transcript: `Güvenlik, geriye dönük eklemek yerine baştan inşa edilmesi gereken bir katmandır. Bu ders, production sistemlerini korumanın pratik tekniklerini öğretiyor.
+
+OWASP Top 10: 2023 Güncel Liste
+1. Broken Access Control: Kullanıcıların yetkisiz kaynaklara erişmesi. IDOR (Insecure Direct Object Reference) en yaygın formu: /api/orders/12345 URL'sinde başka kullanıcının siparişine erişmek. Her API endpoint'inde sahiplik doğrulaması zorunludur.
+
+2. Cryptographic Failures: Hassas veriyi şifresiz saklamak veya zayıf şifreleme kullanmak. Parolalar bcrypt/Argon2 ile hash'lenmeli, PII (Personally Identifiable Information) AES-256-GCM ile şifrelenmeli.
+
+3. Injection: SQL injection, NoSQL injection, command injection. Tüm dış girdileri parametreli sorgu veya ORM ile kullanın; asla string concatenation ile sorgu oluşturmayın.
+
+4. Insecure Design: Güvensiz tasarım kararları. Threat modeling ile başlamak, güvenlik açıklarını tasarım aşamasında kapatır.
+
+5. Security Misconfiguration: Varsayılan şifreler, gereksiz açık portlar, hata mesajlarında stack trace. Production'da hata mesajları kullanıcıya internal detay vermemelidir.
+
+6. Vulnerable Components: Eski, güvenlik açığı olan kütüphaneler. npm audit, Snyk veya Dependabot otomatik tarama yapar. Kritik CVE'leri 24 saat içinde patchleyin.
+
+7. Authentication Failures: Zayıf şifreler, brute force koruması yok, session yönetimi hatalı.
+
+8. Data Integrity Failures: İmzasız serialized objeler, güvenilmeyen CDN'den JS yükleme.
+
+9. Logging & Monitoring Failures: Saldırıları tespit edememek.
+
+10. SSRF (Server-Side Request Forgery): Sunucuyu kendi iç ağına istek yapmaya zorlamak.
+
+JWT Güvenliği
+Algorithm confusion: "alg: none" saldırısı ile imza doğrulama atlanır. Çözüm: izin verilen algoritmayı sunucu tarafında hardcode edin; istemcinin önerdiği algoritmayı asla kullanmayın. Key confusion: RSA public key'i HMAC secret olarak kullanma saldırısı. Kütüphane seçiminde CVE geçmişi kontrol edin.
+
+Rate Limiting & Bot Koruması
+Brute force ve credential stuffing saldırılarına karşı: IP bazlı rate limiting (nginx veya uygulama seviyesinde), kullanıcı bazlı rate limiting, progressive delay (her başarısız girişte bekleme süresi artar), CAPTCHA (yüksek risk durumlarında), account lockout politikası.
+
+Secrets Management
+Ortam değişkenleri güvenli ama yeterli değil. Docker secret, Kubernetes Secret (ama base64 encode edilmiş — şifreli değil!), HashiCorp Vault (dynamic secrets, otomatik rotasyon, audit log) veya cloud provider'ın native çözümü (AWS Secrets Manager, Azure Key Vault) tercih edilmeli. Secrets'ı log'lamamaya dikkat edin; structured logging araçları hassas alanları otomatik maskelemelidir.
+
+Security Headers
+Tarayıcı güvenlik başlıkları XSS, clickjacking ve MIME-type saldırılarına karşı koruma sağlar: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security. SecurityHeaders.com ile mevcut yapılandırmanızı puanlayabilirsiniz.
+
+Penetration Testing
+Yılda en az bir kez profesyonel pentest veya bug bounty programı yürütün. OWASP ZAP veya Burp Suite ile kendi uygulamanıza otomatik tarama yapın. Statik analiz araçları (Semgrep, CodeQL) CI'a entegre edilerek her PR'da potansiyel güvenlik açıkları taranır.`,
+    },
+    {
+      orderNo: 8,
+      title: 'Kapstone: Production-Grade SaaS Platformu Teslimi',
+      transcript: `Bu son ders, program boyunca öğrendiklerinizi gerçek bir production sistemine dönüştürür. Sıfırdan ölçeklenebilir bir SaaS platformu inşa ederek yazılım mühendisliğinin tüm boyutlarını entegre edersiniz.
+
+Proje Tanımı
+Proje: Çok kiracılı (multi-tenant) bir proje yönetim SaaS platformu. Özellikler: kullanıcı kaydı ve organizasyon yönetimi, proje ve görev CRUD, gerçek zamanlı bildirimler (WebSocket), dosya eki yükleme (S3), CSV export, API key ile erişim, kullanım bazlı faturalandırma altyapısı.
+
+Mimari Kararlar (ADR Formatında)
+ADR-001: Monolith ile başla, modüler yapıda tasarla. Neden: Erken aşamada mikroservis overhead'i değeri aşar. Ne zaman bölünür: bir modül bağımsız ölçeklenme gerektirdiğinde.
+ADR-002: PostgreSQL + Prisma ORM. Neden: ACID garantisi, güçlü tip sistemi, migration desteği.
+ADR-003: BullMQ ile job queue. Neden: Email gönderimi ve export gibi arka plan işlemleri request-response döngüsünden ayrılmalı.
+ADR-004: Row-level security ile multi-tenancy. Neden: application-level tenant izolasyonu hata riski taşır; veritabanı garantisi daha güvenli.
+
+Sprint 1: Temel Altyapı (Hafta 1-2)
+Auth sistemi (NextAuth.js veya Passport.js), organization ve user modelleri, temel CRUD endpoint'leri, CI pipeline, Docker compose geliştirme ortamı. Çıktı: kullanıcı kaydı ve login çalışıyor.
+
+Sprint 2: Core Features (Hafta 3-4)
+Proje ve görev yönetimi, WebSocket ile gerçek zamanlı güncelleme, dosya yükleme, rol tabanlı erişim kontrolü. Çıktı: temel ürün kullanılabilir.
+
+Sprint 3: Production Hazırlığı (Hafta 5-6)
+Rate limiting, audit log, CSV export, API key sistemi, monitoring entegrasyonu, güvenlik audit, load test. Çıktı: production'a hazır build.
+
+Production Checklist
+Altyapı: HTTPS zorunlu (Let's Encrypt + NGINX), HTTP/2 aktif, CDN kurulu (statik asset'ler için), DB backup otomasyonu (günlük, 30 gün retention), failover stratejisi.
+Gözlemlenebilirlik: Structured logging (JSON formatında), error tracking (Sentry), uptime monitoring (Uptime Robot), APM (New Relic veya Datadog).
+Güvenlik: Dependency audit, güvenlik başlıkları, secret rotation planı, incident response prosedürü.
+Performans: Core Web Vitals yeşilde (Lighthouse), API p95 latency < 200ms, DB connection pool metrikleri izleniyor.
+
+Demo Day Sunumu
+Teknik sunum 20 dakikayı aşmamalıdır. Yapı: 3 dakika problem ve çözüm, 10 dakika canlı demo (mutlu yol + bir edge case), 5 dakika mimari kararlar ve trade-off'lar, 2 dakika ölçekleme planı. Jürinin soracağı zor sorular: "Kullanıcı sayısı 100x artarsa neyi değiştirirsiniz?", "Bu sistemdeki en büyük teknik borç nedir?", "Bir sonraki sprint'te ne yapardınız?"
+
+Portfolyoya Dahil Etme
+GitHub deposu public yapın: iyi yazılmış README, architecture diagram, local kurulum talimatları, test coverage badge. Deployed demo linki ekleyin. ADR dökümanları, karar verme sürecinizi gösterir — birçok kıdemli mühendis teknik yetkinliği bu belgelerden değerlendirir. Bu kapstone projesi, senior pozisyon başvurularında somut kanıt olarak kullanılabilir.`,
+    },
   ]
 
   for (const lesson of codeLessons) {
