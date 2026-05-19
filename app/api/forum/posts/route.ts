@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   const session = await auth()
   if (!session) return NextResponse.json({ error: 'Yetkisiz' }, { status: 401 })
 
-  const { title, body, courseId } = await req.json()
+  const { title, body, courseId } = await req.json().catch(() => ({}))
   if (!title?.trim() || !body?.trim()) {
     return NextResponse.json({ error: 'Başlık ve içerik zorunludur.' }, { status: 400 })
   }

@@ -9,13 +9,14 @@
     "lint": "next lint",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts",
+    "db:seed": "node -e \"require('ts-node').register({module:'CommonJS',transpileOnly:true}); require('./prisma/seed.ts')\"",
     "db:studio": "prisma studio",
     "db:deploy": "prisma migrate deploy",
     "build:check": "tsc --noEmit && next build"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.2",
+    "@google/genai": "^1.46.0",
     "@prisma/client": "^6.1.0",
     "@react-pdf/renderer": "^4.3.2",
     "@vercel/analytics": "^2.0.1",

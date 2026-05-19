@@ -27,7 +27,7 @@ export async function PATCH(
     )
   }
 
-  const parsed = updateSchema.safeParse(await req.json())
+  const parsed = updateSchema.safeParse(await req.json().catch(() => null))
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
   }

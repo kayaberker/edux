@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,7 +8,7 @@
 body {
   background-color: #0e1224;
   color: #dee1fa;
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   min-height: 100vh;
 }
 
@@ -55,9 +55,131 @@ html.light .text-cyber-muted { color: #4a6696 !important; }
 html.light .border-cyber-border { border-color: #b8cce8 !important; }
 html.light nav.border-b { background-color: rgba(240,244,255,0.95) !important; border-color: #c8d8ee !important; }
 html.light footer { background-color: rgba(230,236,248,0.5) !important; }
-html.light .text-on-surface { color: #0d1b3e !important; }
-html.light .bg-surface-container { background-color: #e6ecf8 !important; }
+html.light .text-on-surface          { color: #0d1b3e !important; }
+html.light .text-on-surface-variant  { color: #4a6696 !important; }
+html.light .bg-surface               { background-color: #f0f4ff !important; }
+html.light .bg-surface-dim           { background-color: #e6ecf8 !important; }
+html.light .bg-surface-container-lowest  { background-color: #ffffff !important; }
+html.light .bg-surface-container-low     { background-color: #f5f7ff !important; }
+html.light .bg-surface-container         { background-color: #e6ecf8 !important; }
+html.light .bg-surface-container-high    { background-color: #dce4f5 !important; }
+html.light .bg-surface-container-highest { background-color: #d1dcf0 !important; }
+html.light .border-outline-variant   { border-color: #c8d8ee !important; }
+html.light .text-outline             { color: #6b89b0 !important; }
 html.light .glass-card { background: rgba(255,255,255,0.7) !important; border-top: 1px solid rgba(74,144,226,0.2) !important; }
+
+html.light .cyber-input {
+  background-color: #ffffff !important;
+  color: #0d1b3e !important;
+  border-color: rgba(74,144,226,0.25) !important;
+}
+html.light .cyber-input::placeholder { color: #9aaccb !important; }
+
+/* ── Owl Mascot animations ── */
+@keyframes owl-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  30%       { transform: translateY(-14px) rotate(-0.6deg); }
+  70%       { transform: translateY(-7px)  rotate(0.5deg);  }
+}
+@keyframes owl-eye-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1);   filter: blur(5px); }
+  50%       { opacity: 1;   transform: scale(1.3); filter: blur(3px); }
+}
+@keyframes owl-gear-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes owl-halo {
+  0%, 100% { opacity: 0.08; transform: scale(1);    }
+  50%       { opacity: 0.18; transform: scale(1.08); }
+}
+@keyframes owl-blink {
+  0%, 96%, 100% { opacity: 1;    transform: scale(1);    }
+  97%            { opacity: 0.04; transform: scale(0.6);  }
+  98.5%          { opacity: 0.9;  transform: scale(1.05); }
+}
+@keyframes owl-breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.28; }
+  50%       { transform: scale(1.18); opacity: 0.5;  }
+}
+@keyframes owl-scanline {
+  0%   { transform: translateY(-100%); opacity: 0;   }
+  5%   {                                opacity: 0.15; }
+  95%  {                                opacity: 0.08; }
+  100% { transform: translateY(200%);  opacity: 0;   }
+}
+
+/* ── Step card background animations ── */
+@keyframes sonar-ring {
+  0%   { transform: scale(0.2); opacity: 0.7; }
+  100% { transform: scale(3.5); opacity: 0;   }
+}
+@keyframes code-slide {
+  0%   { transform: translateX(110%); opacity: 0;   }
+  5%   {                               opacity: 0.8; }
+  88%  {                               opacity: 0.7; }
+  100% { transform: translateX(-110%); opacity: 0;   }
+}
+@keyframes mentor-left {
+  0%, 100% { transform: translateX(0);    opacity: 0.25; }
+  50%       { transform: translateX(28px); opacity: 0.8;  }
+}
+@keyframes mentor-right {
+  0%, 100% { transform: translateX(0);     opacity: 0.25; }
+  50%       { transform: translateX(-28px); opacity: 0.8;  }
+}
+@keyframes mentor-line {
+  0%, 100% { transform: scaleX(0); opacity: 0;   }
+  40%, 60% { transform: scaleX(1); opacity: 0.5; }
+}
+@keyframes sparkle-1 {
+  0%   { transform: translate(0, 0)     scale(1);   opacity: 0.7; }
+  100% { transform: translate(-15px, -70px) scale(0); opacity: 0;   }
+}
+@keyframes sparkle-2 {
+  0%   { transform: translate(0, 0)    scale(1);   opacity: 0.6; }
+  100% { transform: translate(10px, -90px) scale(0); opacity: 0;   }
+}
+@keyframes sparkle-3 {
+  0%   { transform: translate(0, 0)    scale(1);   opacity: 0.8; }
+  100% { transform: translate(20px, -60px) scale(0); opacity: 0;   }
+}
+@keyframes sparkle-4 {
+  0%   { transform: translate(0, 0)     scale(1);   opacity: 0.5; }
+  100% { transform: translate(-8px, -80px) scale(0); opacity: 0;   }
+}
+
+/* ── Track card background animations ── */
+@keyframes neural-pulse {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.7;  }
+}
+@keyframes neural-line {
+  0%, 100% { opacity: 0.08; }
+  50%       { opacity: 0.45; }
+}
+@keyframes orbit-a {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+@keyframes orbit-b {
+  from { transform: rotateX(72deg) rotate(0deg);   }
+  to   { transform: rotateX(72deg) rotate(360deg); }
+}
+@keyframes orbit-c {
+  from { transform: rotateY(60deg) rotate(0deg);   }
+  to   { transform: rotateY(60deg) rotate(-360deg);}
+}
+@keyframes orbit-dot {
+  0%, 100% { opacity: 0.5; transform: scale(1);   }
+  50%       { opacity: 1;   transform: scale(1.6); }
+}
+@keyframes code-rise {
+  0%   { transform: translateY(110%); opacity: 0;   }
+  6%   {                               opacity: 0.9; }
+  88%  {                               opacity: 0.6; }
+  100% { transform: translateY(-120%); opacity: 0;   }
+}
 
 /* ── Material Symbols ── */
 .material-symbols-outlined {

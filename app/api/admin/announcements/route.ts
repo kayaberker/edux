@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   const session = await auth()
   if (!session || session.user.role !== 'ADMIN') return NextResponse.json({ error: 'Yetkisiz' }, { status: 401 })
 
-  const parsed = createSchema.safeParse(await req.json())
+  const parsed = createSchema.safeParse(await req.json().catch(() => null))
   if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
 
   const { title, body, targetRole, courseId } = parsed.data

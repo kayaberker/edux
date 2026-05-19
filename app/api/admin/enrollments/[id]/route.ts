@@ -13,8 +13,8 @@ export async function PATCH(
   }
 
   const { id } = await params
-  const body = await req.json()
-  const { accessStatus } = body
+  const body = await req.json().catch(() => null)
+  const { accessStatus } = body ?? {}
 
   if (!['ACTIVE', 'PAUSED', 'REVOKED'].includes(accessStatus)) {
     return NextResponse.json({ error: 'Geçersiz durum' }, { status: 400 })

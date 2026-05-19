@@ -10,7 +10,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 
   const { id } = await params
-  const data = await req.json()
+  const data = await req.json().catch(() => ({}))
   const allowed = ['isPinned', 'isLocked']
   const update: Record<string, boolean> = {}
   for (const key of allowed) {

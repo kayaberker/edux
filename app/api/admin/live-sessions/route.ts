@@ -16,8 +16,8 @@ export async function POST(req: NextRequest) {
   if (!session || session.user.role !== 'ADMIN') {
     return NextResponse.json({ error: 'Yetkisiz' }, { status: 403 })
   }
-  const body = await req.json()
-  const { title, description, courseId, hostName, meetingUrl, scheduledAt, durationMin, isPublished } = body
+  const body = await req.json().catch(() => null)
+  const { title, description, courseId, hostName, meetingUrl, scheduledAt, durationMin, isPublished } = body ?? {}
   if (!title || !hostName || !meetingUrl || !scheduledAt) {
     return NextResponse.json({ error: 'Zorunlu alanlar eksik.' }, { status: 400 })
   }

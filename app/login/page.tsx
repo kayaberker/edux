@@ -19,7 +19,8 @@ export default function LoginPage() {
     const res = await signIn('credentials', { email, password, redirect: false })
     setLoading(false)
     if (res?.error) { setError('E-posta veya şifre hatalı.'); return }
-    router.push('/student/dashboard')
+    const session = await fetch('/api/auth/session').then(r => r.json())
+    router.push(session?.user?.role === 'ADMIN' ? '/admin/dashboard' : '/student/dashboard')
   }
 
   return (
@@ -28,13 +29,6 @@ export default function LoginPage() {
       {/* Atmospheric blobs */}
       <div className="fixed -bottom-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10" />
       <div className="fixed top-24 -right-24 w-64 h-64 bg-secondary/5 rounded-full blur-[100px] -z-10" />
-
-      {/* Fixed brand bar */}
-      <div className="fixed top-0 left-0 w-full h-20 flex items-center px-12 z-50">
-        <Link href="/" className="text-2xl font-headline font-bold lowercase tracking-tight text-on-surface hover:opacity-80 transition-opacity">
-          edu-x academy
-        </Link>
-      </div>
 
       <main className="w-full max-w-[480px] flex flex-col items-center mt-10">
 

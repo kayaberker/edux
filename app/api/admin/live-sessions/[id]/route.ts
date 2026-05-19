@@ -7,8 +7,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const session = await auth()
   if (!session || session.user.role !== 'ADMIN') return NextResponse.json({ error: 'Yetkisiz' }, { status: 403 })
   const { id } = await params
-  const body = await req.json()
-  const { title, description, courseId, hostName, meetingUrl, scheduledAt, durationMin, isPublished } = body
+  const body = await req.json().catch(() => null)
+  const { title, description, courseId, hostName, meetingUrl, scheduledAt, durationMin, isPublished } = body ?? {}
   const ls = await prisma.liveSession.update({
     where: { id: BigInt(id) },
     data: {

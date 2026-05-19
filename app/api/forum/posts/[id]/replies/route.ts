@@ -8,7 +8,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!session) return NextResponse.json({ error: 'Yetkisiz' }, { status: 401 })
 
   const { id } = await params
-  const { body } = await req.json()
+  const { body } = await req.json().catch(() => ({}))
   if (!body?.trim()) return NextResponse.json({ error: 'İçerik zorunludur.' }, { status: 400 })
 
   const post = await prisma.forumPost.findUnique({ where: { id: BigInt(id) } })

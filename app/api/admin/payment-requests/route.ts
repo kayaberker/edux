@@ -33,8 +33,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Yetkisiz' }, { status: 401 })
   }
 
-  const body = await req.json()
-  const { applicationId, amount, paymentChannel = 'BANK_TRANSFER', dueDate } = body
+  const body = await req.json().catch(() => null)
+  const { applicationId, amount, paymentChannel = 'BANK_TRANSFER', dueDate } = body ?? {}
 
   const referenceCode = 'EDX-' + randomBytes(4).toString('hex').toUpperCase()
 
