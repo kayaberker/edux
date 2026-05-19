@@ -3,6 +3,7 @@ import { prisma } from '@/backend/db'
 import { canAccessCourse } from '@/backend/modules/ai/ai.service'
 import { redirect, notFound } from 'next/navigation'
 import { LessonProgress } from './lesson-progress'
+import CourseMentorChat from './mentor-chat'
 
 export default async function CoursePage({
   params,
@@ -97,6 +98,7 @@ export default async function CoursePage({
         ))}
       </div>
 
+      <CourseMentorChat courseId={courseId} courseName={course.title} />
     </div>
   )
 }
