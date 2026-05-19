@@ -5,9 +5,10 @@ import { useState } from 'react'
 interface LessonProgressProps {
   lessonId: string
   initialCompleted: boolean
+  onToggle?: (completed: boolean) => void
 }
 
-export function LessonProgress({ lessonId, initialCompleted }: LessonProgressProps) {
+export function LessonProgress({ lessonId, initialCompleted, onToggle }: LessonProgressProps) {
   const [completed, setCompleted] = useState(initialCompleted)
   const [loading, setLoading] = useState(false)
 
@@ -22,7 +23,10 @@ export function LessonProgress({ lessonId, initialCompleted }: LessonProgressPro
     })
 
     setLoading(false)
-    if (res.ok) setCompleted(newVal)
+    if (res.ok) {
+      setCompleted(newVal)
+      onToggle?.(newVal)
+    }
   }
 
   return (
