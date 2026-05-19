@@ -1,4 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import HeroVideo from '@/components/hero-video'
+import { OwlPresenter } from '@/components/owl-presenter'
+import {
+  NeuralNetAnimation, OrbitAnimation, CodeStreamAnimation,
+  SonarAnimation, CodeLinesAnimation, MentorAnimation, SparkleAnimation,
+} from '@/components/track-animations'
+
+export const metadata: Metadata = {
+  title: 'Kariyerinizde Seviye Atlayın',
+  description:
+    'AI, VR ve Yazılım alanlarında seçkin eğitimler. Seçici başvuru, küçük kohortlar, proje bazlı öğrenme ile kariyerinizi dönüştürün.',
+}
 
 const tracks = [
   {
@@ -62,53 +75,57 @@ export default function HomePage() {
     <div className="bg-surface text-on-surface selection:bg-primary/30">
 
       {/* ── Hero ── */}
-      <section className="relative min-h-[860px] flex flex-col items-center justify-center px-6 overflow-hidden">
+      <section className="relative min-h-[860px] flex items-center px-6 overflow-hidden">
         {/* Atmospheric gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/8 to-transparent pointer-events-none" />
 
-        <div className="relative z-10 max-w-5xl w-full flex flex-col items-start md:items-center text-left md:text-center">
-          {/* Enrollment badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full border border-outline-variant/20 bg-surface-container-lowest/50 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#40efb7] animate-pulse-dot" />
-            <span className="font-label text-[0.6875rem] text-secondary uppercase tracking-widest">Kayıt Açık — 2024</span>
+        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+
+          {/* Left: text */}
+          <div className="flex flex-col items-start text-left">
+            {/* Enrollment badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 mb-8 rounded-full border border-outline-variant/20 bg-surface-container-lowest/50 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#40efb7] animate-pulse-dot" />
+              <span className="font-label text-[0.6875rem] text-secondary uppercase tracking-widest">Kayıt Açık — 2024</span>
+            </div>
+
+            {/* Headline */}
+            <h1 className="text-5xl md:text-7xl font-headline font-extrabold leading-[0.9] tracking-tighter mb-8 lowercase text-on-surface">
+              Kariyerinizde <br />
+              <span className="gradient-text">Seviye Atlayın</span>
+            </h1>
+
+            <p className="text-on-surface-variant max-w-xl text-lg font-body leading-relaxed mb-12">
+              Geleceğin teknolojilerini bugünden keşfedin. AI, VR ve Yazılım dünyasında uzmanlaşmak için
+              premium eğitim kürasyonumuza katılın.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/tracks/ai"
+                className="bg-primary text-on-primary px-10 py-4 rounded-full font-headline font-bold text-lg hover:brightness-110 transition-all shadow-[0_0_40px_-10px_rgba(164,201,255,0.35)]"
+              >
+                Eğitimleri İncele
+              </Link>
+              <Link
+                href="/application/apply"
+                className="px-10 py-4 rounded-full border border-primary/20 text-primary font-headline font-bold text-lg hover:bg-primary/5 transition-colors"
+              >
+                Başvuruyu Başlat
+              </Link>
+            </div>
           </div>
 
-          {/* Headline */}
-          <h1 className="text-5xl md:text-8xl font-headline font-extrabold leading-[0.9] tracking-tighter mb-8 lowercase text-on-surface">
-            Kariyerinizde <br />
-            <span className="gradient-text">Seviye Atlayın</span>
-          </h1>
-
-          <p className="text-on-surface-variant max-w-2xl text-lg md:text-xl font-body leading-relaxed mb-12">
-            Geleceğin teknolojilerini bugünden keşfedin. AI, VR ve Yazılım dünyasında uzmanlaşmak için
-            premium eğitim kürasyonumuza katılın.
-          </p>
-
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link
-              href="/tracks/ai"
-              className="bg-primary text-on-primary px-10 py-4 rounded-full font-headline font-bold text-lg hover:brightness-110 transition-all shadow-[0_0_40px_-10px_rgba(164,201,255,0.35)]"
-            >
-              Eğitimleri İncele
-            </Link>
-            <Link
-              href="/application/apply"
-              className="px-10 py-4 rounded-full border border-primary/20 text-primary font-headline font-bold text-lg hover:bg-primary/5 transition-colors"
-            >
-              Başvuruyu Başlat
-            </Link>
+          {/* Right: Owl presenter */}
+          <div className="hidden md:flex items-center justify-center">
+            <OwlPresenter size={340} />
           </div>
+
         </div>
 
-        {/* Hero visual */}
-        <div className="mt-20 w-full max-w-6xl rounded-xl overflow-hidden border border-outline-variant/15 glass-card relative aspect-[21/9]">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-surface-container to-secondary/10" />
-          <div className="absolute inset-0 flex items-center justify-center gap-16 opacity-20">
-            <span className="material-symbols-outlined text-[8rem] text-primary">psychology</span>
-            <span className="material-symbols-outlined text-[8rem] text-tertiary">view_in_ar</span>
-            <span className="material-symbols-outlined text-[8rem] text-secondary">terminal</span>
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
+        {/* Hero video strip */}
+        <div className="absolute bottom-0 left-0 right-0 px-6 hidden">
+          <HeroVideo />
         </div>
       </section>
 
@@ -143,24 +160,32 @@ export default function HomePage() {
             <Link
               key={t.key}
               href={t.href}
-              className={`group relative glass-card p-8 rounded-xl border border-outline-variant/10 ${t.hoverBorder} transition-all duration-500 block`}
+              className={`group relative glass-card p-8 rounded-xl border border-outline-variant/10 ${t.hoverBorder} transition-all duration-500 block overflow-hidden`}
             >
               {/* Sliding top bar */}
               <div className={`absolute top-0 left-0 w-full h-1 ${t.topBar} scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-t-xl`} />
 
-              <div className={`mb-8 w-14 h-14 rounded-lg ${t.iconBg} flex items-center justify-center`}>
-                <span className={`material-symbols-outlined text-3xl ${t.accent}`}>{t.icon}</span>
-              </div>
+              {/* Background animation */}
+              {t.key === 'Track 01' && <NeuralNetAnimation />}
+              {t.key === 'Track 02' && <OrbitAnimation />}
+              {t.key === 'Track 03' && <CodeStreamAnimation />}
 
-              <span className={`font-label text-[0.6875rem] ${t.accent} mb-2 block uppercase tracking-widest`}>{t.key}</span>
-              <h3 className="text-2xl font-headline font-bold mb-4 text-on-surface">{t.title}</h3>
-              <p className="text-on-surface-variant text-sm mb-8 leading-relaxed font-body">{t.desc}</p>
+              {/* Content — z-10 keeps text above the animation */}
+              <div className="relative z-10">
+                <div className={`mb-8 w-14 h-14 rounded-lg ${t.iconBg} flex items-center justify-center`}>
+                  <span className={`material-symbols-outlined text-3xl ${t.accent}`}>{t.icon}</span>
+                </div>
 
-              <div className="flex justify-between items-center">
-                <span className="text-xs font-label text-on-surface-variant">{t.modules}</span>
-                <button className={`w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center ${t.circleHover} transition-colors`}>
-                  <span className="material-symbols-outlined">chevron_right</span>
-                </button>
+                <span className={`font-label text-[0.6875rem] ${t.accent} mb-2 block uppercase tracking-widest`}>{t.key}</span>
+                <h3 className="text-2xl font-headline font-bold mb-4 text-on-surface">{t.title}</h3>
+                <p className="text-on-surface-variant text-sm mb-8 leading-relaxed font-body">{t.desc}</p>
+
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-label text-on-surface-variant">{t.modules}</span>
+                  <button className={`w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center ${t.circleHover} transition-colors`}>
+                    <span className="material-symbols-outlined">chevron_right</span>
+                  </button>
+                </div>
               </div>
             </Link>
           ))}
@@ -176,18 +201,23 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[280px]">
-            <div className="md:col-span-4 glass-card p-8 rounded-xl flex flex-col justify-between border border-outline-variant/10">
-              <div className="text-5xl font-headline font-extrabold text-primary/20">01</div>
-              <div>
+
+            {/* Step 01 — Keşfet & Tanımla */}
+            <div className="md:col-span-4 glass-card p-8 rounded-xl flex flex-col justify-between border border-outline-variant/10 relative overflow-hidden">
+              <SonarAnimation />
+              <div className="relative z-10 text-5xl font-headline font-extrabold text-primary/20">01</div>
+              <div className="relative z-10">
                 <h4 className="text-xl font-headline font-bold mb-2">{steps[0].title}</h4>
                 <p className="text-sm text-on-surface-variant leading-relaxed font-body">{steps[0].desc}</p>
               </div>
             </div>
 
+            {/* Step 02 — Derinlemesine Uygulama */}
             <div className="md:col-span-8 glass-card rounded-xl border border-outline-variant/10 overflow-hidden relative group">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/5" />
-              <div className="absolute inset-0 flex items-center justify-center opacity-10">
-                <span className="material-symbols-outlined text-[12rem] text-primary">code</span>
+              <CodeLinesAnimation />
+              <div className="absolute inset-0 flex items-center justify-center opacity-8">
+                <span className="material-symbols-outlined text-[12rem] text-primary" style={{opacity:0.06}}>code</span>
               </div>
               <div className="relative z-10 p-8 h-full flex flex-col justify-between">
                 <div className="text-5xl font-headline font-extrabold text-secondary/20">02</div>
@@ -198,9 +228,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="md:col-span-7 glass-card p-8 rounded-xl flex flex-col justify-between border border-outline-variant/10">
-              <div className="text-5xl font-headline font-extrabold text-tertiary/20">03</div>
-              <div className="flex items-center gap-12">
+            {/* Step 03 — Mentorluk & Feedback */}
+            <div className="md:col-span-7 glass-card p-8 rounded-xl flex flex-col justify-between border border-outline-variant/10 relative overflow-hidden">
+              <MentorAnimation />
+              <div className="relative z-10 text-5xl font-headline font-extrabold text-tertiary/20">03</div>
+              <div className="relative z-10 flex items-center gap-12">
                 <div className="max-w-xs">
                   <h4 className="text-xl font-headline font-bold mb-2">{steps[2].title}</h4>
                   <p className="text-sm text-on-surface-variant font-body">{steps[2].desc}</p>
@@ -209,13 +241,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="md:col-span-5 bg-gradient-to-br from-primary/20 to-secondary/20 p-8 rounded-xl flex flex-col justify-between border border-primary/20">
-              <div className="text-5xl font-headline font-extrabold text-on-surface/10">04</div>
-              <div>
+            {/* Step 04 — Mezuniyet & Kariyer */}
+            <div className="md:col-span-5 bg-gradient-to-br from-primary/20 to-secondary/20 p-8 rounded-xl flex flex-col justify-between border border-primary/20 relative overflow-hidden">
+              <SparkleAnimation />
+              <div className="relative z-10 text-5xl font-headline font-extrabold text-on-surface/10">04</div>
+              <div className="relative z-10">
                 <h4 className="text-xl font-headline font-bold mb-2">{steps[3].title}</h4>
                 <p className="text-sm text-on-surface/70 font-body">{steps[3].desc}</p>
               </div>
             </div>
+
           </div>
         </div>
       </section>
