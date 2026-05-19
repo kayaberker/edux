@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 
-type ChatMessage = { role: 'user' | 'model'; text: string }
+type ChatMessage = { id: string; role: 'user' | 'model'; text: string }
 
 export default function CourseMentorChat({
   courseId,
@@ -18,13 +18,14 @@ export default function CourseMentorChat({
   const bottomRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (!open) return
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, loading])
+  }, [messages, loading, open])
 
   async function send() {
     const text = input.trim()
     if (!text || loading) return
-    const next: ChatMessage[] = [...messages, { role: 'user', text }]
+    const next: ChatMessage[] = [...messages, { id: crypto.randomUUID(), role: 'user', text }]
     setMessages(next)
     setInput('')
     setLoading(true)
@@ -36,11 +37,11 @@ export default function CourseMentorChat({
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
-      setMessages([...next, { role: 'model', text: data.answer }])
+      setMessages([...next, { id: crypto.randomUUID(), role: 'model', text: data.answer }])
     } catch {
       setMessages([
         ...next,
-        { role: 'model', text: 'Şu an yanıt veremiyorum, tekrar dene.' },
+        { id: crypto.randomUUID(), role: 'model', text: 'Şu an yanıt veremiyorum, tekrar dene.' },
       ])
     } finally {
       setLoading(false)
@@ -70,8 +71,8 @@ export default function CourseMentorChat({
         <div
           className="fixed bottom-24 right-6 z-50 flex flex-col rounded-xl overflow-hidden border border-white/10 shadow-2xl"
           style={{
-            width: 340,
-            height: 480,
+            width: 'min(340px, calc(100vw - 48px))',
+            height: 'min(480px, 70vh)',
             background: 'rgba(22,27,44,0.97)',
             backdropFilter: 'blur(16px)',
           }}
@@ -99,9 +100,9 @@ export default function CourseMentorChat({
                 Kurs hakkında soru sorabilirsin.
               </p>
             )}
-            {messages.map((m, i) => (
+            {messages.map((m) => (
               <div
-                key={i}
+                key={m.id}
                 className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
@@ -135,9 +136,6 @@ export default function CourseMentorChat({
 
           {/* Footer */}
           <div className="border-t border-white/10 p-3 shrink-0">
-            <p className="text-[9px] text-[#8b919d] uppercase tracking-widest mb-2">
-              📚 {courseName}
-            </p>
             <div className="flex gap-2">
               <input
                 className="flex-1 bg-[#0e1224] border border-[#414751] focus:border-[#a4c9ff]/60 rounded-lg px-3 py-2 text-xs text-[#dee1fa] outline-none placeholder:text-[#414751] transition-colors"
