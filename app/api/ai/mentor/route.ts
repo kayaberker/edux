@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/backend/auth'
-import { askMentor, canAccessCourse } from '@/backend/modules/ai/ai.service'
+import { askMentor, canAccessCourse, ChatMessage } from '@/backend/modules/ai/ai.service'
 import { z } from 'zod'
+
+const chatMessageSchema = z.object({
+  role: z.enum(['user', 'model']),
+  text: z.string().min(1),
+})
 
 const mentorSchema = z.object({
   courseId: z.coerce.bigint().positive(),
-  question: z.string().min(1).max(1000),
+  messages: z.array(chatMessageSchema).min(1).max(50),
 })
 
 export async function POST(req: NextRequest) {
@@ -22,10 +27,10 @@ export async function POST(req: NextRequest) {
   const hasAccess = await canAccessCourse(userId, parsed.data.courseId)
   if (!hasAccess) return NextResponse.json({ error: 'Erişim izni yok' }, { status: 403 })
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.GEMINI_API_KEY) {
     return NextResponse.json({ error: 'AI servisi yapılandırılmamış' }, { status: 503 })
   }
 
-  const answer = await askMentor(parsed.data.courseId, parsed.data.question)
+  const answer = await askMentor(parsed.data.courseId, parsed.data.messages as ChatMessage[])
   return NextResponse.json({ ok: true, answer })
 }

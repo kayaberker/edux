@@ -1,24 +1,9 @@
-import OpenAI from 'openai'
+import { GoogleGenAI } from '@google/genai'
 import { prisma } from '@/backend/db'
 import fs from 'fs'
 import path from 'path'
 
-let _openai: OpenAI | null = null
-
-export function getOpenAI(): OpenAI {
-  if (!_openai) {
-    _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  }
-  return _openai
-}
-
-export function chunkText(text: string, chunkSize = 1200): string[] {
-  const chunks: string[] = []
-  for (let i = 0; i < text.length; i += chunkSize) {
-    chunks.push(text.slice(i, i + chunkSize))
-  }
-  return chunks
-}
+export type ChatMessage = { role: 'user' | 'model'; text: string }
 
 export async function buildCourseContext(courseId: bigint): Promise<string> {
   const lessons = await prisma.lesson.findMany({
@@ -52,52 +37,39 @@ export async function buildCourseContext(courseId: bigint): Promise<string> {
   return context
 }
 
-export async function askMentor(courseId: bigint, question: string): Promise<string> {
-  const openai = getOpenAI()
-  const model = process.env.OPENAI_MODEL || 'gpt-4o-mini'
+export async function askMentor(courseId: bigint, messages: ChatMessage[]): Promise<string> {
+  const apiKey = process.env.GEMINI_API_KEY!
+  const context = await buildCourseContext(courseId)
 
-  const rawContext = await buildCourseContext(courseId)
-  const chunks = chunkText(rawContext, 1200)
-  const contextText = chunks.slice(0, 6).join('\n')
+  const systemInstruction =
+    'Sen EDU-X AI Mentor asistanısın. Sadece aşağıdaki kurs içeriği ile ilgili soruları yanıtla. ' +
+    'Kurs dışındaki sorulara nazikçe kurs konusuna yönlendir.\n\n' +
+    'Kurs İçeriği:\n' + context
 
-  const response = await openai.chat.completions.create({
-    model,
-    temperature: 0.2,
-    messages: [
-      {
-        role: 'system',
-        content:
-          'Sen EDU-X AI Mentor asistanisin. Sadece asagidaki kurs icerigi ile ilgili sorulari yanitle. Kurs disindaki sorulara nazikce kurs konusuna yonlendir.',
-      },
-      {
-        role: 'system',
-        content: `Kurs Icerigi:\n${contextText}`,
-      },
-      { role: 'user', content: question },
-    ],
+  const ai = new GoogleGenAI({ apiKey })
+  const response = await ai.models.generateContent({
+    model: 'gemini-1.5-flash',
+    contents: messages.map((m) => ({
+      role: m.role,
+      parts: [{ text: m.text }],
+    })),
+    config: { systemInstruction },
   })
-
-  return response.choices[0]?.message?.content || 'Yanit alinamadi.'
+  return response.text ?? 'Yanıt alınamadı.'
 }
 
 export async function askSupport(question: string): Promise<string> {
-  const openai = getOpenAI()
-  const model = process.env.OPENAI_MODEL || 'gpt-4o-mini'
-
-  const response = await openai.chat.completions.create({
-    model,
-    temperature: 0.3,
-    messages: [
-      {
-        role: 'system',
-        content:
-          'Sen EDU-X musteri hizmetleri asistanisin. Kibarca, kisa ve net yanit ver. Bilmedigin konularda destek ekibine yonlendir.',
-      },
-      { role: 'user', content: question },
-    ],
+  const apiKey = process.env.GEMINI_API_KEY!
+  const ai = new GoogleGenAI({ apiKey })
+  const response = await ai.models.generateContent({
+    model: 'gemini-1.5-flash',
+    contents: [{ role: 'user', parts: [{ text: question }] }],
+    config: {
+      systemInstruction:
+        'Sen EDU-X müşteri hizmetleri asistanısın. Kibarca, kısa ve net yanıt ver. Bilmediğin konularda destek ekibine yönlendir.',
+    },
   })
-
-  return response.choices[0]?.message?.content || 'Yanit alinamadi.'
+  return response.text ?? 'Yanıt alınamadı.'
 }
 
 export async function canAccessCourse(userId: bigint, courseId: bigint): Promise<boolean> {
