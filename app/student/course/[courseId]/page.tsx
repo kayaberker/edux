@@ -2,7 +2,7 @@ import { auth } from '@/backend/auth'
 import { prisma } from '@/backend/db'
 import { canAccessCourse } from '@/backend/modules/ai/ai.service'
 import { redirect, notFound } from 'next/navigation'
-import { LessonProgress } from './lesson-progress'
+import { LessonAccordion } from './lesson-accordion'
 import CourseMentorChat from './mentor-chat'
 
 export default async function CoursePage({
@@ -50,51 +50,61 @@ export default async function CoursePage({
     progressRecords.filter((p) => p.isCompleted).map((p) => p.lessonId.toString())
   )
 
+  const completedCount = completedSet.size
+  const totalCount = course.lessons.length
+  const progressPct = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100)
+  const firstIncompleteIndex = course.lessons.findIndex(
+    (l) => !completedSet.has(l.id.toString())
+  )
+  const defaultOpenIndex = firstIncompleteIndex === -1 ? 0 : firstIncompleteIndex
+
   return (
     <div className="space-y-6">
+      {/* Kurs başlığı */}
       <div>
-        <div className="font-mono text-[10px] text-cyber-muted uppercase tracking-widest mb-1">{course.category}</div>
-        <h1 className="text-xl font-mono font-bold text-cyber-text">{course.title}</h1>
+        <div className="font-mono text-[10px] text-[#8b919d] uppercase tracking-widest mb-1">
+          {course.category}
+        </div>
+        <h1 className="text-xl font-mono font-bold text-[#dee1fa]">{course.title}</h1>
         {course.description && (
-          <p className="font-mono text-xs text-cyber-muted">{course.description}</p>
+          <p className="font-mono text-xs text-[#8b919d] mt-1">{course.description}</p>
         )}
       </div>
 
-      <div className="space-y-6">
-        {course.lessons.map((lesson) => (
-          <div
-            key={lesson.id.toString()}
-            className="cyber-card p-5"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <span className="font-mono text-[10px] text-cyber-muted mr-2">Ders {lesson.orderNo}</span>
-                <span className="font-mono text-sm text-cyber-text">{lesson.title}</span>
-              </div>
-              <LessonProgress
-                lessonId={lesson.id.toString()}
-                initialCompleted={completedSet.has(lesson.id.toString())}
+      {/* İlerleme çubuğu */}
+      <div>
+        {progressPct === 100 ? (
+          <p className="font-mono text-xs text-[#40efb7] font-bold">🎉 Kurs tamamlandı!</p>
+        ) : (
+          <div className="flex items-center gap-3">
+            <div className="flex-1 h-1.5 bg-[#414751] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#40efb7] rounded-full transition-all duration-500"
+                style={{ width: `${progressPct}%` }}
               />
             </div>
-
-            {/* Vimeo embed */}
-            <div className="aspect-video rounded-lg overflow-hidden mb-3">
-              <iframe
-                src={lesson.videoUrl}
-                className="w-full h-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-
-            {/* Kaynak indir linki */}
-            <a
-              href={`/api/downloads?course_id=${courseId}&file=ders${lesson.orderNo}.pdf`}
-              className="font-mono text-[10px] text-cyber-blue hover:text-cyber-green uppercase tracking-widest transition-colors"
-            >
-              Ders Kaynagi Indir
-            </a>
+            <span className="font-mono text-[10px] text-[#8b919d] shrink-0 whitespace-nowrap">
+              {completedCount} / {totalCount} ders — %{progressPct}
+            </span>
           </div>
+        )}
+      </div>
+
+      {/* Ders listesi */}
+      <div className="space-y-3">
+        {course.lessons.map((lesson, index) => (
+          <LessonAccordion
+            key={lesson.id.toString()}
+            lesson={{
+              id: lesson.id.toString(),
+              orderNo: lesson.orderNo,
+              title: lesson.title,
+              videoUrl: lesson.videoUrl,
+            }}
+            courseId={courseId}
+            initialCompleted={completedSet.has(lesson.id.toString())}
+            defaultOpen={index === defaultOpenIndex}
+          />
         ))}
       </div>
 
