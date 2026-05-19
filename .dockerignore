@@ -11,3 +11,23 @@ storage
 *.log
 Dockerfile
 docker-compose*.yml
+
+# Geliştirme araçları ve dökümanlar
+docs/
+scripts/
+stitch_extracted/
+.playwright-mcp/
+
+# Arşiv dosyaları
+*.zip
+
+# Test ekran görüntüleri (kök dizindeki)
+*-check.png
+new-*.png
+step-*.png
+track-*.png
+test-*.png
+
+# Markdown (README hariç)
+*.md
+!README.md
