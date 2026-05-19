@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import IntroScreen from '@/components/intro-screen'
 import HeroVideo from '@/components/hero-video'
 import { OwlPresenter } from '@/components/owl-presenter'
 import {
@@ -73,6 +74,7 @@ const steps = [
 export default function HomePage() {
   return (
     <div className="bg-surface text-on-surface selection:bg-primary/30">
+      <IntroScreen />
 
       {/* ── Hero ── */}
       <section className="relative min-h-[860px] flex items-center px-6 overflow-hidden">
