@@ -19,7 +19,7 @@ export function LessonProgress({ lessonId, initialCompleted, onToggle }: LessonP
     const res = await fetch('/api/progress', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lessonId: parseInt(lessonId), isCompleted: newVal }),
+      body: JSON.stringify({ lessonId, isCompleted: newVal }),
     })
 
     setLoading(false)

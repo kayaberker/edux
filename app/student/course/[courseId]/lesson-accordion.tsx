@@ -70,14 +70,20 @@ export function LessonAccordion({
       >
         <div className="px-5 pb-5 space-y-3">
           {/* Video */}
-          <div className="aspect-video rounded-lg overflow-hidden">
-            <iframe
-              src={lesson.videoUrl}
-              className="w-full h-full"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+          {lesson.videoUrl ? (
+            <div className="aspect-video rounded-lg overflow-hidden">
+              <iframe
+                src={lesson.videoUrl}
+                className="w-full h-full"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          ) : (
+            <div className="aspect-video rounded-lg bg-[#1a1d23] flex items-center justify-center">
+              <span className="font-mono text-xs text-[#8b919d]">Video bulunamadı</span>
+            </div>
+          )}
 
           {/* Alt satır: kaynak indir + tamamla butonu */}
           <div className="flex items-center justify-between">
