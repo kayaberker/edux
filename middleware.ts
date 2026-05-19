@@ -10,6 +10,9 @@ export default auth((req: NextRequest & { auth: unknown }) => {
   const path = nextUrl.pathname
   const session = (req as { auth?: { user?: { role?: string } } }).auth
 
+  // Health endpoint — rate limit ve auth dışı tut
+  if (path === '/api/health') return NextResponse.next()
+
   // Rate limiting for API routes
   if (path.startsWith('/api/')) {
     let limited: NextResponse | null = null
