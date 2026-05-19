@@ -37,9 +37,14 @@ export async function buildCourseContext(courseId: bigint): Promise<string> {
   return context
 }
 
+const MAX_CONTEXT_CHARS = 40_000
+
 export async function askMentor(courseId: bigint, messages: ChatMessage[]): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY!
-  const context = await buildCourseContext(courseId)
+  let context = await buildCourseContext(courseId)
+  if (context.length > MAX_CONTEXT_CHARS) {
+    context = context.slice(0, MAX_CONTEXT_CHARS) + '\n\n[Bağlam kesildi — token limiti]'
+  }
 
   const systemInstruction =
     'Sen EDU-X AI Mentor asistanısın. Sadece aşağıdaki kurs içeriği ile ilgili soruları yanıtla. ' +

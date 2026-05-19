@@ -136,26 +136,32 @@ export default function CourseMentorChat({
 
           {/* Footer */}
           <div className="border-t border-white/10 p-3 shrink-0">
-            <div className="flex gap-2">
-              <input
-                className="flex-1 bg-[#0e1224] border border-[#414751] focus:border-[#a4c9ff]/60 rounded-lg px-3 py-2 text-xs text-[#dee1fa] outline-none placeholder:text-[#414751] transition-colors"
-                placeholder="Soru sor..."
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && send()}
-                disabled={loading}
-                maxLength={2000}
-              />
-              <button
-                onClick={send}
-                disabled={loading || !input.trim()}
-                className="px-3 py-2 rounded-lg text-xs font-bold text-[#002a51] disabled:opacity-40 transition-all hover:brightness-110"
-                style={{ background: 'linear-gradient(135deg, #a4c9ff, #4d93e5)' }}
-                aria-label="Gönder"
-              >
-                →
-              </button>
-            </div>
+            {messages.length >= 50 ? (
+              <p className="text-[11px] text-[#8b919d] text-center py-1">
+                Sohbet doldu — devam etmek için sayfayı yenile.
+              </p>
+            ) : (
+              <div className="flex gap-2">
+                <input
+                  className="flex-1 bg-[#0e1224] border border-[#414751] focus:border-[#a4c9ff]/60 rounded-lg px-3 py-2 text-xs text-[#dee1fa] outline-none placeholder:text-[#414751] transition-colors"
+                  placeholder="Soru sor..."
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && send()}
+                  disabled={loading}
+                  maxLength={2000}
+                />
+                <button
+                  onClick={send}
+                  disabled={loading || !input.trim()}
+                  className="px-3 py-2 rounded-lg text-xs font-bold text-[#002a51] disabled:opacity-40 transition-all hover:brightness-110"
+                  style={{ background: 'linear-gradient(135deg, #a4c9ff, #4d93e5)' }}
+                  aria-label="Gönder"
+                >
+                  →
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
