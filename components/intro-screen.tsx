@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 const LINES = [
-  { text: 'SINIRLARINI ZORLA',   accent: false },
-  { text: 'TEKNOLOJİYİ FETHET', accent: false },
+  { text: 'SINIRLARINI ZORLA',    accent: false },
+  { text: 'TEKNOLOJİYİ FETHET',  accent: false },
   { text: 'KARİYERİNİ DÖNÜŞTÜR', accent: false },
-  { text: 'EDU-X ACADEMY',       accent: true  },
+  { text: 'EDU-X ACADEMY',        accent: true  },
 ]
 
 export default function IntroScreen() {
@@ -80,7 +80,7 @@ export default function IntroScreen() {
         osc.stop(now + 8)
       })
 
-      // High shimmer — 5th overtone
+      // High shimmer
       const shimmer = ctx.createOscillator()
       shimmer.type = 'sine'
       shimmer.frequency.value = 880
@@ -118,81 +118,62 @@ export default function IntroScreen() {
   if (!show) return null
 
   return (
-    <>
-      <style>{`
-        @keyframes introFly {
-          0%   { opacity: 0; transform: perspective(900px) translateZ(-700px) scale(0.04); }
-          18%  { opacity: 1; }
-          60%  { opacity: 1; transform: perspective(900px) translateZ(10px)   scale(1);    }
-          100% { opacity: 0; transform: perspective(900px) translateZ(320px)  scale(2.2);  }
-        }
-        .intro-fly { animation: introFly 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-      `}</style>
+    <div
+      className={`fixed inset-0 z-[9999] overflow-hidden transition-opacity duration-700 ${fading ? 'opacity-0' : 'opacity-100'}`}
+    >
+      {/* Video arkaplan */}
+      <video
+        src="/generated/hero-video.mp4"
+        autoPlay
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
+      {/* Koyu overlay */}
+      <div className="absolute inset-0 bg-black/55" />
+
+      {/* Kenar vinyeti */}
       <div
-        className={`fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden transition-opacity duration-700 ${fading ? 'opacity-0' : 'opacity-100'}`}
-      >
-        {/* Video arkaplan */}
-        <video
-          src="/generated/hero-video.mp4"
-          autoPlay
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.75) 100%)' }}
+      />
 
-        {/* Koyu overlay */}
-        <div className="absolute inset-0 bg-black/55" />
+      {/* Yatay ışık çizgisi */}
+      <div
+        className="absolute inset-x-0 h-px opacity-30"
+        style={{
+          top: '50%',
+          background: 'linear-gradient(90deg, transparent, #a4c9ff, #40efb7, #a4c9ff, transparent)',
+        }}
+      />
 
-        {/* Kenar vinyeti */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.75) 100%)' }}
-        />
-
-        {/* Yatay ışık çizgisi */}
-        <div
-          className="absolute inset-x-0 h-px opacity-30"
-          style={{
-            top: '50%',
-            background: 'linear-gradient(90deg, transparent, #a4c9ff, #40efb7, #a4c9ff, transparent)',
-          }}
-        />
-
-        {/* Uçan yazılar */}
-        <div className="relative z-10 w-full h-full flex items-center justify-center">
-          {LINES.map((line, i) => (
-            <div
-              key={i}
-              className="absolute inset-0 flex items-center justify-center"
-              style={{ pointerEvents: 'none' }}
-            >
-              {phase === i && (
-                <span
-                  className={`intro-fly font-mono font-black tracking-[0.25em] uppercase text-center select-none px-8
-                    ${line.accent ? 'text-[#40efb7]' : 'text-white'}
-                    text-3xl sm:text-5xl md:text-7xl lg:text-8xl`}
-                  style={{
-                    textShadow: line.accent
-                      ? '0 0 30px rgba(64,239,183,0.9), 0 0 70px rgba(64,239,183,0.5), 0 0 120px rgba(64,239,183,0.2)'
-                      : '0 0 25px rgba(164,201,255,0.7), 0 0 60px rgba(164,201,255,0.3)',
-                  }}
-                >
-                  {line.text}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Atla butonu */}
-        <button
-          onClick={dismiss}
-          className="absolute bottom-8 right-8 font-mono text-[11px] text-white/35 hover:text-white/70 uppercase tracking-widest transition-colors duration-200"
-        >
-          Atla →
-        </button>
+      {/* Uçan yazılar — key={phase} animasyonu her değişimde sıfırlar */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        {phase >= 0 && (
+          <span
+            key={phase}
+            className={`intro-fly font-mono font-black tracking-[0.2em] uppercase text-center select-none px-6
+              ${LINES[phase].accent ? 'text-[#40efb7]' : 'text-white'}
+              text-3xl sm:text-5xl md:text-7xl lg:text-8xl`}
+            style={{
+              textShadow: LINES[phase].accent
+                ? '0 0 40px rgba(64,239,183,0.95), 0 0 80px rgba(64,239,183,0.5), 0 0 140px rgba(64,239,183,0.25)'
+                : '0 0 30px rgba(164,201,255,0.8), 0 0 70px rgba(164,201,255,0.4)',
+            }}
+          >
+            {LINES[phase].text}
+          </span>
+        )}
       </div>
-    </>
+
+      {/* Atla butonu */}
+      <button
+        onClick={dismiss}
+        className="absolute bottom-8 right-8 font-mono text-[11px] text-white/40 hover:text-white/80 uppercase tracking-widest transition-colors duration-200 z-10"
+      >
+        Atla →
+      </button>
+    </div>
   )
 }

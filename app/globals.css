@@ -102,6 +102,15 @@ html.light .cyber-input::placeholder { color: #9aaccb !important; }
   0%, 100% { transform: scale(1);    opacity: 0.28; }
   50%       { transform: scale(1.18); opacity: 0.5;  }
 }
+@keyframes introFly {
+  0%   { opacity: 0;   transform: perspective(1000px) translateZ(-900px) scale(0.03); }
+  18%  { opacity: 1; }
+  58%  { opacity: 1;   transform: perspective(1000px) translateZ(0px)    scale(1);    }
+  100% { opacity: 0;   transform: perspective(1000px) translateZ(400px)  scale(2.5);  }
+}
+.intro-fly {
+  animation: introFly 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 @keyframes owl-scanline {
   0%   { transform: translateY(-100%); opacity: 0;   }
   5%   {                                opacity: 0.15; }
