@@ -24,6 +24,11 @@ enum CourseCategory {
   CLOUD
   BLOCKCHAIN
   DATA
+  DESIGN
+  BUSINESS
+  GAME
+  MUSIC
+  VIDEO
 }
 
 enum ApplicationStatus {

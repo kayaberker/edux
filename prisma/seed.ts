@@ -255,6 +255,131 @@ async function main() {
     },
   })
 
+  const designCourse = await prisma.course.upsert({
+    where: { slug: 'ux-ui-product-design' },
+    update: {
+      title: 'UX/UI & Product Design',
+      description: 'Figma, kullanıcı araştırması, wireframe ve prototipleme. Gerçek ürünler için end-to-end tasarım süreci. Design system kurma, kullanılabilirlik testleri ve tasarım kararlarını veriye dayandırma. 4 aylık profesyonel program.',
+      price: 55000,
+      level: 'Başlangıç / Orta',
+      duration: 300,
+      isPublished: true,
+      instructorId: instructor.id,
+    },
+    create: {
+      title: 'UX/UI & Product Design',
+      slug: 'ux-ui-product-design',
+      description: 'Figma, kullanıcı araştırması, wireframe ve prototipleme. Gerçek ürünler için end-to-end tasarım süreci. Design system kurma, kullanılabilirlik testleri ve tasarım kararlarını veriye dayandırma. 4 aylık profesyonel program.',
+      category: 'DESIGN',
+      price: 55000,
+      level: 'Başlangıç / Orta',
+      duration: 300,
+      isPublished: true,
+      maxStudents: 30,
+      instructorId: instructor.id,
+    },
+  })
+
+  const businessCourse = await prisma.course.upsert({
+    where: { slug: 'tech-entrepreneurship-startup' },
+    update: {
+      title: 'Tech Entrepreneurship & Startup',
+      description: 'Sıfırdan teknoloji şirketi kurun. Fikir validasyonu, MVP geliştirme, yatırımcı sunumu, büyüme stratejileri ve ekip yönetimi. Silicon Valley metodolojisiyle Türk ekosistemi perspektifinden girişimcilik. 5 aylık yoğun program.',
+      price: 80000,
+      level: 'Orta / İleri',
+      duration: 360,
+      isPublished: true,
+      instructorId: instructor.id,
+    },
+    create: {
+      title: 'Tech Entrepreneurship & Startup',
+      slug: 'tech-entrepreneurship-startup',
+      description: 'Sıfırdan teknoloji şirketi kurun. Fikir validasyonu, MVP geliştirme, yatırımcı sunumu, büyüme stratejileri ve ekip yönetimi. Silicon Valley metodolojisiyle Türk ekosistemi perspektifinden girişimcilik. 5 aylık yoğun program.',
+      category: 'BUSINESS',
+      price: 80000,
+      level: 'Orta / İleri',
+      duration: 360,
+      isPublished: true,
+      maxStudents: 20,
+      instructorId: instructor.id,
+    },
+  })
+
+  const musicCourse = await prisma.course.upsert({
+    where: { slug: 'music-production-technology' },
+    update: {
+      title: 'Music Production & Technology',
+      description: 'DAW kullanımı, ses mühendisliği, mixing ve mastering. Ableton Live ve Logic Pro ile profesyonel müzik prodüksiyonu. Elektronik müzik, beat-making, ses tasarımı ve müzik endüstrisinde dijital dağıtım stratejileri. 4 aylık program.',
+      price: 60000,
+      level: 'Başlangıç / Orta',
+      duration: 300,
+      isPublished: true,
+      instructorId: instructor.id,
+    },
+    create: {
+      title: 'Music Production & Technology',
+      slug: 'music-production-technology',
+      description: 'DAW kullanımı, ses mühendisliği, mixing ve mastering. Ableton Live ve Logic Pro ile profesyonel müzik prodüksiyonu. Elektronik müzik, beat-making, ses tasarımı ve müzik endüstrisinde dijital dağıtım stratejileri. 4 aylık program.',
+      category: 'MUSIC',
+      price: 60000,
+      level: 'Başlangıç / Orta',
+      duration: 300,
+      isPublished: true,
+      maxStudents: 25,
+      instructorId: instructor.id,
+    },
+  })
+
+  const videoCourse = await prisma.course.upsert({
+    where: { slug: 'video-production-content-creation' },
+    update: {
+      title: 'Video Production & Content Creation',
+      description: 'Kamera tekniği, kurgu, renk düzeltme ve ses tasarımı. Adobe Premiere Pro ve DaVinci Resolve ile profesyonel video prodüksiyon. YouTube, sosyal medya ve marka içerik stratejileri. Kısa film ve reklam filmi prodüksiyonu. 4 aylık program.',
+      price: 55000,
+      level: 'Başlangıç / Orta',
+      duration: 280,
+      isPublished: true,
+      instructorId: instructor.id,
+    },
+    create: {
+      title: 'Video Production & Content Creation',
+      slug: 'video-production-content-creation',
+      description: 'Kamera tekniği, kurgu, renk düzeltme ve ses tasarımı. Adobe Premiere Pro ve DaVinci Resolve ile profesyonel video prodüksiyon. YouTube, sosyal medya ve marka içerik stratejileri. Kısa film ve reklam filmi prodüksiyonu. 4 aylık program.',
+      category: 'VIDEO',
+      price: 55000,
+      level: 'Başlangıç / Orta',
+      duration: 280,
+      isPublished: true,
+      maxStudents: 25,
+      instructorId: instructor.id,
+    },
+  })
+
+  const gameCourse = await prisma.course.upsert({
+    where: { slug: 'game-design-development' },
+    update: {
+      title: 'Game Design & Development',
+      description: 'Unity ile 2D/3D oyun geliştirme, oyun mekaniği tasarımı, level design, animasyon ve monetizasyon stratejileri. Indie oyundan AAA stüdyo süreçlerine kadar kapsamlı müfredat. Steam ve mobil yayın süreçleri dahil. 5 aylık program.',
+      price: 70000,
+      level: 'Başlangıç / İleri',
+      duration: 360,
+      isPublished: true,
+      instructorId: instructor.id,
+    },
+    create: {
+      title: 'Game Design & Development',
+      slug: 'game-design-development',
+      description: 'Unity ile 2D/3D oyun geliştirme, oyun mekaniği tasarımı, level design, animasyon ve monetizasyon stratejileri. Indie oyundan AAA stüdyo süreçlerine kadar kapsamlı müfredat. Steam ve mobil yayın süreçleri dahil. 5 aylık program.',
+      category: 'GAME',
+      price: 70000,
+      level: 'Başlangıç / İleri',
+      duration: 360,
+      isPublished: true,
+      maxStudents: 25,
+      instructorId: instructor.id,
+    },
+  })
+
   // ─── DERSLER — VR PRODUCT BUILDER ────────────────────────────────────────
 
   const vrLessons = [
@@ -2814,6 +2939,983 @@ GitHub'da public repo: Jupyter notebook (temiz, açıklamalı), README (problem,
     })
   }
 
+  // ─── DERSLER — UX/UI & PRODUCT DESIGN ───────────────────────────────────
+
+  const designLessons = [
+    {
+      orderNo: 1,
+      title: 'UX Tasarımının Temelleri ve Kullanıcı Psikolojisi',
+      transcript: `Kullanıcı deneyimi tasarımı, bir ürünü kullanan insanların ne hissettiğini, ne düşündüğünü ve ne yaptığını anlama bilimidir. Bu derste UX tasarımının tarihsel gelişimini, temel prensiplerini ve kullanıcı psikolojisinin tasarım kararlarını nasıl şekillendirdiğini inceleyeceğiz. Tasarım; sanat değil, problem çözme disiplinidir. İyi bir tasarımcı, kullanıcının bilinçli olmayan ihtiyaçlarını bile öngörebilmelidir.\n\nDon Norman, "The Design of Everyday Things" kitabında iki temel kavramı tanımlar: affordance ve signifier. Affordance, bir nesnenin nasıl kullanılacağına dair sağladığı ipuçlarıdır. Bir kapı kolu itilip çekilebilir; bir düğme basılabilir. Signifier ise bu ipuçlarının kullanıcıya nasıl iletildiğidir. Tasarımcı olarak görevimiz, kullanıcının hiç düşünmeden doğru adımı atmasını sağlayan sinyaller yaratmaktır.\n\nHick yasasını ele alalım: Seçenek sayısı arttıkça karar verme süresi logaritmik olarak uzar. Bu yüzden Netflix, size binlerce film göstermek yerine kişiselleştirilmiş bir liste sunar. Amazon checkout sürecini tek sayfaya indirmiştir çünkü her ek adım dönüşüm oranını düşürür. Fitts yasası ise hedef boyutu ve mesafesiyle etkileşim süresini ilişkilendirir. Mobil tasarımda dokunma hedeflerinin minimum 44x44 piksel olması gerektiğini bu yüzden söyleriz.\n\nKognitif yük kavramı UX tasarımında merkezi önem taşır. Çalışma belleğimiz aynı anda 7 artı/eksi 2 bilgi öğesi tutabilir. Miller sayısı olarak bilinen bu limit, tasarımda bilgiyi parçalara bölme, gruplandırma ve hiyerarşi yaratma gerekliliğini ortaya koyar. Google arama sayfasının neredeyse boş olması tesadüf değildir; tek bir görev için optimize edilmiş minimal arayüz, kullanıcının dikkatini dağıtmaz.\n\nGestalt ilkeleri görsel algının temel yasalarıdır. Yakınlık ilkesi: birbirine yakın elementler grup olarak algılanır. Benzerlik ilkesi: aynı renk, şekil veya boyuttaki elementler ilişkili görünür. Süreklilik ilkesi: gözümüz doğal akışı takip eder. Kapatma ilkesi: eksik şekilleri tamamlama eğilimindeyiz. Bu ilkeleri bilinçli uygulayan tasarımlar, kullanıcıya açıklama gerekmeden anlaşılır bir yapı sunar.\n\nMental model kavramı da kritiktir. Kullanıcılar yeni bir ürünü önceki deneyimlerine göre yorumlar. iPhone ilk çıktığında neden bu kadar hızlı benimsendi? Çünkü fiziksel dünyanın metaforlarını kullandı: not defteri, takvim, fotoğraf albümü. Yeni bir ürün tasarlarken kullanıcının mevcut mental modellerine mümkün olduğunca yakın kalın; ancak onu geliştirdiğinizde açık iletişimle yeni modeli öğretin.\n\nEmpati, UX tasarımının en az teknik bilgi kadar önemli bileşenidir. Kullanıcılarınız kim? Yaşları, teknik seviyeleri, motivasyonları, korkuları neler? Bir banka uygulaması tasarlarken 25 yaşındaki dijital native ile 65 yaşındaki emekliyi aynı anda düşünmek zorundasınız. Persona geliştirme, bu çeşitliliği somutlaştırmanın en etkili yoludur. Kurgusal ama veriye dayalı kullanıcı karakterleri yaratarak tasarım kararlarınızı test edebilirsiniz.\n\nAksesibilite, modern UX tasarımının ayrılmaz parçasıdır. Dünya nüfusunun yaklaşık yüzde 15i bir tür engellilikle yaşamaktadır. WCAG 2.1 standartları renk kontrastı, klavye navigasyonu ve ekran okuyucu uyumluluğu gibi kriterleri tanımlar. Erişilebilir tasarım; yalnızca engelli kullanıcılara değil, güneşte dışarıda telefon kullanan herkese, tek eliyle cihaz tutan herkese, ikinci dili kullanan herkese yardımcı olur. Bu yaklaşıma "curb cut effect" denir: engelli bireyler için yapılan iyileştirmeler herkese fayda sağlar.\n\nBu dersin pratik çıktısı olarak ilk kullanıcı araştırma planınızı hazırlayın. Hedef kitlenizden 5 kişi seçin, 30 dakikalık yarı yapılandırılmış görüşme soruları yazın ve bir empati haritası şablonu doldurun. Görüşmelerinizde yargılamadan dinleyin, not alın ve kullanıcının söylediğini değil yaptığını gözlemleyin. Gerçek UX tasarımı sahada başlar.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Figma ile Profesyonel UI Tasarımı',
+      transcript: `Figma, tasarım dünyasını demokratize eden bulut tabanlı bir arayüz tasarım aracıdır. 2012de kurulan ve 2022de Adobe tarafından 20 milyar dolara satın alınmaya çalışılan Figma, gerçek zamanlı işbirliği özelliğiyle tasarım ekiplerinin çalışma biçimini kökten değiştirdi. Bu derste Figma ile profesyonel düzeyde UI tasarımı yapmayı öğreneceğiz.\n\nFigmanın temel yapı taşları: Frame, Component, Auto Layout ve Variant. Frame, Figmada sayfanın ya da ekranın container yapısıdır. Her cihaz boyutu için önceden tanımlı frame şablonları mevcuttur: iPhone 14 Pro, iPad, MacBook, web 1440 genişliği. Auto Layout, CSS Flexbox mantığıyla çalışır. Bir buton oluşturduğunuzda Auto Layout ile içerik ne kadar uzarsa buton da otomatik genişler. Bu özellik, responsive tasarımın temelini oluşturur.\n\nComponent sistemi Figmanın en güçlü özelliğidir. Master component oluşturduğunuzda bütün instance kopya olarak hareket eder. Ana bileşeni değiştirdiğinizde tüm ekranlar anında güncellenir. Bir e-ticaret sitesi için Product Card bileşeni oluşturduğunuzda ve sonra kartın köşe yuvarlaklığını değiştirmek istediğinizde tüm 200 ekranı tek seferde güncellersiniz. Variant sistemi ise bir bileşenin farklı durumlarını yönetir: Default, Hover, Active, Disabled, Loading. Button bileşeninizin beş farklı state ve üç farklı boyut variant kombinasyonu 15 ayrı durum demektir.\n\nDesign token kavramı modern UI sistemlerinin çimentosudur. Renkler, tipografi, boşluklar ve gölgeler için semantik isimler kullanırsınız: color-primary-500, spacing-lg, font-heading-xl. Bu tokenlar hem Figmada hem de kod tabanında aynı isimlerle tanımlandığında tasarım ile geliştirme arasındaki köprü kurulur. Zeplin ya da Storybook gibi araçlar bu senkronizasyonu otomatize eder.\n\nGrid sistemini ve boşluk hiyerarşisini anlayalım. 8 piksel grid sistemi, UI tasarımında en yaygın referans noktasıdır. 8in katları olan 8, 16, 24, 32, 48, 64 piksel değerleri; tüm padding, margin ve boyut değerleri için kullanılır. Bu yaklaşım; ekranda görsel ritim ve tutarlılık yaratır. Tipografi için de benzer bir hiyerarşi: 12, 14, 16, 20, 24, 32, 48 piksel font büyüklükleri. Satır yüksekliği genellikle font boyutunun 1.4 ila 1.6 katıdır.\n\nRenk teorisi ve renk sistemleri UI tasarımında kritik önem taşır. Bir ürün için renk paleti oluştururken Primary, Secondary, Neutral, Semantic (Success, Warning, Error, Info) renk gruplarını tanımlarsınız. Her renk için 50den 900a kadar ton skalası oluşturursunuz. Material Design 3 ve Tailwind CSS bu yaklaşımı popülerleştirdi. Kontrast oranlarına dikkat edin: WCAG AA standardı normal metin için 4.5:1, büyük metin için 3:1 kontrast gerektirir. Figmanın A11y plugin ile bu oranları otomatik kontrol edebilirsiniz.\n\nPrototipleme Figmanın diğer güçlü özelliğidir. Smart Animate ile gerçekçi geçiş animasyonları yaratabilirsiniz. Bir modal açılışı, bir kart genişlemesi, bir tab geçişi; bunların hepsi Figma prototype modunda canlandırılabilir. Kullanıcı testlerinde interaktif prototip, statik ekran görüntüsünden çok daha değerli geri bildirim sağlar. Figma prototiplerinizi usertesting.com veya Maze gibi platformlara bağlayarak nicel veri toplayabilirsiniz.\n\nFigma plugins ekosistemi verimliliğinizi artırır. Unsplash ile gerçek görseller ekleyin. Lorem Ipsum ile placeholder metin oluşturun. Iconify ile 100,000den fazla ikon kütüphanesine erişin. Stark ile erişilebilirlik kontrolü yapın. Content Reel ile gerçekçi kullanıcı verileri (isim, profil fotoğrafı, email) ekleyin. FigJam ise fikir toplama, affinity diagramming ve kullanıcı yolculuğu haritalaması için Figma içindeki whiteboard aracıdır.\n\nBu dersin projesi: Bir mobil uygulama için 10 ekranlık UI tasarımı yapın. Önce bir design system oluşturun: renk paleti, tipografi skalası, ikonografi ve component kütüphanesi. Sonra bu sistemi kullanarak ekranları tasarlayın. En az bir bileşen 4 farklı varianta sahip olmalı, Auto Layout kullanılmalı ve prototype bağlantıları eklenmelidir. Tasarımınızı Figma Community üzerinde paylaşın.`,
+    },
+    {
+      orderNo: 3,
+      title: 'Kullanıcı Araştırması: Metodoloji ve Araçlar',
+      transcript: `Kullanıcı araştırması, tasarım kararlarını sezgiden ziyade gerçek kullanıcı davranışına ve ihtiyaçlarına dayandırmanın sistematik yoludur. Bu derste nitel ve nicel araştırma metodlarını, doğru metot seçimini ve araştırma bulgularını eyleme dönüştürmeyi öğreneceğiz. Araştırma yapmadan tasarım yapmak, pusulasız gemi yönetmek gibidir.\n\nAraştırma metodolojileri iki ana eksen üzerinde konumlanır: nitel vs nicel, ve keşifsel vs değerlendirici. Nitel araştırma neden sorusunu yanıtlar. Kullanıcının motivasyonlarını, zihinsel modellerini ve davranış kalıplarını derinlemesine anlamak için kullanılır. Örnek metodlar: görüşme, gözlem, günlük çalışması, odak grubu. Nicel araştırma ise kaç sorusunu yanıtlar. İstatistiksel olarak anlamlı örüntüleri tespit etmek için kullanılır. Örnek metodlar: anket, A/B testi, kullanım analizi, kart sıralama.\n\nContextual Inquiry, en değerli nitel araştırma metodlarından biridir. Kullanıcıyı kendi doğal ortamında gözlemlersiniz: evinde, işyerinde, gerçek bağlamda. Ürününüzü nasıl kullandığını sadece görmekle kalmaz, neden öyle yaptığını da anlarsınız. IKEA etkisini düşünün: insanlar kendi monte ettikleri ürünlere daha çok değer verir. Benzer şekilde, insanlar ürününüzü beklenmedik şekillerde kullanır ve bu yaratıcı kullanımlar en değerli içgörüleri sunar.\n\nDerinden görüşme tekniği mülakatçılık becerisi gerektirir. Açık uçlu sorularla başlayın: Bu ürünü en son ne zaman kullandınız? Anlatır mısınız? Kapalı uçlu sorulardan kaçının. Neden sorusunu dikkatli kullanın; savunmacı tepkilere yol açabilir. Bunun yerine: Bunu biraz daha açar mısınız? ya da O anda ne düşünüyordunuz? gibi sorular kullanın. Five Whys tekniğiyle kök nedene ulaşın. Sessizlikten korkmayın; sessizlik çoğunlukla en derin yanıtlara kapı açar.\n\nSurvey tasarımı, nicel araştırmanın temel aracıdır. Likert skalası, NPS ve semantic differential gibi ölçüm araçlarını doğru kullanın. Yönlendirici sorulardan kaçının: Bu özelliği ne kadar beğendiniz yerine Bu özelliği nasıl değerlendirirsiniz kullanın. Survey uzunluğunu makul tutun; 10 dakikadan uzun surveyler tamamlanma oranını dramatik düşürür. Pilot test yapın; 5 kişiyle test etmek soru belirsizliklerini ortaya çıkarır. Typeform ve Google Forms gibi araçlarla veri toplayın; Airtable veya Dovetail ile analiz edin.\n\nUsability testing, değerlendirici araştırmanın altın standardıdır. Kullanıcılara gerçek görevler verin ve tamamlamaya çalışırken düşüncelerini sesli ifade etmelerini isteyin; bu think-aloud protokolüdür. 5 kullanıcı testi ile kullanılabilirlik problemlerinin yüzde 85ini tespit edebilirsiniz; Nielsen Norman bu araştırmayı 1993te yayımladı. Moderated ve unmoderated test ayrımını anlayın. Moderated testte araştırmacı gerçek zamanlı sorular sorabilir; unmoderated test ise ölçeklendirilebilir ama daha az derin içgörü sağlar. UserTesting.com, Lookback ve Maze bu süreçleri kolaylaştıran platformlardır.\n\nHeatmap ve session recording araçları, dijital ürünlerde nicel davranışsal veri toplar. Hotjar, Fullstory ve Microsoft Clarity ile kullanıcıların sayfada nereye tıkladığını, nerede duraksadığını ve ne kadar scroll yaptığını analiz edebilirsiniz. Scroll derinliği verisi, önemli içeriğin sayfanın ne kadar aşağısına yerleştirilmesi gerektiğini belirler. Rage click verisi, kullanıcıların hayal kırıklığıyla tekrar tekrar tıkladığı arayüz sorunlarını açığa çıkarır.\n\nAraştırma bulgularını içgörüye dönüştürme, araştırmanın en zorlu ve en değerli aşamasıdır. Affinity diagramming ile benzer bulguları gruplarsınız. Kullanıcı yolculuğu haritası oluşturarak deneyimin tüm temas noktalarını, duygusal yoğunluğu ve fırsatları görselleştirirsiniz. Jobs To Be Done çerçevesi, kullanıcının ürünü hangi işi yapmak için kiraladığını analiz eder: insanlar matkap satın almaz, duvardaki deliği satın alır. Bu zihin çerçevesi özellik listelerinin ötesine geçmenizi sağlar.\n\nBu dersin ödevi: Seçtiğiniz bir dijital üründe 3 kullanıcıyla think-aloud testi yapın. Test senaryosu ve görev listesi hazırlayın. Bulguları affinity diagram ile analiz edin ve en kritik 3 tasarım problemini ortaya çıkarın. Her problemi HMW (How Might We) sorusuyla yeniden çerçeveleyin: Kullanıcının ödeme adımında yaşadığı karışıklığı nasıl azaltabiliriz? Bu formatı iç gözlem değil, tasarım brifinizin başlangıç noktası olarak kullanın.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Wireframe ve Information Architecture',
+      transcript: `Wireframe, tasarım sürecinin iskelet aşamasıdır. Görsel detaylardan önce yapıyı, hiyerarşiyi ve akışı tanımlamanın en hızlı ve verimli yoludur. Information Architecture ise kullanıcının ihtiyaç duyduğu bilgiyi bulabilmesi için içeriğin organize edilme bilimidir. Bu ikisi birlikte ürünün zihinsel haritasını oluşturur.\n\nInformation Architecture dörtlü bileşenden oluşur: Organizasyon sistemleri içeriğin nasıl gruplandığını tanımlar; hiyerarşik, matris, sıralı ya da ağ yapısı. Etiketleme sistemleri içeriğe nasıl ad verileceğini belirler; kullanıcının dilini, jargon değil. Navigasyon sistemleri kullanıcının içeriğe nasıl ulaşacağını tasarlar; global navigasyon, yerel navigasyon, breadcrumb. Arama sistemleri ise kullanıcının aktif olarak bilgi aradığında nasıl yardım alacağını tanımlar. IA tasarımında kullanıcıları ve iş hedeflerini dengelemeyi, esneklik ile yapıyı birleştirmeyi başarmak gerekir.\n\nCard sorting, IA tasarımında kullanıcı zihinsel modellerini keşfetmenin en etkili metodudur. Açık kart sıralamasında kullanıcılara içerik kartları verir ve kendi gruplama mantıklarını oluşturmalarını istersiniz. Kapalı kart sıralamasında ise önceden belirlenmiş kategorilere kartları yerleştirmelerini istersiniz. OptimalSort gibi araçlarla uzaktan kart sıralaması yapabilir ve dendogram analizi ile istatistiksel olarak güçlü gruplar tespit edebilirsiniz. Bir e-ticaret sitesini yeniden yapılandırmadan önce 30 kullanıcıyla kart sıralaması yaparak navigasyon hiyerarşisini kullanıcı zihinsel modeline göre şekillendirin.\n\nTree testing, mevcut ya da önerilen IA yapısını doğrulamak için kullanılır. Kullanıcılara sadece metin tabanlı hiyerarşi gösterip belirli içeriği bulmaları istendiğinde görsel tasarımın etkisi ortadan kalkar ve saf navigasyon yapısı test edilmiş olur. Başarı oranı ve doğrudan başarı oranı metrikleri, kullanıcıların kaç denemede doğru yola ulaştığını ölçer.\n\nWireframe fidelity spektrumu vardır. Lo-fi wireframe kağıt üzerinde ya da Balsamiq ile 10 dakikada yaratılır; kaba kutular ve el yazısı metin içerir. Mid-fi wireframe Figmada gri tonlamalarla, gerçek metin ve gerçek boyutlarla yapılır; kullanıcı testleri için yeterlidir. Hi-fi wireframe gerçek renkler, gerçek görseller ve mikro etkileşimler içeren pixel-perfect tasarımdır. Hangi fidelityi seçeceğiniz; projenin aşamasına, stakeholder beklentisine ve test amacınıza bağlıdır. Erken aşamada lo-fi; daha hızlı iterasyon, daha az duygusal bağ ve daha açık geri bildirim sağlar.\n\nNavigation pattern kütüphanesi bilin. Tab bar: mobil uygulamalarda 3 ila 5 ana bölüm için. Hamburger menu: sık kullanılmayan navigasyon öğeleri için; ancak keşfedilebilirliği düşürdüğü için ana navigasyonda kullanmaktan kaçının. Bottom sheet: Android tasarımında sık kullanılan, yukarı süpürülen içerik paneli. Sidebar: desktop uygulamalarında derin hiyerarşiler için. Breadcrumb: çok katmanlı içerik yapılarında konum gösterimi için. Progressive disclosure: karmaşık formları adımlara bölerek kullanıcıyı bunaltmamak için.\n\nForm tasarımı, kullanıcı deneyiminin en kritik ve en çok ihmal edilen alanlarından biridir. Label placement: etiketleri input üstüne yerleştirin, placeholder değil; placeholder kaybolunca kullanıcı ne yazması gerektiğini unutur. Inline validation: hata mesajlarını submit sonrası değil, kullanıcı alanı terk ettiğinde gösterin. Error messages: teknik değil, insan dilinde; ne olduğunu değil ne yapması gerektiğini söyleyin. Field ordering: mantıksal akış takip edin; ad, soyad, email, şifre. Primary action: formda tek bir birincil eylem olmalı; birden fazla CTA kullanıcıyı böler.\n\nResponsive ve adaptive tasarım farkını anlayın. Responsive tasarım, aynı HTML içeriğinin CSS ile farklı ekran boyutlarına uyum sağlamasıdır. Adaptive tasarım ise sunucu tarafında farklı cihazlar için farklı şablonlar sunmaktır. Mobile-first yaklaşım, en küçük ekrandan başlayarak tasarlamayı ve büyüterek devam etmeyi önerir. Bu yaklaşım, içeriği önceliklendirmeye zorlar; mobil ekrana sığmayan her şeyi gerçekten kullanıcıların ihtiyaç duyup duymadığını sorgulattırır.\n\nBu dersin projesi: Seçtiğiniz bir ürün için tam kapsamlı IA çalışması yapın. Site map veya app map oluşturun, card sorting analizi yapın, 3 farklı navigasyon yaklaşımı karşılaştırın ve 15 ekranlık mid-fi wireframe seti hazırlayın. Wireframe setinde form sayfaları, liste sayfaları ve detay sayfaları olmalı; mobil ve desktop versiyonlar ayrı çizilmeli.`,
+    },
+    {
+      orderNo: 5,
+      title: 'Design System Kurma ve Yönetme',
+      transcript: `Design system, bir ürünün ya da ürün ailesinin tasarım ve geliştirme süreçlerini yönlendiren bütünleşik bir sistem kaynağıdır. Bileşen kütüphanesi, stil kılavuzu, tasarım prensipleri ve dokümantasyondan oluşur. Büyük ölçekli ürün ekiplerinde design system; tutarlılığı sağlayan, hızı artıran ve ekipler arası koordinasyon maliyetini düşüren en önemli altyapı yatırımıdır.\n\nNeden design system? Bir şirketin 5 farklı ürün ekibi aynı butonu 5 farklı şekilde tasarlıyorsa, kullanıcı deneyiminde tutarsızlık kaçınılmazdır. Her tasarımcı sıfırdan başladığında zaman boşa harcanır. Geliştirici, tasarımcının kastettiğini yanlış yorumlayarak farklı bir uygulama yaparsa tekrar iş yapılır. Design system bu sorunların hepsini çözer. Airbnb 2016da internal design system olan DLS ile tasarımcı başına üretkenliği üçe katladığını açıkladı. Spotify, Atlassian, IBM gibi şirketlerin kendi design system'leri kamuya açık olarak incelenebilir.\n\nDesign token hiyerarşisi design systemin temelini oluşturur. Primitive tokenlar hammadde değerlerdir: renk-blue-500 = #3B82F6, spacing-4 = 16px, font-size-base = 16px. Semantic tokenlar primitive tokenlara anlam yükler: color-action-primary = color-blue-500, spacing-button-horizontal = spacing-4. Component tokenlar ise belirli bileşenlere özeldir: button-primary-background = color-action-primary. Bu katmanlı yapı, bir marka değişikliğinde tüm sistemi tek noktadan güncellemenizi sağlar.\n\nAtomik tasarım metodolojisi, Brad Frostin geliştirdiği hiyerarşik bileşen organizasyon yaklaşımıdır. Atomlar en küçük bileşenlerdir: buton, input, ikon, etiket. Moleküller atomların birleşimidir: arama formu (input + buton + ikon). Organizmalar moleküllerin birleşimidir: header (logo + navigasyon + arama formu). Şablonlar organizmaların sayfa düzenindeki düzenlemesidir. Sayfalar şablonların gerçek içerikle doldurulmuş halidir. Bu organizasyon, bileşen kütüphanesinin mantıksal yapısını belirler.\n\nFigma Tokens Studio eklentisiyle design token iş akışını otomatize edin. Tokenları JSON formatında tanımlarsınız, Figma bu tokenlara bağlı tasarım öğeleri günceller. Style Dictionary ile bu JSON tokenları farklı platformlar için derlenir: CSS değişkenleri, iOS Swift değerleri, Android XML değerleri, JavaScript objesi. Böylece tasarımcı token değiştirdiğinde hem Figma güncellemeleri hem de kod tabanı otomatik senkronize olur.\n\nDokümantasyon, design systemin hafızasıdır. Storybook ile her bileşeni izole ortamda belgeleyin: kullanım örnekleri, props dokümantasyonu, erişilebilirlik notları, dos and donts. Zeroheight ya da Zeplin ile design ve geliştirme arasında köprü kurun. Her bileşen için karar kütüğü tutun: neden bu tasarım kararını aldık, hangi alternatifleri değerlendirdik, hangi kullanım durumları için uygun değil. Bu kütük, gelecekteki ekip üyelerine geçmişin mantığını aktarır ve aynı tartışmaların tekrar yaşanmasını önler.\n\nGovernance, büyük ölçekli design system yönetiminin en zorlu boyutudur. Merkezi model: tek bir design system ekibi standartları belirler ve günceller; yavaş ama tutarlı. Dağıtık model: her ürün ekibi kendi bileşenlerini ekler; hızlı ama tutarsızlık riski yüksek. Federasyon modeli: merkezi çekirdek + ürün ekipleri katkısı; en dengeli yaklaşım. Netflix, Shopify ve GitHub federasyon modelini başarıyla uygulamaktadır. Katkı süreci şeffaf olmalı: RFC doküman şablonu, peer review, pilot uygulama, resmi sürüm.\n\nVersionlama ve migration, design system olgunlaştıkça kritik önem kazanır. Semantic versioning kullanın: major.minor.patch. Breaking change minor sürümde olmaz; major sürümde olur ve migration kılavuzu eşlik eder. Changelog detaylı tutun. Deprecated bileşenler için sunset plan belirleyin: duyuru, geçiş süresi, kaldırma. Geriye dönük uyumluluk ne kadar süre korunacak? Bu kararlar ekip ve ürün olgunluğuna göre şekillenir.\n\nBu dersin projesi: Figma üzerinde kapsamlı bir design system oluşturun. Renk paleti (primary, secondary, neutral, semantic), tipografi skalası, spacing sistemi, ikon seti (minimum 20 ikon), ve en az 8 bileşen (button, input, card, badge, modal, toast notification, navigation bar, form group) içermeli. Her bileşen minimum 3 varianta sahip olmalı ve kullanım örnekleri ile dokümante edilmeli.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Kullanıcı Testleri ve Yinelemeli Tasarım',
+      transcript: `Yinelemeli tasarım, test-öğren-iyileştir döngüsünün sistematik uygulamasıdır. Hiçbir tasarım ilk versiyonda mükemmel değildir; iyi tasarım, gerçek kullanıcılardan alınan geri bildirimle şekillenen bir evrim sürecidir. Bu derste farklı test metodolojilerini, test verilerini analiz etmeyi ve bulgulardan eyleme nasıl geçileceğini öğreneceğiz.\n\nUsability testing türlerini tanıyalım. Moderated lab testi: Kullanıcı ve araştırmacı aynı mekanda ya da video aramasında. Araştırmacı görev sonrası soru sorabilir, yönlendirmeden gözlemleyebilir. En derin içgörüyü sağlar ancak en pahalı ve yavaş metottur. Unmoderated remote test: Kullanıcılar kendi ortamlarında testi tamamlar, oturumlar kaydedilir. UserTesting.com ile 100 kullanıcıya 24 saatte ulaşabilirsiniz. Moderated testin derinliği olmasa da ölçek ve hız avantajı büyüktür. Guerrilla test: Kafe, kütüphane gibi kamusal alanlarda hedef kitleye benzeyebilecek kişilerle yapılan hızlı ve ucuz testler. Erken aşamada büyük bulguları tespit etmek için idealdir.\n\nTask-based testing ile scenario-based testing arasındaki farkı anlayın. Dar görev: Ürünü sepete ekleyin. Scenario: Annenizin doğum günü için bir hediye satın almak istiyorsunuz, bütçeniz 300 lira. Scenario bazlı test; kullanıcıyı gerçek bağlama yerleştirerek daha doğal davranış ortaya çıkarır. Task completion rate, time on task ve error rate metriklerini kaydedin. Usability test bulguları kritiklik-sıklık matrisine göre önceliklendirin.\n\nA/B testing, iki tasarım alternatifinizden hangisinin istatistiksel olarak daha iyi performans gösterdiğini ölçer. Kontrol grubu (A) mevcut tasarımı; deney grubu (B) yeni tasarımı görür. Hangi metriği optimize ettiğinizi önce belirleyin: tıklama oranı, dönüşüm, oturum süresi, geri dönme oranı. İstatistiksel anlamlılık için yeterli örneklem büyüklüğü hesaplayın; küçük örneklemle alınan kararlar yanıltıcı olabilir. Optimizely, VWO ve Google Optimize bu süreçleri yönetir. Minimum algılanabilir fark (MDE) ve güç analizi kavramlarını öğrenin.\n\nDesign critique kültürü oluşturun. Tasarım eleştirisi, tasarımcı değil tasarım hakkındadır. Eleştiri kuralları: Gözlem yapın, yorum değil. Nasıl hissettirdi değil, şunu gördüm deyin. Tasarım prensipleri veya kullanıcı araştırmasına referans verin. Soru sormak, çözüm önermekten daha değerlidir. Bu tasarım hangi kullanıcı problemini çözüyor? Araştırma bulgularıyla nasıl örtüşüyor? Critique süreci; çözümler değil daha iyi sorular üretir ve tasarımcının bakış açısını genişletir.\n\nKomponent kalibrasyon testleri belirli UI bileşenlerini izole olarak test etmenizi sağlar. Bir CTA buton rengini, bir modal tasarımını ya da bir onboarding flow adımını diğer değişkenlerden bağımsız test edebilirsiniz. Preference testing ile kullanıcıların iki tasarım arasındaki tercihini ölçün; ancak tercih, kullanılabilirliği her zaman yansıtmaz. Kullanıcıların tercih ettiği şeyin her zaman daha iyi kullanılabilir olmadığını unutmayın; test, subjektif tercihi değil gerçek davranışı ölçer.\n\nMetrik odaklı tasarım karar vermeyi güçlendirir. Tasarım kararlarınızı HEART çerçevesiyle değerlendirin: Happiness (memnuniyet), Engagement (etkileşim), Adoption (benimseme), Retention (elde tutma), Task Success (görev başarısı). Her metrik için Goal, Signal ve Metric tanımlarsınız. Örneğin Retention için: Goal, kullanıcıların ürüne düzenli dönmesi; Signal, haftalık aktif kullanıcı sayısı; Metric, 7 günlük retention oranı. Bu çerçeve, soyut tasarım hedeflerini somut, ölçülebilir metriklere dönüştürür.\n\nBu dersin projesi: Geçmiş derslerde oluşturduğunuz prototipi 5 kişiyle usability test edin. Test senaryoları ve görev listesi hazırlayın, oturumları kaydedin, bulgularını affinity diagram ile analiz edin ve kritiklik-sıklık matrisine göre önceliklendirin. En yüksek öncelikli 3 problemi çözmek için tasarımı güncelleyin ve sonraki iterasyona hazır hale getirin.`,
+    },
+    {
+      orderNo: 7,
+      title: 'Interaction Design ve Mikro-animasyonlar',
+      transcript: `Interaction design, kullanıcı ile sistem arasındaki diyaloğu tasarlar. Her tıklama, her kaydırma, her form doldurma bir iletişim eylemidir. Sistem bu eylemlere nasıl yanıt veriyorsa, kullanıcı deneyiminin kalitesi o yanıtın kalitesiyle doğrudan ilişkilidir. Mikro-animasyonlar ise bu diyaloğun duygusal katmanını oluşturur: göz ardı edildiğinde eksiklik hissettiren, fark edildiğinde ise her şeyi yerli yerinde yapan küçük tasarım detaylarıdır.\n\nInteraction modelleri dörde ayrılır. Instructional model: kullanıcıya ne yapacağını söyle, adım adım yönlendir; yeni başlayanlar için uygun. Conversational model: sistem ve kullanıcı diyalog kurar; chatbotlar ve voiceover arayüzler. Direct manipulation: kullanıcı objeleri doğrudan manipüle eder; sürükle-bırak, pinch-to-zoom. Exploration model: kullanıcı keşfederek öğrenir; oyunlar ve kreatif araçlar. Hangi modelin ne zaman kullanılacağını bağlama ve kullanıcı profiline göre belirleyin.\n\nDurum değişimi tasarımı, interaction designin merkezidir. Bir buton için 5 durum tanımlayın: Default (normal), Hover (üzerine gelindiğinde), Active (basılırken), Focus (klavye odaklandığında), Disabled (devre dışı). Bir form input için: Default, Focused, Filled, Error, Success, Disabled. Bu durumların hepsini tasarlamak; özellikle Error ve Empty state, çoğu tasarımcı tarafından ihmal edilir. Eksik states; geliştirme aşamasında beklenmedik görünümler ve kullanıcı kafa karışıklığı anlamına gelir.\n\nMikro-animasyon prensipleri Disneyın 12 animasyon prensibinden türer. Squash and stretch: fiziksel ağırlık ve esneklik hissi verir. Anticipation: ana hareketten önce ufak bir geri çekilme, kullanıcıyı hazırlar. Follow through: hareket bittikten sonra küçük bir sallanma; fiziksel gerçeklik hissi. Easing: linear hareket mekanik hissettirir; ease-in-out doğal görünür. Tasarımda cubic-bezier eğrileri bu davranışları tanımlar. CSS de ease, ease-in, ease-out ve cubic-bezier değerleriyle doğrudan çalışır.\n\nGeçiş animasyonları arasındaki hierarşiyi yönetin. Micro-interactions: 100-300ms arası, immediate feedback için. Transitions: 300-500ms, sayfa ya da bileşen geçişleri için. Cinematic: 500ms ve üzeri, onboarding ya da achievement moment için. Hareketi anlamlı kullanın; hareket her zaman bir bilgi taşımalıdır: yön, hiyerarşi, ilişki. Gereksiz animasyon; dikkat dağıtır, performansı düşürür ve vestibüler bozukluğu olan kullanıcılara zarar verebilir. prefers-reduced-motion media query ile animasyon tercihine saygı gösterin.\n\nLottie animasyonları mobil ve web uygulamalarında vektörel animasyon kullanmanın modern yoludur. After Effects ile tasarlanan animasyonlar Bodymovin eklentisiyle JSON formatına dönüştürülür. React Native, iOS, Android ve web üzerinde bu JSON dosyası native performansta oynatılır. Airbnb geliştirdiği bu teknolojiyi 2017de açık kaynak olarak paylaştı. LottieFiles platformu binlerce hazır animasyon sunar; empty states, loading indicators, success ve error animasyonları için vazgeçilmezdir.\n\nHaptic feedback, mobil uygulamalarda dokunsal geri bildirim katmanıdır. iOS Taptic Engine ve Android Vibration API ile farklı intensityde titreşim desenleri oluşturabilirsiniz. Light impact: küçük aksiyon onayı. Medium impact: önemli aksiyon. Heavy impact: kritik ya da hata durumu. Haptic geri bildirim, ses çıkışı olmadan da eylemin başarılı olduğunu kullanıcıya iletir; erişilebilirlik açısından da değerlidir. Abartılı haptic feedback ise kullanıcı yorgunluğuna yol açar.\n\nBu dersin projesi: Seçtiğiniz 3 arayüz bileşeni için tam durum diyagramı çizin ve Figma ile tüm durumları tasarlayın. Sonra bir onboarding akışı için Principle ya da Figma prototype ile mikro-animasyon seti oluşturun. Animasyonlar anlamlı, zamanlamaları tutarlı ve prefers-reduced-motion uyumlu olmalı.`,
+    },
+    {
+      orderNo: 8,
+      title: 'Mobile-First Tasarım ve Platform Kılavuzları',
+      transcript: `Mobile-first tasarım, dijital ürünlerin tasarım sürecinde önce küçük ekranı baz alıp sonra büyüterek ilerleyen bir yaklaşımdır. Bu yaklaşımın ardındaki mantık basittir: sınırlı alan, içeriği önceliklendirmeye zorlar ve sizi gerçekten önemli olana odaklanmaya iter. Platform kılavuzları ise Apple Human Interface Guidelines ve Google Material Design, tasarımcılara belirli platformlarda kullanıcı beklentilerini karşılayan deneyimler inşa etmeleri için rehberlik eder.\n\nApple Human Interface Guidelines (HIG), iOS ve macOS için tasarım ilkelerini ve bileşen standartlarını tanımlar. Temel prensipler: Clarity, kullanıcının amacını her zaman ön planda tut. Deference, içerik ön planda; arayüz arkada kalır. Depth, gerçek dünya metaforlarıyla hiyerarşi yarat. Safe area ve notch yönetimi: iPhone Xten itibaren Dynamic Island ve curved corners ekranın kullanılabilir alanını değiştirdi. safeAreaInsets ile bu alanları kodda yönetirsiniz, Figmada ise device frame şablonları günceli takip eder. Tab bar: iOS uygulamalarında 3 ila 5 ana bölüm için alt navigasyon standart yaklaşımdır. Navigation controller: hiyerarşik içerikte geri butonu ve başlık standart iOS navigasyon patternidir.\n\nMaterial Design 3, Googlenın tasarım sistemi evriminin son halkasıdır. Dynamic Color: kullanıcının duvar kağıdından otomatik renk paleti oluşturur; Android 12de tanıtıldı. Motion system: standart eğri, vurgu eğrisi ve decelerate eğrisi olmak üç temel easing değeri tanımlar. Elevation ve tone: gölge yerine renk tonu ile katmanlama sistemi kurar; açık ve koyu tema geçişlerinde daha bütünleşik görünüm sağlar. M3 bileşenleri Figma Community üzerinde Material Design 3 Design Kit olarak ücretsiz erişilebilir.\n\nTouchscreen ergonomisi, mobil tasarımın fiziksel boyutunu oluşturur. Steven Hober'ın araştırması kullanıcıların telefonu nasıl tuttuğunu üç kategoride incelemiştir: tek el tutma yüzde 49, karşı el destekli yüzde 36, iki el kullanımı yüzde 15. Ekranın alt yarısı başparmağın rahatça ulaşabileceği alandır; birincil aksiyonları buraya yerleştirin. Ekranın üst köşeleri en zor ulaşılan bölgedir; tehlikeli ya da nadiren kullanılan aksiyonlar için uygundur. Minimum dokunma hedefi 44x44 punto Apple, 48x48 dp Googledır.\n\nResponsive grid sistemi, farklı ekran boyutlarına uyum sağlamanın temelini oluşturur. Mobil için 4 sütunlu 16px gutter sistemi; tablet için 8 sütun; desktop için 12 sütun standart yaklaşımı uygulayın. Breakpoint tanımlamaları: 375px (small mobile), 390px (iPhone 14 Pro), 768px (tablet portrait), 1024px (tablet landscape), 1440px (desktop), 1920px (wide desktop). Her breakpointte bileşenlerin nasıl davrandığını düşünün: tablo yığılma, navigasyon dönüşümü, grid sütun sayısı değişimi.\n\nDark mode tasarımı artık zorunlu bir gereklilik haline gelmiştir. Hem iOS hem Android sistem düzeyi dark mode tercihini uygulamalara yansıtır. Sadece renkleri tersine çevirmek dark mode yapmaz; renk tokenlara semantic anlam yükleyin. Yüzey renkleri için elevation ile renk tonu değişimi kullanın. Koyu arka planlarda saf beyaz metin yerine hafif kirli beyaz (DEE1FA gibi) kullanın; kontrast gözü yorar. Gölgeler koyu modda çalışmaz; yerine subtle glow veya renk tonu kullanın.\n\nTablet ve desktop adaptasyonu mobil tasarımın genişlemesidir, yeniden yazılması değil. Progressive enhancement: mobilde gizlenen içerik büyük ekranda görünür hale gelir. Master-detail pattern: tablet ve desktopda sıralı navigasyon yerine yan yana panel düzeni. Hover state ve keyboard navigation masaüstü için kritik ama mobilde gereksizdir. Cursor-based ve touch-based interaction modellerinin farklılıklarını tasarımınıza yansıtın.\n\nBu dersin projesi: Geçmiş derslerdeki uygulamanızı iOS Human Interface Guidelines veya Material Design 3e uyumlu hale getirin. Platform bileşenlerini doğru kullanın (tab bar, bottom sheet, navigation controller), safe area insetlerini yönetin, dark mode versiyonunu hazırlayın ve en az üç farklı cihaz boyutu için responsive davranışı Figmada dokumentasyonuyla tanımlayın.`,
+    },
+    {
+      orderNo: 9,
+      title: 'Portfolio Geliştirme ve Tasarım Sunumu',
+      transcript: `Tasarım portfolyosu, yalnızca nihai çıktılarınızı değil düşünce sürecinizi sergileyen bir iletişim aracıdır. İşverenler ve müşteriler, güzel görüntülerden çok sizin problemi nasıl tanımladığınızı, araştırmayı nasıl yürüttüğünüzü, kararları nasıl aldığınızı ve sonuçları nasıl ölçtüğünüzü görmek ister. Bu derste güçlü bir UX portfolyosu inşa etmeyi ve tasarım projelerini ikna edici biçimde sunmayı öğreneceğiz.\n\nPortfolyo içeriği seçimi stratejik bir karardır. 3 ila 5 proje yeterlidir; kalite miktarın önündedir. Farklı proje türleri sergileyin: mobil uygulama, web platformu, design system, belki bir servis tasarımı projesi. Her proje için şu soruların cevabını net olarak iletmeli: Hangi problemi çözdünüz? Kimler için? Kullanıcı araştırması nasıl yaptınız? Hangi tasarım kararlarını aldınız ve neden? Sonuçlar neydi, metriklerle destekleyebiliyor musunuz?\n\nCase study yapısı tutarlı olmalı. Problem statement ile başlayın: güçlü bir tek cümle. Research findings: bulgularınızı görsel olarak aktarın, persona, empathy map, journey map kullanın. Design process: lo-fi, mid-fi, hi-fi versiyonları gösterin, sadece final değil yol da önemlidir. Key decisions: tartışmalı kararları ve neden o yönde ilerlediğinizi açıklayın. Results: mümkünse metrik destekli. Learnings: ne öğrendiyseniz dürüstçe yazın; mükemmel proje yoktur. Ortalama case study 800 ila 1500 kelime, 10 ila 20 görseldir.\n\nGörsel sunum kalitesi ilk izlenimi belirler. Mockup kullanımında gerçekçilik önemlidir; device çerçeveleri içinde görseller cansız statik ekrandan daha etkileyicidir. Consistent grid ve white space; dağınık layout profesyonelliği zedeler. Renk uyumu: portfolyo sitesi kendi tasarım kalitesini yansıtmalı. Typography hiyerarşisi: başlık, alt başlık, body text ayrımı net olmalı. Annotation: tasarım ekranlarınıza açıklamalar ekleyin; neyin ne işe yaradığını gösterin.\n\nPortfolyo platformları seçimi: Notion, Behance, Dribbble, özel website. Kişisel alan adı her zaman daha profesyoneldir. Webflow ya da Framer ile tasarımcıya yakışır interaktif site oluşturun. Behance kitleye erişim için; kişisel site kontrol için. LinkedIn profili de portfolyo uzantısınızdır; her projeyi kısa case study formatında ekleyin. GitHub Pages ile ücretsiz hosting yapabilirsiniz; tasarımcı için kod bilgisi artı puandır.\n\nTasarım sunumu iş görüşmelerinde kritik önem taşır. Take-home assignment: genellikle 48 saat süre, belirli bir problem için tasarım yapmanız beklenir. Sunum: 30 ila 60 dakika, slaytlarınızı anlatın, sorulara hazır olun. Portfolio walk-through: kendi projelerinizi anlatın, karar noktalarında durun ve soru bekleyin. Sık sorulan sorular: En zor tasarım kararı hangisiydi? Araştırma bulgularının tasarımı nasıl değiştirdiğini anlatın. Farklı bir şey yapma şansınız olsaydı ne değiştirirdiniz?\n\nFreelance çalışma müşteri yönetimi becerisi gerektirir. Proje kapsamını baştan netleştirin; scope creep en yaygın sorundur. Sözleşme kullanın; ödeme koşulları, revizyon hakkı sayısı, mülkiyet hakları. Briefing toplantısı: iş hedefleri, hedef kitle, kısıtlar, başarı kriterleri. Progress checkpoint'ları planlayın; sona kadar bekleyip büyük sürpriz yaratmaktan kaçının. Tasarım rationale sunun; sadece görüntü değil karar sürecini aktarın. Müşterilerin subjektif tercihlerini araştırma bulgularıyla yanıtlayın.\n\nKariyerde büyüme yolları: Junior UX Designer, Mid-level Product Designer, Senior Product Designer, Lead Designer, Design Manager, Head of Design, CPO. Her seviyede beklentiler değişir: junior uygular ve öğrenir; mid problem çözer ve execute eder; senior stratejik katkı sağlar ve takımı etkiler; lead ve manager çarpan etkisiyle başkalarını büyütür. Tasarım sistemleri, araştırma yetkinliği ve veri okuryazarlığı; kariyer hızlanmasında en değerli yatırımlardır.\n\nBu dersin projesi: Bu müfredatta yaptığınız tasarım çalışmalarından en güçlü ikisini seçin ve tam case study formatında portfolyo sayfasına dönüştürün. Her case study problem statement, araştırma, süreç, kararlar ve sonuç bölümlerini kapsamalı; Figma Mockups ile görsel kalitesi yüksek olmalı ve kişisel portfolyo sitenizde yayınlanmış olmalıdır.`,
+    },
+    {
+      orderNo: 10,
+      title: 'Service Design ve Çok Kanallı Deneyim',
+      transcript: `Service design, yalnızca dijital arayüzleri değil bir hizmetin tüm temas noktalarını, süreçlerini, insan etkileşimlerini ve arka planda çalışan sistemleri kapsayan bütünsel bir tasarım disiplinidir. Bir bankanın mobil uygulamasını tasarlamak UX tasarımıdır; aynı bankanın mobil uygulama, şube, telefon bankacılığı ve ATM deneyiminin tümünü tutarlı ve insancıl kılmak service designdır.\n\nService design metodolojisinin temel araçları şunlardır. Service blueprint: hizmetin tüm katmanlarını tek bir haritada gösterir. Kullanıcı eylemleri, ön sahne (frontstage) personel etkileşimleri, arka sahne (backstage) süreçler ve destek sistemleri bu haritada yer alır. Bir e-ticaret iade sürecini service blueprint ile haritalandırdığınızda; kullanıcının uygulama üzerinden iade talebi açmasından, depoya fiziksel paketin ulaşmasına, iade onayının bildirim olarak iletilmesine kadar tüm akışı tek ekranda görürsünüz. Kopukluklar, gecikmeler ve yük noktaları anında görünür hale gelir.\n\nCustomer journey map ile service blueprint arasındaki ilişki: Journey map kullanıcı perspektifini odak alır; duygusal yoğunluk, temas noktaları ve fırsatlar. Service blueprint organizasyon perspektifini ekler; her kullanıcı eyleminin arkasında hangi süreç ve sistem olduğunu gösterir. İkisi birlikte kullanıldığında hem kullanıcı hem organizasyon için değer yaratan tasarım müdahalelerini belirleyebilirsiniz.\n\nÇok kanallı deneyim tutarlılığı modern müşteri beklentisinin merkezindedir. Kullanıcı bir kanalda başladığı işlemi başka kanalda sürdürmek ister; mobil uygulamada başladığı alışveriş sepeti masaüstünde devam etmeli, telefon bankacılığında başlattığı işlem şubede tamamlanabilmeli. Omnichannel yaklaşım bu tutarlılığı sağlar. Apple bunun en iyi örneğidir: iPhone, iPad, Mac, Apple Watch ve Apple TV arasında uçtan uca akıcı geçiş deneyimi. Handoff, Continuity Camera ve Universal Clipboard bu seamless deneyimin teknik altyapısıdır.\n\nService failureleri ve recovery tasarımı: İnsanlar hata olmayan hizmetleri iyi hatırlamaz; ancak hata sonrası güzel bir recovery anını uzun süre hatırlar. Service paradox olarak adlandırılan bu fenomene göre, etkin şikayet yönetimi müşteri bağlılığını artırabilir. Hatanın ne kadar süre içinde nasıl fark edileceği, kullanıcıya nasıl iletileceği ve nasıl telafi edileceği tasarlanmalıdır. Tasarım; yalnızca mutlu yolu değil, bozulma anlarını da kapsamalıdır.\n\nDesign thinking ile service design metodolojilerinin kesiştiği nokta, problem tanımlamadır. Double Diamond modeli iki elmasın bir arada görselleştirilmesidir: ilk elmas doğru problemi bulmak için genişler ve daralır; ikinci elmas doğru çözümü geliştirmek için genişler ve daralır. How Might We soruları bu modelin kalbidir. IDEO ve Frog Design bu yaklaşımı otuzlu yıllardan bu yana rafine etmektedir.\n\nSistemik tasarım düşüncesi, kısa vadeli çözümlerin uzun vadeli sonuçlarını öngörme pratiğidir. Bir özelliği uyguladığınızda kullanıcı davranışını nasıl değiştirir? Bu değişim iş modeline nasıl yansır? İkincil kullanıcı kitleleri nasıl etkilenir? Causal loop diagram ile geri besleme döngülerini haritalandırmak, tasarımınızın istenmeyen sonuçlarını önceden görmek için güçlü bir araçtır. Sosyal medya platformlarının tasarım kararlarının toplumsal polarizasyona katkısı, bu sistemik bakışın ne kadar kritik olduğunun en çarpıcı örneğidir.\n\nEtik tasarım ilkeleri, bu genişleyen sorumluluk alanının çerçevesidir. Dark pattern nedir? Kullanıcıyı istemediği bir eyleme yönlendirmek için tasarlanmış manipülatif arayüz desenidir: gizlenmiş abonelik iptali, kafa karıştırıcı onay kutuları, süreli sayım baskısı. Etik tasarımcı bu desenleri tanır ve reddeder. Kullanıcının dikkatini, zamanını ve parasını değil yararını optimize edin. B Corp ve Responsible Tech Movement bu ilkeleri iş modeline entegre etmeye çalışan organizasyon hareketleridir.\n\nBu dersin projesi: Bir hizmet deneyimini (hastane kayıt süreci, üniversite kayıt, restoran rezervasyonu gibi) seçin ve end-to-end service blueprint haritalandırın. Tüm temas noktaları, frontstage ve backstage süreçler, sistemler ve duygusal yoğunluk dahil edilmeli. Blueprint üzerinden 3 kritik pain point belirleyin ve her biri için hem dijital hem fiziksel temas noktalarını iyileştiren tasarım önerileri geliştirin.`,
+    },
+    {
+      orderNo: 11,
+      title: 'AI Araçları ile Tasarım Sürecini Hızlandırma',
+      transcript: `Yapay zeka araçları, tasarım sürecinin her aşamasını dönüştürmektedir. Araştırma, ideation, prototipleme ve test aşamalarında AI destekli araçlar; tasarımcıların tekrarlayan işlere harcadığı zamanı azaltarak daha fazla zamanı strateji ve yaratıcılığa ayırmalarını sağlamaktadır. Bu derste günümüzde aktif kullanılabilen AI tasarım araçlarını, güçlü yönlerini ve sınırlarını inceleyeceğiz.\n\nFigma AI özellikleri hızla genişlemektedir. Make design ile metin promptundan temel layout oluşturabilirsiniz. Rename layers ile karışık katman adlarını otomatik düzeltebilirsiniz. Auto reframe ile görseli farklı aspect ratio için kırpabilirsiniz. Visual search ile bileşen kütüphanesinde benzer element arayabilirsiniz. Bu özellikler; rutin işlemleri otomatize eder, ancak tasarım kararlarını almayı hala insana bırakır. AI araçlarını kritik yargı gerektiren kararların yerini tutan değil, hızlandıran araçlar olarak konumlandırın.\n\nMidjourney ve Stable Diffusion, konsept geliştirme aşamasında güçlü moodboard ve inspirasyon araçlarına dönüşmüştür. Bir uygulama için onboarding akışının duygusal tonunu belirlemek istediğinizde; farklı estetik yönelimler için görsel referanslar oluşturabilirsiniz. Dikkat edilmesi gereken nokta: bu görseller doğrudan kullanım için değil, referans ve ilham için üretilir. Telif hakkı ve etik kullanım meselelerinde platformların güncel kurallarını takip edin.\n\nGalileo AI ve Uizard, metin promptundan UI tasarımı oluşturan araçlardır. Bir e-ticaret ürün detay sayfası için prompt yazıp saniyeler içinde wireframe ya da hi-fi tasarım alabilirsiniz. Bu araçlar; keşif ve hızlı konsept üretimi için değerlidir. Ancak çıktıları tasarım sistemiyle tutarlı değildir, kullanıcı araştırmasına dayanmaz ve çoğunlukla jenerik görünür. Tasarımcının rolü bu çıktıları kritik gözle değerlendirmek ve kendi bağlamına adapte etmektir.\n\nKopya yazımında AI kullanımı: UX yazarlığı, arayüz metni tasarımının kritik bileşenidir. Hata mesajları, onboarding metinleri, CTA buton etiketleri ve boş durum açıklamaları; markayı, tonu ve empatiyi yansıtmalıdır. Claude veya ChatGPT ile farklı ton ve uzunluklarda UX metni alternatifleri üretebilirsiniz. Örneğin: Hata 404 mesajı için hem teknik hem samimi hem espritüel versiyonlar oluşturup en uygununu seçebilirsiniz. AI metni başlangıç noktasıdır; marka sesi ve bağlam uyumunu tasarımcı sağlar.\n\nAraştırma analizinde AI verimliliği artırır. Görüşme transkriptlerini Claude veya NotebookLM ile analiz ettirerek temalar ve örüntüler çıkarabilirsiniz. Kullanıcı geri bildirimlerini sentiment analizi ile kategorize edebilirsiniz. Heatmap ve session recording verilerini özetleyerek öncelikli sorunları tespit edebilirsiniz. Bu süreçler sizi affinity diagramming çalışmasının yerini tutmaz; ancak büyük veri setlerinde ilk örüntüleri hızlıca görmek için değerlidir.\n\nPersonalizasyon ve adaptive UI geleceğin tasarım paradigmasıdır. Netflix, Spotify ve TikTok algoritmik içerik kişiselleştirmesini uzun zamandır uygulamaktadır. Arayüz kişiselleştirmesi ise bunu bir adım ileriye taşır: kullanıcının kullanım örüntülerine göre navigasyon düzeni, bileşen boyutları ve renk tercihleri adapte olur. Google Materyalin Dynamic Color sistemi bu yönde ilk adımdır. Tasarımcı artık sabit bir layout değil; adaptasyon kuralları ve bileşen seti tasarlar.\n\nEtik yapay zeka tasarımı soruları giderek acilleşmektedir. Algoritmik önyargı: eğitim verisindeki yanlılıklar AI kararlarına yansır ve arayüz bunları görünmez kılarsa etik sorun büyür. Şeffaflık: bir AI kararından etkilenen kullanıcı bunu anlamalı ve itiraz edebilmelidir. Açıklanabilir AI arayüzleri bu gereksinimi tasarım pratiğine taşır. Otomatik karar verme sistemlerini tasarlarken, her insanın sistemin kendisi hakkında aldığı kararları anlayıp sorgulayabilmesini sağlamak tasarımcının sorumluluğudur.\n\nBu dersin projesi: AI araçlarını kullanarak bir ürün için tam bir tasarım sprint döngüsü tamamlayın. Figma AI ile wireframe oluşturun, Midjourney ile moodboard geliştirin, Claude ile UX metni alternatiflerini yazın ve araştırma transkriptlerinizi AI ile analiz edin. Her araç için: ne kadar kullanışlı oldu, kısıtlamalar nelerdi ve çıktıları nasıl iyileştirdiniz; bir refleksiyon raporu yazın.`,
+    },
+    {
+      orderNo: 12,
+      title: 'Bitirme Projesi: End-to-End Ürün Tasarımı',
+      transcript: `Bu son derste müfredatın tüm bileşenlerini gerçek bir ürün tasarım projesi üzerinde entegre edeceksiniz. Bir problemden başlayıp araştırma, tasarım ve test aşamalarından geçerek sunuma hazır bir portfolyo projesi oluşturacaksınız. Bu proje, tasarım yetkinliğinizin kapsamlı bir göstergesi olacaktır.\n\nProje seçimi stratejik karardır. İdeal proje üç kriteri karşılar. Gerçek bir problem: Kendinizin ya da çevrenizin yaşadığı gerçek bir zorluk, varolan bir ürünün belirgin zayıflığı ya da yetersiz hizmet alan bir kullanıcı segmenti. Ölçülebilir başarı: Tasarımınızın başarısını nasıl ölçersiniz? Hangi metrik değişirse projeyi başarılı sayarsınız? Uygulanabilir kapsam: 6 ila 8 hafta içinde tamamlanabilecek büyüklük. Tüm bir platform değil, tek bir kritik iş akışı üzerinde yoğunlaşın.\n\nAraştırma aşaması: Minimum 5 kullanıcı görüşmesi yapın ve analiz edin. Rekabet analizi için 3 ila 5 rakip ürünü değerlendirin; güçlü yönler, zayıf yönler, fırsatlar. Mevcut çözümlerdeki boşlukları belirleyin. Persona ve empathy map geliştirin. Problem statement yazın: Kullanıcı kitlesi bağlamında hedef yüzünden engelin farkındayız. Araştırma aşaması yaklaşık 2 haftada tamamlanmalı; bulgularınızı synthesis dokümana dönüştürün.\n\nTasarım aşaması: Information Architecture haritasıyla başlayın; ürünün içerik yapısını belirleyin. Lo-fi wireframesla genel akışı hızla keşfedin; kağıt ya da Balsamiq. Mid-fi wireframe setini oluşturun; tüm ekranlar, boş durumlar, hata durumları dahil. Design system tanımlayın; renk, tipografi, spacing, bileşenler. Hi-fi mockup sete dönüştürün. Interaktif prototype bağlantılarını ekleyin. Bu aşama yaklaşık 3 hafta sürer.\n\nTest ve iterasyon: Hi-fi prototype ile 5 kullanıcı testi yapın. Kritik bulguları önceliklendirin. En az bir iterasyon döngüsü tamamlayın; test et, bul, düzelt. Nihai tasarımın usability test sonuçlarıyla desteklendiğinden emin olun. Metrikler tasarımın başarısını nasıl ölçüyor? Mümkünse bir A/B test tasarımı planlayın, gerçek bir ürün ortamında test edebileceğiniz hipotezler yazın.\n\nCase study hazırlık: Proje sürecini belgelemiş olmalısınız. Lo-fi ile hi-fi arasındaki evrim görünmeli. Araştırma bulguları ve tasarım kararları arasındaki bağ net olmalı. Hangi kararlar zor oldu ve neden o yönde ilerlediğinizi açıklayın. Başarısız denemeleri göstermekten çekinmeyin; bunlar öğrenme sürecini gösterir ve dürüstlüğünüzü kanıtlar. Case study ortalama 10 ila 20 slayt ya da 1500 kelimelik bir metin olmalı.\n\nSunum hazırlığı: Projenizi 10 dakikada anlatabilecek şekilde hazırlayın. Problem neydi, kimin için çözdünüz, nasıl araştırdınız, ne tasarladınız, ne öğrendiniz. Her slaytta tek bir mesaj olsun. Sorulara hazırlıklı olun: Neden bu özelliği eklemediniz? Araştırmanız farklı bir sonuç verse ne değiştirirdiniz? Bu tasarımı nasıl geliştirmeye devam ederdiniz? Mock interview formatında pratik yapın; en az bir kez kendi sunum kaydınızı izleyin.\n\nKariyere hazırlık: Bu projeyi portfolyonuza ekleyin ve güncellemeye devam edin. LinkedIn profilinizi güncelleyin; projeyi featuredda öne çıkarın. Dribbble ve Behance üzerinde paylaşın. Tasarımcı topluluklarına katılın: Turkish UX Community, ADPList, Designer Hangout. Mentora ulaşın; ADPList üzerinde ücretsiz mentorluk oturumları bulabilirsiniz. Junior pozisyonlar için başvururken portfolyo kalitesi, CV formatından çok daha kritiktir. Her başvuruyu özelleştirin; şirketin ürününe, kültürüne ve iş tanımına uyumu vurgulayın.\n\nBu müfredatı tamamladığınızda şu yetkinliklere sahip olacaksınız: kullanıcı araştırması metodolojisi, Figma ile profesyonel UI ve prototipleme, design system kurma ve yönetme, usability testing ve yinelemeli tasarım, mobil ve responsive tasarım, interaction design prensipleri ve bir portfolyo projesi. Tasarım bir meslek değil; giderek büyüyen bir düşünce biçimidir. Öğrenmeye devam edin, tasarım topluluğuyla bağlı kalın ve her projede biraz daha derin sorun çözün.`,
+    },
+  ]
+
+  for (const lesson of designLessons) {
+    await prisma.lesson.upsert({
+      where: { courseId_orderNo: { courseId: designCourse.id, orderNo: lesson.orderNo } },
+      update: { title: lesson.title, transcript: lesson.transcript },
+      create: {
+        courseId: designCourse.id,
+        title: lesson.title,
+        videoUrl: 'https://player.vimeo.com/video/76979871',
+        orderNo: lesson.orderNo,
+        transcript: lesson.transcript,
+      },
+    })
+  }
+
+  // ─── DERSLER — TECH ENTREPRENEURSHIP & STARTUP ───────────────────────────
+
+  const businessLessons = [
+    {
+      orderNo: 1,
+      title: 'Girişimcilik Zihniyeti ve Startup Ekosistemi',
+      transcript: `Startup kurmak bir fikre sahip olmaktan çok daha fazlasıdır. Bu ders, girişimcilik zihniyetinin ne anlama geldiğini, global ve Türk startup ekosistemini ve bir kurucunun karşılaşacağı gerçek zorlukları ele alır.
+
+**Girişimci Kimdir?**
+
+Paul Graham'ın tanımıyla girişimci; belirsizlik altında kaynak olmadan büyüme peşinde koşan kişidir. Sıradan yöneticiden farkı şudur: yönetici mevcut sistemi optimize eder, girişimci yeni bir sistem icat eder. Bu fark zihniyet düzeyindedir. Girişimci risk almaz — hesaplanmış belirsizlikle yaşar. Airbnb kurucuları, yatırımcıların "kimse yabancılara evini kiralamaz" dediği dönemde 7 yıl boyunca reddedildi.
+
+**Growth Mindset ve Fixed Mindset**
+
+Carol Dweck'in araştırması iki temel zihniyet tipi tanımlar. Fixed mindset: yetkinlikler sabit, başarısızlık yetersizliğin kanıtıdır. Growth mindset: her şey öğrenilebilir, başarısızlık veridir. En başarılı kurucular başarısızlıklarını "öğrenme maliyeti" olarak çerçeveler. Elon Musk, SpaceX'in ilk üç roket denemesinin başarısız olduğunu ve dördüncüsünün başarılı olduğunu anlatır. O dönemde son parası bitmek üzereydi.
+
+**Global Startup Ekosistemi**
+
+Dünyada üç büyük startup merkezi vardır: Silicon Valley (teknoloji, deep tech, AI), New York (fintech, media, fashion tech) ve Londra (fintech, regtech, edtech). Bunların dışında Berlin (mobility, e-commerce), Tel Aviv (cybersecurity, AI), Singapur (Southeast Asia gateway) ve Stockholm (consumer tech, gaming) öne çıkan merkezlerdir. Crunchbase verilerine göre 2023'te global venture capital yatırımı 285 milyar dolara ulaştı — bir önceki yıla göre düşüş olsa da 2019'un 3 katı.
+
+**Türkiye Startup Ekosistemi**
+
+Türkiye 2023 itibarıyla 8 unicorn'a (1 milyar dolar+ değerleme) sahiptir: Trendyol, Getir, Dream Games, Insider, Hepsiburada, Peak Games (2020'de Zynga'ya 1.8 milyar dolara satıldı), Armut ve Gratis. Startup İstanbul, Endeavor Türkiye ve Koç Üniversitesi Girişimcilik Merkezi ekosisteme katkı sağlayan önemli kurumlar arasındadır. KOSGEB destekleri, TÜBİTAK 1512 ve Teknokent kiralamaları erken aşama finansman kaynaklarıdır.
+
+**Kurucu Tipolojileri**
+
+Üç temel kurucu profili vardır: Teknik kurucu (ürünü yapar, satıştan kaçar), Satış kurucusu (müşteriyi bulur, ürünü yapamaz), Vizyoner kurucu (hikayeyi anlatır, her şeyin detayını bilmez). İdeal kurucu ekibi bu üç profili birleştirir. Tek kurucuyla kurulan startup oranı düşüktür çünkü işin yoğunluğu ve duygusal yükü tek kişinin taşıyabileceğinden fazladır. Y Combinator verilerine göre çift kuruculu startuplar tek kurucululara göre %20 daha başarılıdır.
+
+**Startup Yaşam Döngüsü**
+
+Problem → Solution Fit → Product → Market Fit → Scale → Exit. Her aşamada öncelikler ve başarı kriterleri farklıdır. Erken aşamada (0-18 ay): öğrenme hızı. Büyüme aşamasında (18 ay - 3 yıl): verimli müşteri edinimi. Scale aşamasında: unit economics ve organizasyon. Startup'ların yüzde 90'ı ilk iki yılda başarısız olur; bunların yüzde 42'sinin sebebi "pazar ihtiyacı yoktu."
+
+Bu derste aklınızda tutmanız gereken en önemli şey şudur: girişimcilik bir kariyer değil, seçimdir. Risk ve belirsizliği seven, hızlı öğrenmeye hazır ve uzun vadeli düşünebilen biriyseniz, bu yolculuk sizi bekliyor.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Problem Validasyonu ve İdea-Market Fit',
+      transcript: `Startup başarısızlıklarının yüzde 42'sinin nedeni "pazar ihtiyacı yoktu." Bu tek istatistik, problem validasyonunun neden ürün geliştirmeden önce gelmesi gerektiğini açıklar. Bu derste, gerçek bir problem bulmanın ve onu doğrulamanın sistematik yolunu öğreneceğiz.
+
+**Problem mi Çözüyor, Gerçek mi?**
+
+İyi bir startup problemi üç özelliği karşılar: Acı verici (painkiller, vitamin değil), yaygın (yeterli büyüklükte pazar) ve zor çözülüyor (aksi halde büyük şirketler çoktan çözmüştür). Trello'nun çözdüğü problem: ekipler görevleri takip edemiyordu. Acı verici mi? Evet. Yaygın mı? Her şirkette var. Zor mu? Mevcut araçlar (email, Excel) çok karmaşıktı.
+
+**The Mom Test**
+
+Rob Fitzpatrick'in "The Mom Test" kitabı, problem görüşmelerinde yapılan en büyük hatayı anlatır: insanlar kibarca yalan söyler. Annenize "Bu fikir iyi mi?" diye sorarsanız "Tabii ki harika!" der. Doğru sorular şunlardır: Son 12 ayda bu problemi çözmek için ne yaptınız? Bu problem sizi kaç saate mal oluyor? Bu problemi çözmek için şimdiye kadar para ödediniz mi? Eğer mevcut çözüm için ödeme yapıyorlarsa, problem gerçektir.
+
+**Customer Discovery Süreci**
+
+Steve Blank'in Müşteri Geliştirme metodolojisi dört aşamadan oluşur: Müşteri Keşfi (problemi doğrula), Müşteri Doğrulaması (çözümü doğrula), Müşteri Oluşturma (ölçeklenebilir satış), Şirket Kurma (organizasyonu inşa et). İlk iki aşama pivot ya da devam kararı öncesinde tamamlanmalıdır.
+
+Görüşme protokolü: 20-30 hedef müşteri ile 30-45 dakikalık görüşme yapın. Ürününüzü tanıtmayın — problemi anlayın. Açık uçlu sorular kullanın. Her görüşmeden sonra not alın. 20 görüşmede tekrar eden örüntüler ortaya çıkacaktır.
+
+**Pazar Büyüklüğü Hesabı**
+
+TAM (Total Addressable Market): teorik maksimum pazar. SAM (Serviceable Addressable Market): hedef kitlenizin alabileceği segment. SOM (Serviceable Obtainable Market): gerçekçi hedef pazar payı. Yatırımcılar en az 1 milyar dolarlık TAM görmek ister — bu büyüklükte pazar olmadan venture-scale büyüme mümkün değildir. Pazar büyüklüğünü iki yöntemle hesaplayın: Top-down (sektör raporu × hedef segment yüzdesi) ve Bottom-up (hedef müşteri sayısı × yıllık gelir potansiyeli).
+
+**Competitor Analysis**
+
+"Rakip yok" demek iki anlama gelir: ya gerçekten bir keşif yaptınız, ya da problemi yanlış tanımladınız. Her çözümün rakibi vardır — bazen Excel tablosu, bazen "hiçbir şey yapmamak." Rekabet haritasını iki eksen üzerinde çizin: dikey eksen fiyat, yatay eksen özellik kalitesi. Konumunuzu bu haritada net işaretleyin. Mavi okyanus var mı? Yani rakiplerin görmezden geldiği bir segment?
+
+**Validation Experiments**
+
+Problem doğrulandıktan sonra çözüm hipotezini test edin. Smoke test: ürün olmadan landing page açın, email listesi toplayın, önceden ödeme alın. Concierge MVP: arka planda manüel yapılan ama kullanıcıya otomatik görünen hizmet. Wizard of Oz: kullanıcı AI sanıyor, siz arkada manuel çalışıyorsunuz. Bu deneyler gerçek para ve zaman harcamadan doğrulama sağlar.
+
+Problem validasyonu tamamlandığında elinizde şunlar olmalı: 20+ görüşmeden gelen kanıtlanmış problem, pazar büyüklüğü hesabı, rakip haritası ve en az bir ödeme isteği. Bunlar olmadan ürün geliştirmeye geçmek, çok pahalı bir tahmin yapmaktır.`,
+    },
+    {
+      orderNo: 3,
+      title: 'MVP Geliştirme: Build-Measure-Learn Döngüsü',
+      transcript: `MVP (Minimum Viable Product), müşteri öğrenimini en az çabayla maksimize eden üründür. Eric Ries'ın Lean Startup metodolojisinin merkezinde Build-Measure-Learn döngüsü yer alır. Bu derste MVP nedir, nasıl belirlenir ve döngüyü nasıl hızlandırırsınız öğreneceksiniz.
+
+**MVP Yanlış Anlaşılıyor**
+
+MVP; en az özellikli ürün değil, en hızlı öğrenmeyi sağlayan deney aracıdır. Birçok kurucu MVP'yi eksik ürün olarak yorumlar ve sonra "insanlar beğenmedi çünkü tamamlanmamıştı" der. Bu mantık hatadır. MVP'nin amacı öğrenmek, teslim etmek değil.
+
+Dropbox'ın MVP'si: Drew Houston ürün yazmadan önce 3 dakikalık demo videosu yaptı. Bir gecede 75.000 kişi bekleme listesine girdi. Bu, ürün geliştirmeden önce talebi doğrulayan klasik bir smoke test MVP'sidir.
+
+**Feature Prioritization: MoSCoW**
+
+MVP'ye hangi özelliklerin gireceğini belirlemek için MoSCoW matrisi kullanın: Must Have (olmadan ürün işe yaramaz), Should Have (önemli ama launch engelleyici değil), Could Have (güzel olur), Won't Have (şimdi değil). MVP sadece Must Have özelliklerden oluşur. Her özellik için "bu olmadan müşteri bizden ayrılır mı?" sorusunu sorun.
+
+**MVP Türleri**
+
+Concierge MVP: Zappos kurucusu Nick Swinmurn, online ayakkabı mağazasını test ederken gerçek envanter tutmadı — yerel mağazalardan fotoğraf çekti, sipariş gelince gidip aldı ve kargolad. Wizard of Oz MVP: kullanıcı otomatik sanıyor, arka planda manuel süreç var. Özellikle AI ve ML ürünlerinde etkili. Single-feature MVP: tek problem için tek çözüm. Slack başlangıçta sadece bir oyun şirketinin iç iletişim aracıydı. Phablet MVP: mock-up ve prototype ile satış yapmak; ürün yokken müşteri bulmak.
+
+**Build Aşaması**
+
+No-code araçlar MVP geliştirme hızını dramatik artırır. Bubble ile web uygulaması, Webflow ile landing page, Glide ile mobil uygulama, Airtable ile backend — bunların hiçbiri için yazılım mühendisi gerekmez. Teknik kurucu olmayan girişimciler için no-code, ilk 6 ayı kısaltabilir.
+
+Eğer kod yazıyorsanız: tek bir tech stack seçin ve sadece core loop'u kodlayın. Auth, ödeme, analytics için mevcut servisleri kullanın (Clerk, Stripe, Mixpanel). Kendi altyapınızı kurmanın zamanı gelmedi.
+
+**Measure Aşaması**
+
+Pirate Metrics (AARRR): Acquisition (kullanıcı nasıl geliyor), Activation (ilk değer anını yaşıyor mu), Retention (geri dönüyor mu), Referral (başkalarına tavsiye ediyor mu), Revenue (ödüyor mu). MVP aşamasında Activation ve Retention en kritik metriklerdir. Mixpanel, Amplitude veya Posthog ile event tracking kurun; kullanıcının ne yaptığını değil neyi yapmadığını anlayın.
+
+**Learn Aşamasında Pivot mı, Persevere mi?**
+
+Pivot kararı girişimciliğin en zorlu anıdır. Pivot kriterleri: mevcut yolda sürdürülebilir büyüme görünmüyor, müşteriler ürünü beklenmedik şekilde kullanıyor (bu bir sinyal), core öğrenme yeni bir hipoteze işaret ediyor. Instagram başlangıçta Burbn adında bir check-in uygulamasıydı; kullanıcıların sadece fotoğraf özelliğini kullandığını görünce pivot yaptı. Slack, bir oyunun iç iletişim aracıydı; oyun başarısız oldu ama araç kaldı.
+
+Döngü hızı rekabet avantajıdır. Haftada bir döngüyü tamamlayan startup, ayda bir döngüyü tamamlayandan 4 kat hızlı öğrenir ve pazarda 4 kat daha az hata yapar. Amazon'un "two-pizza team" kuralı ve Spotify'ın "autonomous squad" modeli bu hızı kurumsal ölçekte korumak için tasarlanmış yapılardır.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Ürün-Pazar Uyumu (Product-Market Fit) Nasıl Bulunur',
+      transcript: `Marc Andreessen, product-market fit'i (PMF) şöyle tanımlar: "İyi bir pazarda, o pazarı tatmin eden bir ürüne sahip olmak." Sean Ellis ise PMF'yi ölçmek için pratik bir test önerdi: kullanıcılara "Bu ürünü artık kullanamasaydınız ne hissederdiniz?" sorusunu sordun; yüzde 40'ı "çok hayal kırıklığına uğrardım" diyorsa PMF bulunmuştur. Bu derste PMF'yi nasıl anlarsınız, nasıl ölçersiniz ve nasıl elde edersiniz inceleyeceğiz.
+
+**PMF'nin Hissi**
+
+Ben Horowitz'in ünlü sözü: "PMF'yi her zaman hissedersiniz. Müşteriler ürünü duyurmanız kadar hızlı satın alıyor, kullanım sunucularınızı çökertecek kadar hızlı büyüyor, paranız beklenenden çok daha geç bitiyor. Müşteriler sizi gazetelere ödeme yapıyor, satış elemanlarınız sipariş alamadıkları için telefonu kapatamıyor ve CEO'nuz altı ay dinlendikten sonra geri dönmeye hevesli."
+
+PMF'siz büyüme sinyalleri ise şunlardır: yüksek churn, düşük NPS, sürekli "bir daha düşüneceğim" cevapları, kullanıcıların ürünü nasıl kullanacağını anlayamaması.
+
+**Retention Eğrisi: PMF'nin En Güçlü Sinyali**
+
+Bir kohort analizinde kullanıcı retention'ı zamanla azalır — bu normaldir. PMF olmayan üründe retention sıfıra yaklaşır (düz çizgi zemine yakın). PMF olan üründe retention belirli bir noktadan sonra düzleşir (L-shaped curve). Bu düzleşen cohort, ürünün belirli bir kullanıcı segmenti için gerçek değer yarattığını kanıtlar. Mixpanel, Amplitude veya Baremetrics ile bu analizi yapın.
+
+**PMF Segmenti Bulma**
+
+PMF tüm kullanıcılar için aynı anda gelmez. Belirli bir segment için gelir. Airbnb başlangıçta sadece San Francisco'da konferans dönemlerinde PMF buldu. Slack ilk önce teknik ekiplerde PMF buldu. Tüm pazarı hedeflemeyi bırakın; en fazla "çok hayal kırıklığına uğrardım" diyen segmenti bulun ve onları derinlemesine anlayın.
+
+**Cohort Analysis**
+
+Cohort analizi: aynı dönemde kaydolan kullanıcıları gruplayarak zamanla nasıl davrandıklarını izleme. Ocak kohortundan yüzde kaçı Şubat'ta hâlâ aktif? Mart'ta? Temmuz'da? Bu tablonun satırları kohortları, sütunları ayları gösterir. Elde tutma oranı düşüyorsa önce PMF, sonra growth. PMF olmadan growth kanallarına yatırım yapmak; delik kova dolusu su taşımaktır.
+
+**PMF'ye Ulaşma Yolları**
+
+Segmenti daralt: tüm herkese değil, çok spesifik bir kişiye değer yarat. "Herkes" için ürün yapan startup PMF bulamaz. Stripe başlangıçta sadece Y Combinator mezunlarına odaklandı.
+
+Özelliği azalt: en çok değer yaratan tek özelliği bulun ve onu mükemmelleştirin. Twitter başlangıçta sadece SMS ile tweet atma özelliğiydi.
+
+Fiyatı değiştir: bazen aynı ürün farklı fiyat noktasında farklı segment için PMF bulur. Freemium, self-serve, enterprise — her model farklı kullanıcı profilini çeker.
+
+**PMF Sonrası: Büyüme Tuzağı**
+
+PMF bulduktan sonra büyüme baskısı artar. En büyük hata: PMF'yi koruyan yapıyı bozmak. Yeni özellikler eklemek, yeni segmente girmek, fiyatı değiştirmek — bunların hepsi PMF'yi tehdit edebilir. "PMF drift" denen bu olgu, büyüme döneminde kurucuların gözden kaçırdığı en önemli risktir. Her büyük ürün kararında "bu mevcut PMF segmentimizi olumsuz etkiler mi?" sorusunu sorun.`,
+    },
+    {
+      orderNo: 5,
+      title: 'İş Modeli Canvas ve Gelir Stratejileri',
+      transcript: `İş modeli, bir şirketin nasıl değer yarattığını, sunduğunu ve yakaladığını açıklayan yapıdır. Alexander Osterwalder'ın Business Model Canvas dokuz blokla bu yapıyı görselleştirir ve startup'ların iş modelini hızla test edip pivot etmesini sağlar.
+
+**Business Model Canvas Dokuz Bloğu**
+
+1. Müşteri Segmentleri: Kim için değer yaratıyoruz? En karlı segment hangisi? B2B, B2C, çift taraflı pazar, niş pazar ayrımı.
+2. Değer Önerisi: Hangi problemi çözüyoruz? Rakiplerden farkımız ne? "Jobs to be done" perspektifiyle tanımlayın.
+3. Kanallar: Müşteriye nasıl ulaşıyoruz? Farkındalık, değerlendirme, satın alma, teslimat, satış sonrası.
+4. Müşteri İlişkileri: Müşteri nasıl ediniyoruz, tutuyoruz ve büyütüyoruz? Self-serve, kişisel destek, topluluk, co-creation.
+5. Gelir Akışları: Müşteri neyin karşılığında ödüyor? Abonelik, işlem ücreti, reklam, lisans, fiyat mekanizması.
+6. Temel Kaynaklar: Değer önerisi için hangi varlıklar gerekli? Fiziksel, entelektüel, insan, finansal.
+7. Temel Aktiviteler: Hangi faaliyetler değer önerisini yaratıyor? Üretim, sorun çözme, platform yönetimi.
+8. Temel Ortaklıklar: Kim olmadan bu iş modeli çalışmaz? Tedarikçi, ortak, alliance.
+9. Maliyet Yapısı: Hangi maliyetler kaçınılmaz? Sabit, değişken, ölçek ekonomileri.
+
+**Gelir Modeli Türleri**
+
+SaaS (Software as a Service): aylık/yıllık abonelik. Öngörülebilir gelir, düşük CAC/LTV oranı hedefi. Örnek: Salesforce, HubSpot, Slack. Marketplace: alıcı ve satıcı buluşturur, işlem başına komisyon alır. Örnek: Trendyol yüzde 12-18, Airbnb yüzde 3+12. Güçlü ağ efektleri, yüksek başlangıç maliyeti. Freemium: temel ücretsiz, premium özellikler ücretli. Örnek: Spotify, Dropbox, Notion. Dönüşüm oranı genellikle yüzde 2-5. API/Usage-based: kullanıma göre fiyat. Örnek: Twilio, Stripe, AWS. Müşteri büyüdükçe gelir büyür. Reklam modeli: kullanıcı ücretsiz, reklamverenden para. Örnek: Google, Meta, TikTok. Ölçek gerektirir, veri toplamanın etik boyutu var.
+
+**Unit Economics**
+
+CAC (Customer Acquisition Cost): bir müşteriyi edinmenin maliyeti = Toplam satış ve pazarlama gideri / Edinilen müşteri sayısı.
+
+LTV (Lifetime Value): bir müşterinin ömrü boyunca getireceği gelirin bugünkü değeri = Ortalama sipariş değeri × Satın alma sıklığı × Müşteri ömrü.
+
+LTV/CAC oranı en az 3 olmalı; yani müşteri, onu edinme maliyetinin 3 katı getirmeli. 1'in altındaki oran sürdürülemez büyüme anlamına gelir — büyüdükçe kayıp büyür.
+
+Payback period: CAC'yi ne kadar sürede geri kazanıyorsunuz? B2C için ideal 6 ay altı, B2B SaaS için 18 ay altı.
+
+**Fiyatlama Stratejisi**
+
+Değer bazlı fiyatlama: müşterinin elde ettiği değere göre fiyat. En güçlü yaklaşım ama ölçülmesi zor. Maliyet artı fiyatlama: maliyetin üstüne marj ekle. Güvenli ama rekabetçi değil. Rekabete dayalı fiyatlama: rakip fiyatlarını referans al. Konumlandırmayı yansıtmaz. Penetrasyon fiyatlaması: düşük fiyatla pazar payı al, sonra artır. Risk: fiyat artırımı müşteri kaybettirebilir. Freemium: kullanıcı tabanı oluştur, premium'a dönüştür.
+
+Türk pazarına özel not: Türkiye'de B2B SaaS fiyatı Batı pazarına kıyasla yüzde 30-50 düşük tutulmak zorunda kalınabilir. Ancak bu; global fiyatlamadan önce lokal pazarda PMF bulmak için geçici bir taktik olmalıdır.
+
+Canvas'ı doldurmak beyin fırtınası değil, hipotez listesidir. Her bloktaki her öğe test edilmesi gereken bir varsayımdır. Hangi varsayım yanlışsa iş modeli çöker? O varsayımı önce test edin.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Yatırımcı Sunumu (Pitch Deck) Hazırlama',
+      transcript: `Bir pitch deck yatırımcıyı ikna etmez — merak uyandırır. Amacınız toplantı bitmeden "hadi daha fazla konuşalım" dedirtmektir. Bu derste, etkili pitch deck yapısını, yatırımcı psikolojisini ve en sık yapılan hataları inceleyeceğiz.
+
+**Yatırımcı Psikolojisi**
+
+Yatırımcılar iki şey satın alır: takım ve pazar. Ürün ikinci plandadır — erken aşama yatırımcılar ürünün değişeceğini bilir. "Jockey ya da horse?" sorusunda Seed aşamasında jockey (takım), Series A'da horse (model) ağır basar.
+
+Yatırımcılar her ay yüzlerce deck görür; bir deck'e ortalama 3 dakika ayırır. İlk slayt ilgiyi çekmezse kalanı okunmaz. Hikayeniz net, matrisiniz güçlü, takımınız inandırıcı olmalıdır.
+
+**Standart Pitch Deck Yapısı (Sequoia Formatı)**
+
+1. Problem: Tek cümleyle, somut sayıyla. "Türkiye'de yılda 2 milyon KOBİ muhasebeci bulamıyor."
+2. Çözüm: Değer önerisini basit anlat. Demo GIF ya da ekran görüntüsü koy.
+3. Neden Şimdi: Pazar zamanlaması neden doğru? Teknolojik trend, regülasyon değişikliği, davranış değişimi.
+4. Pazar Büyüklüğü: TAM/SAM/SOM. Bottom-up hesaplama güvenilirdir.
+5. Ürün: 3-5 ekran görüntüsü. Çok detay isteme — toplantıda demo yapacaksın.
+6. Traction: PMF kanıtı. MRR büyümesi, kullanıcı sayısı, retention. Sayı yoksa erken müşteri alıntısı.
+7. İş Modeli: Nasıl para kazanıyorsunuz? Unit economics (CAC, LTV, payback).
+8. Takım: Neden siz? Domain expertise, ilgili önceki deneyim, tamamlayıcılık.
+9. Rekabet: 2x2 matrix. Kendinizi güçlü konumlandırın ama abartmayın.
+10. Finansal Projeksiyon: 3 yıllık gelir, headcount, burn rate. Varsayımları göster.
+11. Ask: Ne kadar istiyorsunuz ve ne için kullanacaksınız? 18-24 aylık runway, milestone bazlı.
+
+**Traction Sunumu**
+
+Traction yoksa yatırım almak çok zordur. Erken aşamada traction alternatifleri: Letters of Intent (LOI) ile satın alma niyeti, pilot müşteri, waitlist büyüklüğü, organic growth oranı. Sayı küçük olsa bile büyüme eğrisi önemlidir. "3 müşterimiz var ama geçen ay 1'di" demek yüzde 200 büyüme eğrisidir.
+
+**Sık Yapılan Hatalar**
+
+Çok fazla özellik anlatmak: ürün turuna girmeyin — problem ve değer önerisine odaklanın. "Pazar rakibimiz yok" demek: her çözümün alternatifi vardır; bunu söylemek araştırma yapmadığınızı gösterir. Finansal projeksiyon "hockey stick": üç yılda sıfırdan 100 milyon dolara varan projeksiyon güven kırar. Varsayımlarla desteklemeyen rakam işe yaramaz. Siyasi olmayan rekabet slaytı: rakipleri hafife alan, kendinizi her alanda üstün gösteren slayt inandırıcı değildir.
+
+**Yatırım Turları ve Yatırımcı Türleri**
+
+Pre-seed (50-500K$): Angels, accelerators (Y Combinator, 500 Startups, Flatturk). Seed (500K-3M$): Seed VCs, multi-stage VCs erken stage arms. Series A (3-15M$): Tier-1 VCs. Growth (15M$+): Late-stage VCs, crossover funds.
+
+Türkiye için: 212, Revo Capital, Esas Ventures, Aslanoba Capital, Actera erken aşama aktif yatırımcılardır. TEYDEB ve KOSGEB hibe destekleri öz sermaye seyreltmesiz finansman sağlar.
+
+Pitch deck sunmadan önce: 5 kişiyle mock pitch yapın, süreyi ölçün (15-20 dakika ideal), her soruya hazır olun. En zor soru: "Neden başarısız olabilirsiniz?" Bu soruyu cevaplamak, risklerin farkında olduğunuzu gösterir.`,
+    },
+    {
+      orderNo: 7,
+      title: 'Büyüme Stratejileri: Acquisition, Retention, Revenue',
+      transcript: `Growth hacking, sistematik deneylerle müşteri edinimi, elde tutma ve geliri optimize etme pratiğidir. Bu derste Pirate Metrics çerçevesiyle büyüme kanallarını, viral mekanizmaları ve sürdürülebilir growth motorunu inceleyeceğiz.
+
+**Pirate Metrics (AARRR)**
+
+Dave McClure'ın geliştirdiği çerçeve beş aşamadan oluşur: Acquisition (kullanıcı nasıl geliyor), Activation (ilk değer deneyimi), Retention (geri dönüş), Referral (başkaları tavsiye ediyor), Revenue (gelir). Her aşamada en zayıf halka nerede? Önce onu güçlendirin. Acquisition'a odaklanırken Retention sıfır ise kova delik demektir.
+
+**Müşteri Edinim Kanalları**
+
+Ücretli kanallar: Google Ads (arama niyeti yüksek, CPC pahalı), Meta Ads (demografik hedefleme, geniş kitle), LinkedIn Ads (B2B için ideal, yüksek CPC), influencer marketing (ürüne uyum kritik). CAC yüksek, ölçeklenebilir ama rekabet arttıkça verimlilik düşer.
+
+Organik kanallar: SEO (uzun vadeli, yüksek ROI, yavaş), Content marketing (thought leadership, inbound), Community building (Discord, Slack, forum). Ölçeklenmesi uzun sürer ama CAC sıfıra yakın.
+
+Viral kanallar: referral programı (Dropbox ilk yılda yüzde 3900 büyüdü), product-led growth (ürün kendini satar — Slack, Figma, Notion), network effects (kullanıcı artıkça değer artar — WhatsApp, LinkedIn).
+
+**Viral Coefficient**
+
+K faktörü = davet gönderen kullanıcı yüzdesi × daveti kabul etme oranı. K > 1 ise viral büyüme; her kullanıcı 1'den fazla yeni kullanıcı getiriyor. K < 1 ise negatif churn ile telafi edilmeli. Uber K faktörü yaklaşık 0.3'tü; viral değildi ama ücretli büyüme ve sürücü network efektiyle büyüdü.
+
+**Retention Mekanizmaları**
+
+Habit-forming products: B.J. Fogg'un Davranış Modeli — Motivasyon + Yetenek + Tetikleyici. Nir Eyal'ın Hook modeli: Trigger → Action → Variable Reward → Investment. Değişken ödül bağımlılık yaratır (sosyal medya bildirimleri bu prensibi kullanır). Etik kullanımı: kullanıcıya gerçek değer sağlayan alışkanlıklar vs dikkat sömürüsü.
+
+Onboarding optimizasyonu: aktivasyon oranını artırmak tüm funnel'ı iyileştirir. "Aha moment" ne zaman gerçekleşiyor? Twitter'da 30 kişiyi takip etmek, Facebook'ta 7 gün içinde 10 arkadaş bulmak, Slack'ta 2000 mesaj atmak — bunlar platforma bağlılık eşiğidir.
+
+Push notifications, email, in-app messaging: zamanlama ve içerik kritik. Kullanıcı hayatına değer katan bildirim ile spam arasındaki fark ince ama önemlidir. GDPR ve KVKK uyumluluğuna dikkat edin.
+
+**Revenue Optimization**
+
+Fiyat artırımı: en hızlı NRR (Net Revenue Retention) iyileştirme yoludur. Mevcut müşteriye satmak yeni müşteri edinmekten 5-7 kat ucuzdur. Upsell ve cross-sell stratejileri: tamamlayıcı özellik veya daha yüksek plan. Yıllık abonelik indirimi: aylık yerine yıllık ödeyen müşteri hem daha düşük churn hem ön ödeme sağlar (Stripe, HubSpot'un yüzde 20 yıllık indirim stratejisi).
+
+**North Star Metric**
+
+Büyüme ekipleri için tek odak metriği: tüm büyüme çalışmalarını bu metrik etrafında hizalayan gösterge. Airbnb: geceleme sayısı. Spotify: dakikalar. Slack: haftalık aktif kullanıcı başına gönderilen mesaj. North Star Metric PMF segmentinin en yoğun kullandığı özelliği ölçmeli ve gelirle güçlü korelasyonu olmalıdır. Bu metriği tanımlamak, tüm ekibin aynı yönde çekmesini sağlar.`,
+    },
+    {
+      orderNo: 8,
+      title: 'Ekip Kurma, Kültür ve Erken Dönem Yönetim',
+      transcript: `"A players hire A players, B players hire C players." Bu tek cümle, erken dönem işe alımın neden startup'ın kaderini belirlediğini özetler. Hatalı bir erken çalışan, kurucu zamanının yüzde 50'sini yönetimle geçirmesine yol açabilir. Bu derste erken dönem ekip kurma, kültür oluşturma ve kurucu olarak kendinizi nasıl yönetirsiniz ele alacağız.
+
+**İlk 10 Kişi**
+
+Y Combinator'un tavsiyesi: ilk 10 işe alımda her biri kurucular kadar özenle değerlendirilmeli. İlk 10 kişi şirket DNA'sını oluşturur. Bunlar hem teknik yetkinliği hem kültürel uyumu hem de belirsizlikte çalışabilmeyi yansıtmalı. Küçük şirketlerde bir "brilliant jerk" zehirlidir — ne kadar yetenekli olursa olsun ekip dinamiğini bozar.
+
+İlk 5 işe alımda şu rolleri önceliklendirin: tam-yığın mühendis (ürünü kurar), growth/pazarlama uzmanı (müşteriyi bulur), satış (müşteriyi kapatır). CFO ve hukuk için danışman veya part-time yeterlidir.
+
+**Kurucu Hissesi ve Vesting**
+
+Kurucu paylaşımı erken uylaşılmalı. Eşit paylaşım her zaman adil değildir — katkı, risk üstlenme ve sorumluluk dengelenmeli. 4 yıllık vesting + 1 yıllık cliff standarttır: 1 yıl dolmadan şirketten ayrılan kurucuya hisse tahakkuk etmez; 1. yıldan sonra aylık tahakkuk başlar. Bu yapı "kurucu ayrılırsa ne olur" riskini yönetir.
+
+**Şirket Kültürü**
+
+Kültür; yazılmayan kurallar, söylenmeden beklenen davranışlar toplamıdır. Erken dönemde kurucuların her davranışı kültürü şekillendirir — işe alım kararları, toplantı dinamikleri, hata karşısındaki tepkiler. Netflix Culture Deck, Valve Employee Handbook ve Stripe Atlas — bunlar kültürü belgeleyen, yeni çalışanlara aktaran örnekler.
+
+Psikolojik güvenlik: Amy Edmondson'ın Google'ın Project Aristotle araştırması, en yüksek performanslı ekiplerin ortak özelliğinin psikolojik güvenlik olduğunu ortaya koydu. Fikir söylemek, hata kabul etmek, soru sormak için ceza olmayan ortam.
+
+**Kurucu Tükenmesi (Burnout)**
+
+Startup kurucuları genel nüfusa kıyasla daha yüksek oranda depresyon ve anksiyete yaşar; Michael Freeman araştırması bunu yüzde 49 olarak ölçtü. Tükenmişliğin erken sinyalleri: kararlarda tutarsızlık, ekibe karşı sabırsızlık, küçük şeylerde aşırı stres. Önleyici pratikler: haftalık ekip check-in (iş değil nasılsın), 1-1 toplantı rutini, kendi mentordan destek, düzenli dışarıya çıkma.
+
+**OKR ile Hedef Yönetimi**
+
+Objectives and Key Results: Google ve Intel'in kullandığı hedef çerçevesi. Objective: ilham verici, niteliksel hedef. Key Results: nesnel, ölçülebilir, zaman sınırlı alt başarı kriterleri. Örnek: Objective — Pazar liderliğini pekiştir. KR1: MRR'yi 50K$'dan 100K$'a çıkar. KR2: NPS'i 42'den 60'a çıkar. KR3: Churn'ü yüzde 5'ten yüzde 2.5'e düşür. OKR'lar üç aylık dönemlerle çalışır; yüzde 70 tamamlanma başarı sayılır (çok kolay hedefler hırsızlıkla sonuçlanır).
+
+**Uzak Ekip Yönetimi**
+
+Async-first kültür, zaman dilimi farklılığını avantaja çevirir. Loom ile video mesaj, Notion ile merkezi dokümantasyon, Linear ile issue tracking, Slack ile mesaj — senkron toplantı sayısını minimize edin. Toplantı varsa gündem önceden gönderilmeli, karar kaydedilmeli ve takip aksiyonu atanmalı.
+
+Erken dönem startuplar için en tehlikeli an: şirket 15-30 kişiye büyüdüğünde. Bu büyüklükte kurucu artık herkesi doğrudan yönetemez; yönetim katmanı oluşmak zorundadır. Bu geçişi planlamamak ekip kaosuna yol açar.`,
+    },
+    {
+      orderNo: 9,
+      title: 'Hukuki Altyapı ve Kurumsal Yapılanma',
+      transcript: `Hukuki yapılanma, girişimcilerin en çok ertelediği ama en pahalı hata yaptığı alandır. Bir sözleşme imzalanmadan önce şirket yoksa yatırım alamazsınız; kurucu hisse anlaşmazlıkları şirketi bitirebilir; fikri mülkiyet koruması yapılmazsa rakipler sizi kopyalayabilir. Bu derste startup hukuki altyapısını Türkiye ve uluslararası perspektiften inceleyeceğiz.
+
+**Şirket Türü Seçimi**
+
+Türkiye'de startup için iki seçenek: Limited Şirket (Ltd. Şti.) ve Anonim Şirket (A.Ş.). Ltd. Şti.: minimum 10.000 TL sermaye, kuruluş daha hızlı ve ucuz, pay devri noter onayı gerektirir. A.Ş.: minimum 50.000 TL sermaye, hisse devri daha kolay, yatırım turları için daha uygun yapı. Yatırım almayı planlıyorsanız A.Ş. tercih edin; pay senetleri ve hissedar sözleşmesi düzenlemek daha esnektir.
+
+Delaware C-Corp: ABD yatırımı ve global ölçeklenme hedefleniyorsa Stripe Atlas veya Clerky ile Delaware C-Corp kurulumu yapın. Y Combinator, Sequoia ve çoğu ABD VC'si Delaware C-Corp'a yatırım yapar. Vergi ve muhasebe yükümlülükleri artar — danışman alın.
+
+**Kurucu Sözleşmesi**
+
+Kurucu hissesi vesting planı zorunludur (4 yıl + 1 yıl cliff standarttır). Rekabet yasakları: bir kurucu ayrılırsa ne kadar süre rakip şirkette çalışamaz? Fikri mülkiyet devri: şirket adına üretilen tüm kod ve içerik şirkete devredilmeli. Karar alma mekanizması: oylamada eşit kurucular kilitlenirse nasıl çözülür?
+
+**Yatırım Belgeleri**
+
+SAFE (Simple Agreement for Future Equity): Y Combinator'un geliştirdiği erken aşama yatırım aracı. Değerleme yok, faiz yok; bir sonraki yatırım turunda hisseye dönüşür. Türkiye'de yasal karşılığı sınırlı ama uluslararası piyasada standarttır. Çevrilebilir tahvil: benzer ama faiz içerir ve vadesi var. Term Sheet: yatırım turlarında müzakere edilen ana belge; pre-money valuation, yatırım miktarı, yatırımcı hakları (likidite tercihi, veto, anti-dilution) içerir.
+
+**Fikri Mülkiyet (IP) Koruması**
+
+Marka tescili: TÜRKPATENT'e başvuru zorunludur. Uluslararası genişleme planı varsa Madrid Protokolü ile birden fazla ülkede tescil yapın. Yazılım patenti: Türkiye'de yazılım patentine kısıtlama var; ticari sır ve copyright koruması daha pratik. Domain ve sosyal medya kullanıcı adlarını erken tescil edin.
+
+Çalışan IP devri: tüm çalışanlarla imzalanacak iş sözleşmesine IP devir maddesi ekleyin. Aksi halde çalışan ayrılırken fikri mülkiyet uyuşmazlığı doğabilir.
+
+**KVKK ve GDPR Uyumu**
+
+Kişisel Veri Koruma Kanunu (KVKK): Türkiye'de kişisel veri işleyen her şirket KVKK'ya uymak zorundadır. Veri işleme envanteri, aydınlatma metinleri, açık rıza mekanizması, veri ihlali bildirimi. İhmal cezası: en yüksek 3 milyon TL idari para cezası. GDPR: AB kullanıcısı varsa uygulanır. Data Protection Officer (DPO) atanması gerekebilir.
+
+**Vergi Planlaması**
+
+Teknopark şirketleri: Teknoloji Geliştirme Bölgeleri Kanunu kapsamında kurumlar vergisi muafiyeti, yazılım satışında KDV istisnası. TÜBİTAK, KOSGEB, TKDK destekleri geri ödemesiz hibe içerebilir — başvuru süreçlerini takip edin. Girişim şirketleri için melek yatırımcı vergi indirimi: belirlenen koşullarda melek yatırımcı yüzde 75'e kadar vergi indirimi kazanabilir.
+
+Hukuki danışman maliyeti kısa vadede pahalı görünür; uzun vadede önlenebilir hataların maliyetinden çok daha ucuzdur. En azından şirket kuruluşu, kurucu sözleşmesi ve ilk yatırım turunda bir startup hukuk firmasıyla çalışın.`,
+    },
+    {
+      orderNo: 10,
+      title: "Startup'tan Scale-up'a: Büyüme Dönemini Yönetmek",
+      transcript: `PMF buldunuz, ilk yatırımı aldınız, ekip büyüyor. Şimdi asıl zorluk başlıyor: bir startup'ı ölçeklendirilebilir bir organizasyona dönüştürmek. Bu derste growth stage'in kritik kararlarını, yaygın tuzaklarını ve sürdürülebilir büyüme modelini inceleyeceğiz.
+
+**Startup ile Scale-up Farkı**
+
+Startup keşfeder; scale-up yürütür. Startup'ta kurucu her şeyi bilir ve doğrudan katkı sağlar. Scale-up'ta kurucu sistem kurar ve insanları yönetir. Bu geçiş psikolojik açıdan en zor dönemdir: kurucu artık kod yazmıyor, müşteriye satmıyor; süreç tasarlıyor, kültür inşa ediyor, insanları geliştiriyor.
+
+**Scaling Tuzakları**
+
+Premature scaling: PMF gelmeden büyümeye çalışmak. Startup Genome raporuna göre en büyük başarısızlık nedenidir — yüzde 74 oranında. Ölçekleme kararı her zaman şu soruyu gerektirir: "Bu büyüme masrafını karşılayacak kadar retention var mı?"
+
+Founder dependency: tüm kararlar kurucuya bağlıysa ölçeklenemezsiniz. Delegation ve playbook oluşturma kritik. Jeff Bezos'un "regrettable decisions" çerçevesi: geri döndürülemeyen kararlar kurucuya kalmalı (Type 1), geri döndürülebilir kararlar ekibe verilmeli (Type 2).
+
+Kültür seyrelmesi: hızlı işe alım kültürü bozar. Her yeni kişi kültürel DNA'yı etkiler. Kültür taşıyıcıları olan "culture carriers" pozisyonlarını koruyun.
+
+**Organizasyon Tasarımı**
+
+Pod/Squad modeli: Spotify'ın geliştirdiği autonomous ekip yapısı. Her squad bir müşteri segmenti veya ürün alanına sahip, kendi kararlarını verir, kendi metriklerini takip eder. Conway's Law: organizasyon yapısı mimariyi yansıtır; mimari ise organizasyonu. Microservice mimarisine geçen şirketler genellikle küçük bağımsız takımlara geçmiştir.
+
+**KPI Dashboard ve Data-Driven Culture**
+
+Veriyle karar almak kültürü oluşturmak için: her ekibin 1-3 North Star metrikleri olmalı, haftalık dashboard review, karar aşamalarında ölçüm hipotezi. Looker, Metabase veya Redash ile şirket geneli BI platformu kurun. Veri demokratizasyonu: her çalışan kendi metriklerine erişebilmeli — bu hesap verebilirlik ve hizalanmayı artırır.
+
+**Uluslararası Genişleme**
+
+Türkiye'den global expansion: hangi pazara önce gidilmeli? MENA, Avrupa ve Orta Asya Türk startuplarının sık tercih ettiği ilk dış pazarlardır. Genişleme öncesi sorular: ürün lokalizasyona ihtiyaç duyuyor mu? Yasal uyum ne gerektiriyor? Yerel ekip mi, uzak satış mı? Trendyol, Almanya'ya girerken yerel yatırım ve local partner stratejisini tercih etti.
+
+**Exit Stratejileri**
+
+IPO (Initial Public Offering): halka arz. Minimum büyüklük ve büyüme hızı gerektirir; Türkiye'de Borsa İstanbul Pazar. M&A (Merger & Acquisition): başka şirket tarafından satın alma. En yaygın exit yolu. Peak Games — Zynga, 2020'de 1.8 milyar dolar. Secondary sale: erken yatırımcı veya kurucuların hisselerini satması — tam exit değil likidite sağlar. Strategic partnership: exit değil büyüme için tercih edilebilir.
+
+Kurucunun psikolojik yolculuğu: başlangıçta "ürün her şey" der, büyürken "takım her şey" der, scale'de "sistem her şey" der. Bu evrimi bilinçli yaşamak; ne zaman liderlik tarzınızı değiştirmeniz gerektiğini önceden görmek, startup'ı bir şirkete dönüştürmenin en az teknik büyüme kadar kritik boyutudur.`,
+    },
+  ]
+
+  for (const lesson of businessLessons) {
+    await prisma.lesson.upsert({
+      where: { courseId_orderNo: { courseId: businessCourse.id, orderNo: lesson.orderNo } },
+      update: { title: lesson.title, transcript: lesson.transcript },
+      create: {
+        courseId: businessCourse.id,
+        title: lesson.title,
+        videoUrl: 'https://player.vimeo.com/video/76979871',
+        orderNo: lesson.orderNo,
+        transcript: lesson.transcript,
+      },
+    })
+  }
+
+  // ─── DERSLER — GAME DESIGN & DEVELOPMENT ─────────────────────────────────
+
+  const gameLessons = [
+    {
+      orderNo: 1,
+      title: 'Oyun Tasarımı Temelleri ve Game Design Document',
+      transcript: `Oyun tasarımı, kurallara dayalı etkileşimli deneyimler yaratma sanatı ve bilimidir. Bir oyun tasarımcısı; psikolog, matematikçi, hikayeci ve sistem mimarının özelliklerini tek bedeninde taşır. Bu derste oyun tasarımının temel prensiplerini ve bir oyun projesinin yol haritasını oluşturan GDD'yi inceleyeceğiz.
+
+**Oyun Nedir?**
+
+Bernard Suits'in tanımıyla oyun: "Gereksiz engelleri aşmayı gönüllü olarak kabul etmek." Kurallar oyunu tanımlar; zorluk onu ilginç kılar; gönüllülük onu oyun yapan şeydir. Jesse Schell'in "The Art of Game Design" kitabındaki lens metaforu: bir oyunu yüzlerce farklı açıdan değerlendirebilirsiniz — hikaye, mekanik, estetik, teknoloji, deneyim, ekonomi.
+
+Core loop: oyunun tekrar tekrar oynanmasını sağlayan temel döngü. Clash of Clans'ta: saldır → kaynak kazan → yükselt → daha güçlü saldır. Bu döngü kesintisiz motivasyon sağlar. Core loop tasarımı bir oyunun kaderini belirler; grafik değil.
+
+**Game Feel**
+
+Steve Swink'in "Game Feel" kitabı, oyun hissinin altı bileşenini tanımlar: Gerçek zamanlı kontrol, simülasyon uzayı, sahte holistik alan, ses ve görüntü çerçevesi, metafor ve tasarım gramer. Basit ifadeyle: Super Mario Bros'ta atlamak neden bu kadar tatmin edici? Yerçekimi eğrisi, ses efekti, animasyon frame'leri ve kontrol cevap süresi mükemmel ayarlanmış. Bu "juice"tur.
+
+**Farklı Oyun Türleri**
+
+Action (hızlı tepki, el-göz koordinasyonu), RPG (karakter gelişimi, hikaye derinliği), Strategy (planlama, sistem yönetimi), Puzzle (problem çözme, keşif), Simulation (gerçek dünya modelleme), Adventure (keşif, anlatı), Sports, Horror, Platformer. Tür hibridleri giderek yaygınlaşıyor: Slay the Spire (roguelike + deckbuilder), Hades (action RPG + roguelike), Disco Elysium (RPG + detective noir).
+
+**MDA Framework**
+
+Mechanics → Dynamics → Aesthetics. Tasarımcı mekanik tanımlar, dinamikler emergent davranış olarak ortaya çıkar, estetik (duygu) oyuncuda oluşur. Örnek: Tetris mekaniği parça yerleştirme; dinamiği tempo artışı ve sıkışma; estetiği baskı ve rahatlama ritmi. MDA, oyun tasarımı kararlarını sistematik değerlendirmek için güçlü bir çerçevedir.
+
+**Game Design Document (GDD)**
+
+GDD, oyunun teknik ve yaratıcı spesifikasyonunu içeren yaşayan belgedir. Bölümleri:
+
+1. Oyun Özeti: tek cümle elevator pitch, hedef kitle, platform, tür.
+2. Core Mechanics: temel gameplay döngüsü, kontroller, fizik.
+3. Level Design Prensipleri: zorluk eğrisi, açık dünya mı lineer mi.
+4. Story Bible: karakter arkaplanı, dünya tarihi, anlatı yayı.
+5. Art Style Guide: referans görseller, renk paleti, karakter tasarımı.
+6. Audio Design: müzik tonu, sfx kataloğu.
+7. UI/UX: HUD elemanları, menü akışı.
+8. Technical Spec: engine seçimi, performans hedefleri, platform gereksinimleri.
+9. Monetization: F2P ise ekonomi, premium ise fiyat.
+10. Milestones: prototype, alpha, beta, gold timeline.
+
+GDD canlı bir belgedir; oyun geliştikçe güncellenir. Notion veya Confluence ile takımla paylaşın, versiyonlayın. Tek kişilik projelerde bile GDD yazmak düşünceleri netleştirir ve scope creep'i önler.
+
+Bu dersin projesi: Seçtiğiniz bir oyun için tek sayfalık GDD yazın. Core loop, hedef kitle, temel mekanikler ve farklılaşma noktanızı tanımlayın.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Unity ile 2D Oyun Geliştirme',
+      transcript: `Unity, dünyanın en yaygın kullanılan oyun motorudur; mobil oyunların yüzde 71'i Unity ile yapılmıştır. Bu derste Unity'nin 2D pipeline'ını, temel bileşenlerini ve ilk oynanabilir prototip oluşturmayı öğreneceğiz.
+
+**Unity Editor'e Giriş**
+
+Scene View: oyun dünyasını oluşturduğunuz alan. Game View: kameranın gördüğü çıktı. Hierarchy: sahnedeki tüm objelerin listesi. Inspector: seçili objenin bileşenlerini ve değerlerini gösterir. Project Window: tüm asset dosyaları. Console: hata ve log mesajları.
+
+GameObject, Unity'nin temel varlık birimidir. Her şey bir GameObject'tir. Component ise bu objeye davranış katan birimdir. Transform (konum, rotasyon, ölçek) her objededir. Rigidbody2D fizik hesaplamalarını devreye sokar. Collider2D çarpışma alanını tanımlar. SpriteRenderer görseli ekrana çizer.
+
+**2D Fizik Sistemi**
+
+Rigidbody2D ile gravite, kuvvet ve hız yönetimi yapılır. BodyType: Dynamic (fizik tam aktif), Kinematic (fizik hesaplanmaz, kodla kontrol edilir), Static (hareketsiz). Collider türleri: BoxCollider2D, CircleCollider2D, PolygonCollider2D, CapsuleCollider2D. Physics Material 2D ile sürtünme ve zıplama katsayısı ayarlanır.
+
+Trigger ve Collision farkı: OnTriggerEnter2D nesne içinden geçerken tetiklenir; OnCollisionEnter2D fizik çarpışmasını engeller. Örnek: coin toplama trigger, duvar çarpması collision.
+
+**Temel Platformer Karakteri**
+
+\`\`\`csharp
+public class PlayerController : MonoBehaviour {
+    float speed = 5f;
+    float jumpForce = 10f;
+    bool isGrounded;
+    Rigidbody2D rb;
+
+    void Start() => rb = GetComponent<Rigidbody2D>();
+
+    void Update() {
+        float h = Input.GetAxis("Horizontal");
+        rb.velocity = new Vector2(h * speed, rb.velocity.y);
+        if (Input.GetButtonDown("Jump") && isGrounded)
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+    }
+
+    void OnCollisionEnter2D(Collision2D c) {
+        if (c.gameObject.CompareTag("Ground")) isGrounded = true;
+    }
+    void OnCollisionExit2D(Collision2D c) {
+        if (c.gameObject.CompareTag("Ground")) isGrounded = false;
+    }
+}
+\`\`\`
+
+**Sprite ve Animation**
+
+Sprite: 2D görsel varlık. Sprite Sheet: tek dosyada birleştirilmiş animasyon kareleri. Sprite Editor ile sheet'i frame'lere bölün. Animator Controller: animasyon state machine. Idle, Run, Jump, Fall state'leri ve aralarındaki geçiş koşulları (isGrounded, speed > 0). Animator.SetBool, SetTrigger ile script'ten animasyonu tetikleyin.
+
+**Tilemap Sistemi**
+
+2D dünya oluşturmak için Tilemap en verimli yoldur. Palette ile tile seçin, Tilemap üzerine boyayın. Rule Tile ile bağlamsal otomatik yerleştirme: zeminin yanına duvara geçince otomatik doğru tile seçer. Tilemap Collider 2D ile tüm level'ı tek collider olarak yönetin; Composite Collider 2D ile optimize edin.
+
+**Kamera ve Cinemachine**
+
+Cinemachine paketi profesyonel kamera davranışı sağlar. Virtual Camera ile karakteri takip edin. Dead Zone (karakter buradayken kamera hareket etmez) ve Soft Zone (yumuşak takip başlar) ayarlarıyla karakter merkezde kalmadan gerçekçi takip sağlanır. Confiner bileşeni ile kamerayı level sınırlarında tutun.
+
+Bu dersin projesi: Tek ekranlı bir platform oyunu prototipi yapın. Karakter yürümeli, zıplamalı, coin toplamalı ve düşmana dokunduğunda yeniden başlamalı. Animasyonlar bağlanmış, basit bir HUD (can + puan) eklenmiş olmalı.`,
+    },
+    {
+      orderNo: 3,
+      title: 'Unity ile 3D Oyun Geliştirme ve Fizik',
+      transcript: `3D oyun geliştirme, 2D'nin kavramsal temelini paylaşır ancak perspektif, kamera kontrolü, derinlik ve performans yönetimi açısından yeni zorluklar getirir. Bu derste Unity'nin 3D pipeline'ı, fizik sistemi ve temel 3D oyun mekaniklerini inceleyeceğiz.
+
+**3D Koordinat Sistemi**
+
+Unity sol-el koordinat sistemi kullanır: X sağ/sol, Y yukarı/aşağı, Z ileri/geri. Transform.forward, Transform.right ve Transform.up lokal yön vektörleri döndürür. Quaternion, rotasyonu temsil eder; Euler açılarına (x, y, z derece) göre gimbal lock sorununu önler. Quaternion.Euler ve Quaternion.LookRotation sık kullanılan dönüşüm metodlarıdır.
+
+**Rigidbody 3D**
+
+AddForce: kütle ve zamana göre kuvvet uygular. AddTorque: dönme kuvveti uygular. velocity ve angularVelocity doğrudan değiştirilebilir ama fizik tutarlılığı için AddForce tercih edilmeli. Constraints ile belirli eksenler kilitlenebilir: FreezeRotation.x,y,z ile capsule collider gereksiz devrilmesini önler.
+
+**CharacterController vs Rigidbody**
+
+CharacterController: fizik motorundan bağımsız, kodla tamamen kontrol edilir. Merdiven yükseklik toleransı (stepOffset), eğim sınırı (slopeLimit) gibi parametreleri var. FPS ve third-person oyunlar için idealdir. Rigidbody: fiziksel tepkiler gerektiren mekanikler için: araç, nesne fırlatma, ragdoll.
+
+**FPS Karakter Denetleyici**
+
+\`\`\`csharp
+public class FPSController : MonoBehaviour {
+    CharacterController cc;
+    float speed = 5f, gravity = -9.81f;
+    float mouseX, mouseY;
+    Vector3 velocity;
+    Transform cam;
+
+    void Start() { cc = GetComponent<CharacterController>(); cam = Camera.main.transform; }
+
+    void Update() {
+        float h = Input.GetAxis("Horizontal");
+        float v = Input.GetAxis("Vertical");
+        Vector3 move = transform.right * h + transform.forward * v;
+        cc.Move(move * speed * Time.deltaTime);
+
+        mouseX = Input.GetAxis("Mouse X") * 2f;
+        mouseY -= Input.GetAxis("Mouse Y") * 2f;
+        mouseY = Mathf.Clamp(mouseY, -80f, 80f);
+        transform.Rotate(Vector3.up * mouseX);
+        cam.localRotation = Quaternion.Euler(mouseY, 0, 0);
+
+        if (!cc.isGrounded) velocity.y += gravity * Time.deltaTime;
+        cc.Move(velocity * Time.deltaTime);
+    }
+}
+\`\`\`
+
+**3D Modeller ve Materyaller**
+
+glTF/GLB ve FBX formatları Unity'de desteklenir. Model içe aktarımında: Import Scale (Unity 1 unit = 1 metre standardı), Rig (Humanoid animasyon için zorunlu), Generate Colliders. PBR (Physically Based Rendering) materyal: Albedo (renk), Metallic, Smoothness, Normal Map (yüzey detayı), Ambient Occlusion. Shader Graph ile code-free custom shader oluşturabilirsiniz.
+
+**Işıklandırma**
+
+Directional Light: güneş ışığı simülasyonu. Point Light: ampul gibi her yöne. Spot Light: el feneri. Area Light (sadece baked). Baked Lighting: statik sahneler için önceden hesaplanır; runtime'da bedava. Realtime Global Illumination: dinamik ışık değişimleri için ama pahalı. Light Probes: dinamik objeler için baked lighting. Reflection Probes: yansıma yakalama.
+
+**NavMesh ve AI Navigasyon**
+
+NavMesh: karakterlerin yürüyebileceği yüzeyi tanımlar. Bake işlemi ile statik geometri analiz edilir. NavMeshAgent bileşeni ile karaktere hedef verin: agent.SetDestination(target.position). Obstacle bileşeni ile dinamik engeller NavMesh'i gerçek zamanlı güncelleyebilir (pahalıdır; statik engellerde NavMesh rebake tercih edin).
+
+Bu dersin projesi: Basit bir 3D FPS prototipi oluşturun. Oyuncu ilerleyip ateş etmeli; hedefler NavMesh ile oyuncuyu takip etmeli; ekranda skor ve mermi sayacı görünmeli.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Level Design ve Dünya Oluşturma',
+      transcript: `Level design, oyun mekaniğini, anlatıyı ve estetik deneyimi birleştiren disiplindir. İyi bir level tasarımcısı; oyunculara keşif hissi vererek onları doğru yöne yönlendirir — hiçbir zaman belli etmeden. Bu derste level tasarımı prensiplerini, araçlarını ve pratik uygulama sürecini inceleyeceğiz.
+
+**Level Design Prensipleri**
+
+Teach through play: kuralları metin yerine ortamla öğret. Super Mario Bros. 1-1 bu prensibin şaheseridir. İlk goomba yere çakılı bir zemin üzerinde gelir; oyuncu kaçmak için atlar, mantığı kavrar — hiç "zıpla" yazmadan. Funnel: oyuncuyu farkında olmadan doğru yöne yönlendirme. Işık, renkli zemin, ses kaynağı, mimari yönlendirme (dar koridor açılıyor). Choice architecture: gerçek seçenekler ver ama tehlikeli seçeneği sezgisel olarak tanıklı kıl.
+
+**Zorluk Eğrisi**
+
+Raph Koster'ın "Theory of Fun": oyuncular zevki, öğrendikleri anda alır. Eğri doğrusal değil dalga formunda ilerlemelidir: yeni konsept → pratik → ustalaşma → yeni zorluk. Flow state: Mihaly Csikszentmihalyi'nin teorisi; zorluk ve yetenek dengesi optimal deneyimi yaratır. Çok zor = frustrasyon, çok kolay = can sıkıntısı.
+
+Checkpointing: oyuncuya çok fazla ilerleme kaybettirme. Dark Souls bile bonfire sistemiyle düzenli safe point sağlar. Yeniden başlama noktasına kadar ilerlemenin korunması, hayal kırıklığını azaltır.
+
+**ProBuilder ve Grayboxing**
+
+Grayboxing (whitebox): final asset olmadan, basit geometriyle level'ın oynanabilirliğini test etme. Unity ProBuilder ile doğrudan editör içinde 3D geometri oluşturabilirsiniz. Graybox aşamasında: kapılar yürünebilir mi, koridorlar çok dar mı, bakış açısı doğru mu? Final art'tan önce tüm oynanabilirlik sorunlarını bu aşamada çözün.
+
+**World Building Araçları**
+
+Terrain Tool: yükseklik haritasıyla arazi oluşturma, texture boyama, ağaç ve detay yerleştirme. Procedural generation: rastgele ama kurallara dayalı dünya oluşturma. Noise algoritmalar (Perlin, Simplex) ile arazi, biome ve dungeon oluşturma. Rogue-like oyunların tekrar oynanabilirliği bu tekniğe dayanır. Occlusion Culling: görünür olmayan objeleri render etme; performance kritik.
+
+**Narrative Environment Design**
+
+Environmental storytelling: savaş alanında dağılmış kasklar, evcil hayvan mamasıyla dolu çantası yerde kalmış bir çanta — tüm bunlar diyalog olmadan hikaye anlatır. The Last of Us, Dark Souls ve Bioshock'un dünya tasarımı bu sanatın zirvesidir. Her prop bir hikaye sorusu sorar ya da cevap verir.
+
+**Sound Design ve Level Atmosferi**
+
+Ses, level atmosferinin yüzde 50'sini oluşturur. Ambient audio: ortam sesi devamlı çalmalı (rüzgar, su, şehir gürültüsü). Audio Zones: oyuncu belirli alanlara girdiğinde müzik değişmeli. Reverb Zones: kapalı mekanlarda yankı, açıkta düz ses. Unity'nin Audio Mixer ile efekt katmanları yönetilir.
+
+**Playtesting**
+
+Level tamamlandığında ilk gerçek kullanıcı testi yapın. İzleyin, müdahale etmeyin. Nerede kayboluyorlar? Nerede sıkışıyorlar? Hangi platformu ilk seferde kaçırıyorlar? Bu veriler level'ı iteration ile iyileştirmenin temelidir. Heatmap araçları: Unity Analytics ile oyuncuların nerede öldüğünü, nerede duraksadığını görselleştirin.
+
+Bu dersin projesi: 10 dakikalık oyun deneyimi sunan bir level tasarlayın. Graybox → playtesting → final art aşamalarını tamamlayın. En az üç farklı mekanik veya bölge olmalı; zorluk eğrisi bilinçli tasarlanmış olmalı.`,
+    },
+    {
+      orderNo: 5,
+      title: 'Oyun Ekonomisi ve Monetizasyon Stratejileri',
+      transcript: `Oyun ekonomisi, oyuncu motivasyonunu yöneten kaynak, ödül ve denge sistemlerinin toplamıdır. Monetizasyon ise bu sistemi gelire dönüştürme biçimidir. Bu derste sanal ekonomi tasarımını, farklı monetizasyon modellerini ve etik sınırları inceleyeceğiz.
+
+**Sanal Ekonomi Temelleri**
+
+Kaynak döngüsü: kaynak üretimi (farming, harvesting), harcama (upgrade, purchase), denge. Enflasyon kontrolü: kaynak üretimi harcamayı geçerse ekonomi değersizleşir. Sink mekanizmaları: kaynakları sistemden çıkaran kanallar (bozulma, yükseltme maliyeti, vergi). World of Warcraft'ın posta sistemi, aşırı altın üretimini kontrol etmek için kasıtlı tasarlanmıştır.
+
+Değişken ödül takvimi: B.F. Skinner'ın operant koşullama teorisi. Kesintisiz ödül bağımlılık yaratmaz; tahmin edilemeyen ödül yaratır. Slot makinelerinin bu prensibi kullandığını düşünün. Oyunda: loot box, daily quest, gacha sistemi. Bu mekanizmaları etik biçimde kullanmak: ödülü neyin karşılığında verdiğinize dikkat edin.
+
+**Monetizasyon Modelleri**
+
+Premium (tam fiyat): oyun tek seferinde satılır, içerik tamam. Avantaj: saf oyun deneyimi, güçlü kurum. Dezavantaj: yüksek fiyat giriş bariyeri, tek gelir. Örnek: Hollow Knight (15 USD, 3 milyon+ kopya).
+
+Free-to-Play (F2P): oyun ücretsiz, içerik satılır. Avantaj: geniş kitle, uzun ömürlü gelir. Dezavantaj: pay-to-win riski, kötü oyuncu deneyimi. Örnek: Fortnite, Clash of Clans, League of Legends.
+
+F2P monetizasyon kalemleri:
+- Cosmetics: görünüm, renk, animasyon — gameplay'i etkilemez, etik. (Fortnite modeli)
+- Battle Pass: sezonluk içerik paketi, tamamlama hissi. (10-15 USD/sezon)
+- Gacha/Loot Box: rastgele içerik, tartışmalı. Belçika ve Hollanda gacha'yı yasakladı.
+- Pay-to-Win: güç satışı. Kısa vadeli gelir, uzun vadeli oyuncu güveni zedeler.
+- DLC: ek içerik paketi (campaign, map, character). Değer sunduğunda kabul görür.
+- Subscription: aylık içerik erişimi. Apple Arcade, Xbox Game Pass modeli.
+
+**Whale, Dolphin, Minnow Segmentasyonu**
+
+F2P oyunlarda gelirin yüzde 80'i kullanıcıların yüzde 0.15'inden (whale) gelir. Dolphin: düzenli ama ölçülü harcayan. Minnow: zaman zaman küçük harcama. Her segment için farklı teklifler: whale için özel bundle ve exclusivity, dolphin için value pack, minnow için starter pack.
+
+**Game as a Service (GaaS)**
+
+Oyunu ürün değil servis olarak tasarla: düzenli içerik güncellemeleri, seasonal event, battle pass, community management. Destiny 2, GTA Online, Genshin Impact bu modelin örnekleridir. Canlı operasyon ekibi gerektirir; içerik hızı topluluk beklentisini karşılamalı.
+
+**Etik Monetizasyon**
+
+Loot box ve kumar mekanizmaları çocukları hedef aldığında yasal ve etik sorunlar doğurur. Şeffaflık: odds açıklanmalı. Göze çarpmayan tasarım (dark pattern) yerine dürüst değer sunumu. "Skins değil gücü sat" ilkesi, uzun vadeli topluluk güvenini korur. Oyuncu elde tutma ve monetizasyon uyumu: iyi oyun deneyimi en iyi monetizasyon zeminini hazırlar.
+
+**Analitik ile Ekonomi Dengeleme**
+
+A/B testi ile fiyat noktaları deneyin. Cohort analizi ile ödeme dönüşüm oranını izleyin. ARPU (Average Revenue Per User), ARPPU (Average Revenue Per Paying User), conversion rate. Unity Analytics ve GameAnalytics bu metrikleri sağlar. Ekonomi dengeleme iteratif süreçtir; launch sonrası ince ayar zorunludur.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Oyun Optimizasyonu ve Performans',
+      transcript: `Oyun mükemmel oynanabilir olsa bile frame rate düşerse, yükleme uzun sürer ya da pil tüketimi fazlaysa oyuncular bırakır. Performans optimizasyonu, oyun kalitesini korurken teknik verimliliği maksimize etme sanatıdır. Bu derste CPU, GPU ve bellek optimizasyon tekniklerini inceleyeceğiz.
+
+**Profiling: Önce Ölç, Sonra Optimize Et**
+
+"Premature optimization is the root of all evil" — Donald Knuth. Hangi sistemin gerçekten darboğaz olduğunu bilmeden optimizasyon zaman kaybıdır. Unity Profiler (Window → Analysis → Profiler) ile CPU, GPU, Memory, Rendering ve Physics timeline'larını inceleyin. Frame Debugger ile her frame'de tam olarak ne çizildiğini görün. Stats Panel (Game View → Stats) anlık draw call, triangle ve vertex sayısını verir.
+
+**Draw Call Optimizasyonu**
+
+Draw call: CPU'nun GPU'ya "şunu çiz" demesi. Her call bir overhead taşır; mobilde 100-150, PC'de 1000-2000 üstü sorunlu. Optimizasyon yöntemleri:
+
+Static Batching: hareket etmeyen aynı materyal objelerini tek mesh'te birleştir. Dynamic Batching: hareket eden küçük objeler (vertex sayısı az). GPU Instancing: aynı mesh'i farklı pozisyonlarda tek call ile çiz; orman, kalabalık için ideal. Sprite Atlas: 2D'de birden fazla sprite'ı tek texture'da topla; draw call düşürür.
+
+**LOD (Level of Detail)**
+
+Uzaktaki objeler daha az polygon içeren versiyonlarla render edilir. LOD Group bileşeni ile LOD0 (yakın, yüksek detay), LOD1, LOD2, Culled seviyeleri tanımlayın. Terrain'de LOD otomatik; 3D modellerde manuel veya Simplygon gibi araçlarla otomatik LOD üretimi.
+
+**Shader Optimizasyonu**
+
+Shader karmaşıklığı GPU'nun en büyük yüküdür. Mobilde: mobile-friendly shader kullanın, real-time global illumination yerine baked. Texture boyutları: mobil için 512x512 veya 1024x1024 makul; 2048x2048 VRAM tüketir. Texture Compression: Android için ETC2, iOS için ASTC. Mipmap'leri etkinleştirin; uzaktaki texture'lar otomatik küçük boyuta geçer.
+
+**Bellek Yönetimi**
+
+Garbage Collection (GC): C# reference type allocation heap'e gider; GC temizlerken frame stutter yaratır. Önlem: Object Pooling ile obje yaratma/yok etme yerine havuzdan al/iade et. Örnek:
+
+\`\`\`csharp
+public class BulletPool : MonoBehaviour {
+    Queue<GameObject> pool = new Queue<GameObject>();
+    public GameObject prefab;
+
+    public GameObject Get() {
+        if (pool.Count > 0) { var b = pool.Dequeue(); b.SetActive(true); return b; }
+        return Instantiate(prefab);
+    }
+    public void Return(GameObject b) { b.SetActive(false); pool.Enqueue(b); }
+}
+\`\`\`
+
+String birleştirme loop içinde yapmayın; StringBuilder kullanın. Update'te GetComponent çağırmayın; Start'ta önbellekleyin.
+
+**Mobil Platform Özellikleri**
+
+Targetted frame rate: mobilde 60fps veya 30fps. Application.targetFrameRate = 60. Thermal throttling: cihaz ısınırsa CPU/GPU hızı düşer. Sürekli max performans istemeyin; Adaptive Performance (Unity) ile dinamik kalite ayarı. Overdraw: şeffaf pixel'ler birden fazla çizilir; şeffaf objeler minimize edilmeli. Occlusion Culling ile görünmez objeler render edilmez.
+
+**Build Optimizasyonu**
+
+IL2CPP: Mono'ya göre daha hızlı runtime, büyük build boyutu. Code stripping: kullanılmayan kod derlemeye katılmaz. Asset Bundle / Addressables: oyun başında her şeyi yükleme; ihtiyaç anında yükle. Bu yöntem yükleme süresini dramatik azaltır.
+
+Performans hedeflerinizi platforma göre belirleyin: mobil 60fps / 30fps, PC 60fps+, konsol 30-60fps. Bu hedefleri prototip aşamasında belirleyin ve sürekli ölçün — launch yakınında kritik performans sorunu bulmak en pahalı senaryodur.`,
+    },
+    {
+      orderNo: 7,
+      title: 'Ses Tasarımı ve Müzik Entegrasyonu',
+      transcript: `Ses, oyun deneyiminin yüzde 50'sini oluşturur — ama oyun geliştirme sürecinde en çok ihmal edilen alan da odur. Iyi bir ses tasarımı, görsellerden bağımsız olarak oyuncuda derin duygular yaratır. Bu derste oyun ses tasarımının temel prensiplerini ve Unity'de ses entegrasyonunu inceleyeceğiz.
+
+**Oyun Ses Tasarımının Katmanları**
+
+Sound Effects (SFX): adım, silah, kapı, patlama — anında geri bildirim. Ambient audio: ortam atmosferi — rüzgar, su, şehir, orman. Music: duygusal tonu yönetir — keşif, gerilim, zafer, hüzün. Voice acting: karakter sesli ifadesi. UI sounds: buton tıklama, bildirim, menü geçişi.
+
+**Earcon ve Diegetic Ses**
+
+Diegetic ses: oyun dünyasında var olan ses — karakter duyabilir. Non-diegetic ses: oyuncu duyar, karakter duymaz (arka plan müziği). Bu ayrım immersion için kritiktir. Earcon: anlam taşıyan kısa ses simgesi — Mario coin sesi hem ödülü hem skoru bildirir, tek nota.
+
+**Foley ve SFX Üretimi**
+
+Foley sanatçısı gerçek objelerle oyun için özel ses üretir. Zırh sesi için plastik kova, adım sesi için çakıl taşı. Freesound.org, Sonniss ve Epidemic Sound lisanslı ses kütüphaneleri sunar. Adobe Audition ve Reaper ile ses düzenleme: EQ, compression, reverb, pitch shift.
+
+Layering tekniği: karmaşık sesi birden fazla katmandan oluşturun. Silah sesi = mekanik klik + ateş patlama + kabuk düşme. Her katman ayrı kayıt, mix'te birleştirilir.
+
+**Unity Audio Sistemi**
+
+AudioSource bileşeni ses çalma motorudur. AudioClip kayıt dosyasıdır. AudioMixer kanalları ve efektleri yönetir. Temel özellikler: Volume, Pitch, Spatial Blend (0=2D, 1=3D), Min/Max Distance, Rolloff Curve.
+
+\`\`\`csharp
+public class FootstepSystem : MonoBehaviour {
+    [SerializeField] AudioClip[] footstepClips;
+    AudioSource source;
+    float stepTimer;
+    float stepInterval = 0.4f;
+
+    void Start() => source = GetComponent<AudioSource>();
+
+    void Update() {
+        if (IsMoving()) {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0) {
+                source.pitch = Random.Range(0.9f, 1.1f);
+                source.PlayOneShot(footstepClips[Random.Range(0, footstepClips.Length)]);
+                stepTimer = stepInterval;
+            }
+        }
+    }
+}
+\`\`\`
+
+Pitch randomization: aynı sesi tekrar tekrar çalmak "machine gun effect" yaratır. Her çalmada hafif pitch değişimi doğal hissettirir.
+
+**Adaptive Music Sistemi**
+
+Oyun durumuna göre müzik değişimi: keşif → gerilim → savaş → zafer. Yöntemler: Crossfade (yumuşak geçiş), Layered music (altta sürekli melodim, üstte duruma göre katman açılır), Stinger (anlık kısa müzik parçası, olayı vurgular). FMOD ve Wwise profesyonel adaptive audio middleware araçlarıdır; Unity entegrasyonu mevcuttur. FMOD Studio ile state machine tabanlı müzik grafiği oluşturabilirsiniz.
+
+**3D Spatial Audio**
+
+AudioSource Spatial Blend = 1 ile 3D ses etkinleşir. Reverb Zones ile kapalı/açık ortam akustiği. Audio Listener kamera ya da karakter üzerinde olmalı. Occlusion: duvarın arkasındaki ses boğuklaşmalı — Physics raycast ile kontrol. Ambisonics: 360° sanal alan ses; VR için zorunlu.
+
+**Müzik Lisansı ve Telif**
+
+Oyununuzu yayınlamadan önce: her ses efekti ve müzik parçası için lisans belgesi saklayın. Royalty-free ≠ telif hakkı yok; sadece kullanım başına ödeme yok demek. Ticari kullanım için uygun lisans şart. Epidemic Sound, Artlist ve Unity Asset Store içeriklerinin ticari oyun lisanslarını kontrol edin.
+
+Bu dersin projesi: Mevcut protipinize tam ses katmanı ekleyin. Ambient ses, SFX (en az 5 eylem), UI sesleri ve duruma duyarlı müzik sistemi dahil. FMOD ya da Unity AudioMixer ile organize edin.`,
+    },
+    {
+      orderNo: 8,
+      title: 'Mobile Oyun Geliştirme ve Platform Kılavuzları',
+      transcript: `Mobil oyun pazarı 2023'te 90 milyar dolara ulaştı ve global oyun gelirinin yüzde 50'sini oluşturuyor. Unity ile geliştirilen oyunların yüzde 71'i mobil platform hedefliyor. Bu derste iOS ve Android için mobil oyun geliştirmenin teknik gereksinimleri, UI kılavuzları ve yayın sürecini inceleyeceğiz.
+
+**Mobil vs PC/Konsol Farkları**
+
+Dokunmatik ekran: fare/klavye yok, multitouch, swipe, pinch-to-zoom. Dokunma hedefi minimum 44x44 punto (Apple) / 48dp (Google). Gyroscope ve accelerometer: cihaz hareketi ile kontrol. GPS ve kamera: konum tabanlı oyunlar (Pokémon GO modeli). Sınırlı RAM ve CPU: agresif optimizasyon şart. Batarya: sürekli yüksek GPU kullanımı pil tüketir ve ısınma yaratır.
+
+**Unity Mobile Build Ayarları**
+
+Android: File → Build Settings → Android. Player Settings: Company Name, App name, Bundle Identifier (com.company.game formatı). Minimum API Level: Android 7.0 (API 24) geniş cihaz kapsamı için. Scripting Backend: IL2CPP (daha hızlı runtime). Target Architecture: ARM64 (64-bit zorunlu Google Play). Keystore: app imzalama için oluşturun ve güvenli saklayın; kaybedilirse update yayınlanamaz.
+
+iOS: Xcode ve Apple Developer hesabı ($99/yıl) gerekli. Unity'den Xcode projesi export edilir; Xcode'dan App Store Connect'e yüklenir. Provisioning Profile ve Signing Certificate yönetimi kritik; otomatik signing ile başlayın.
+
+**Mobil Input Sistemi**
+
+Unity'nin yeni Input System paketi multi-touch desteği sağlar. Touch.phase: Began, Moved, Stationary, Ended, Canceled. Virtual joystick: şeffaf overlay ile on-screen kontrolcü. Tilted controls: Gyroscope.gravity ile cihaz eğimi algılanır.
+
+\`\`\`csharp
+void Update() {
+    if (Input.touchCount > 0) {
+        Touch touch = Input.GetTouch(0);
+        if (touch.phase == TouchPhase.Began) {
+            Ray ray = Camera.main.ScreenPointToRay(touch.position);
+            if (Physics.Raycast(ray, out RaycastHit hit))
+                OnTap(hit.transform);
+        }
+    }
+}
+\`\`\`
+
+**Adaptif Kalite ve Batarya Yönetimi**
+
+Adaptive Performance (Unity): cihaz termal durumuna göre grafik kalitesi otomatik düşürür. QualitySettings.SetQualityLevel() ile preset arasında geçiş. Application.targetFrameRate = 30; (sahnedeki hız değil, animasyon ve oyun hızı); 60fps yerine 30fps seçmek pil ömrünü iki katına çıkarabilir.
+
+**Advertising ve Analytics Entegrasyonu**
+
+AdMob (Google), Unity Ads, IronSource. Interstitial (tam ekran), Rewarded (ödüllü, gönüllü izleme), Banner, Native. Rewarded video; oyuncu gönüllü izler ve oyun içi ödül alır; en yüksek eCPM ve en az oyuncu şikayeti. GDPR/KVKK için rıza ekranı zorunlu; ATT (App Tracking Transparency) iOS 14'ten itibaren gerekli.
+
+Firebase Analytics ile oyuncu davranış takibi: event logging, funnel analysis, audience segmentation. Remote Config ile A/B test: ödeme sayfası tasarımı, fiyat noktası, level zorluğu. Bu veriler oyunu canlıda optimize etmenin temelidir.
+
+**App Store Optimizasyonu (ASO)**
+
+ASO, mobil oyunun organik keşfedilmesini sağlar. Title ve subtitle'da anahtar kelime kullan. İlk ekran görüntüsü en güçlü görseli içermeli. Açıklama: ilk 3 satır "more" öncesi — en önemli değer önerisi buraya. Icon: A/B test yapın; renk, karakter, arka plan kombinasyonları dönüşüm oranını yüzde 20-30 etkiler. Rating: 5 yıldızlı değerlendirme puanı reklam maliyetini düşürür. Review prompt'u doğru anda gösterin: bir level kazandıktan sonra, hayal kırıklığı anında değil.
+
+Bu dersin projesi: Daha önce geliştirdiğiniz oyunu Android APK olarak derleyin ve gerçek bir cihazda test edin. Dokunmatik kontroller, farklı çözünürlük desteği ve en az bir Firebase Analytics eventi entegre edilmiş olmalı.`,
+    },
+    {
+      orderNo: 9,
+      title: 'Multiplayer Oyun Geliştirme Temelleri',
+      transcript: `Multiplayer oyunlar teknik olarak en karmaşık ve en cazip oyun türleridir. Network gecikme yönetimi, eşzamanlı oyuncu durumu ve hile önleme — bunların her biri kendi başına bir uzmanlık alanıdır. Bu derste multiplayer mimari kararlarını, temel network konseptlerini ve Unity'de multiplayer geliştirmeyi inceleyeceğiz.
+
+**Multiplayer Mimarisi**
+
+Peer-to-Peer (P2P): oyuncular doğrudan birbirine bağlanır. Avantaj: sunucu maliyeti yok. Dezavantaj: yüksek ping, hile açığı, bağlantı kararsızlığı. Küçük ölçekli ve güven gerektirmeyen oyunlar için (yerel coop).
+
+Client-Server: merkezi sunucu oyun mantığını yönetir, istemciler girdi gönderir. Avantaj: hile kontrolü, tutarlı oyun durumu. Dezavantaj: sunucu maliyeti, single point of failure. Competitive multiplayer için standart.
+
+Dedicated Server: her zaman açık sunucu (cloud'da). Matchmaker kullanıcıları uygun sunucuya bağlar. AWS GameLift, Multiplay Hosting, Hathora Cloud bu hizmeti sunar.
+
+**Network Problemleri**
+
+Latency: paket gidiş-dönüş süresi. 50ms ideal, 150ms tolere edilebilir, 300ms+ kötü. Jitter: gecikme varyasyonu; tahmin algoritmasını zorlaştırır. Packet loss: paketin kaybolması; UDP protokolünde olabilir. Bandwidth: saniyede iletilen veri miktarı; çok fazla state gönderimi tıkar.
+
+Dead Reckoning: son bilinen konum + hız vektörüyle bir sonraki konumu tahmin et. Sunucu güncellemesi gelince yumuşak düzeltme yap. Bu yüzden hızlı karakterler zaman zaman "geri çekilir" — tahmin doğru değildi.
+
+**Unity Multiplayer Seçenekleri**
+
+Unity Netcode for GameObjects (NGO): Unity'nin resmi çözümü. Boss Room örnek projesi ile öğrenilmesi kolay. NetworkObject bileşeni ile obje eşitleme. NetworkVariable ile otomatik state senkronizasyonu. NetworkBehaviour'dan türetilen script ile RPC (Remote Procedure Call) tanımlama.
+
+Mirror: topluluk destekli, sahneden bağımsız transport katmanı. KCP, Telepathy, WebSocket transport desteği. UNET'in yerine tercih edildi.
+
+Photon PUN 2 / Fusion: bulut tabanlı, kolay kurulum. Fusion deterministik rollback netcode sunar; fighting game, FPS için ideal.
+
+\`\`\`csharp
+// NGO örneği: host ve client'te senkronize hareket
+public class PlayerNetController : NetworkBehaviour {
+    NetworkVariable<Vector3> netPosition = new NetworkVariable<Vector3>();
+
+    public override void OnNetworkSpawn() {
+        if (IsOwner) InvokeRepeating(nameof(SendPos), 0, 0.05f);
+    }
+
+    void SendPos() => UpdatePosServerRpc(transform.position);
+
+    [ServerRpc] void UpdatePosServerRpc(Vector3 pos) => netPosition.Value = pos;
+
+    void Update() {
+        if (!IsOwner)
+            transform.position = Vector3.Lerp(transform.position, netPosition.Value, 10 * Time.deltaTime);
+    }
+}
+\`\`\`
+
+**Hile Önleme**
+
+Client-side authority: oyuncu kendi konumuna karar veriyorsa konum hack'i trivial. Server-side authority: sunucu her girdiyi doğrular, sonucu istemciye gönderir. Bunun dezavantajı: sunucu yükü ve latency artar. Anti-cheat yazılımları (Easy Anti-Cheat, BattlEye) memory injection ve speed hack'i tespit eder ama client-side çalışır; bypasslanabilir. Kritik oyun mantığı sunucuda çalışmalı.
+
+**Matchmaking**
+
+Skill-based matchmaking (SBMM): yakın seviyede oyuncuları eşleştirme. ELO/MMR sistemi. Bölge bazlı: yakın coğrafi sunucuda eşleştirme — latency optimizasyonu. Unity Gaming Services Matchmaker veya custom çözüm. İlk günlerde küçük playerbase ile matchmaking süresi uzar; player experience dengelenmeli.
+
+Bu dersin projesi: 2 oyunculu basit bir networked game oluşturun (top pong, turn-based tic-tac-toe veya coop platformer). Ngok veya Mirror ile NGO ile host-client modeli, temel state senkronizasyonu ve bağlantı/kopma yönetimi dahil olmalı.`,
+    },
+    {
+      orderNo: 10,
+      title: 'Steam ve App Store: Yayın Süreci ve Pazarlama',
+      transcript: `Oyun yapmak yarı yol; oyunu doğru kitleye ulaştırmak diğer yarısıdır. 2023'te Steam'e her gün ortalama 35 yeni oyun yüklendi. Bu gürültülü ortamda fark yaratmak sistematik pazarlama ve akıllı lansman stratejisi gerektirir. Bu son derste yayın süreçlerini, pazarlama stratejilerini ve launch sonrası büyümeyi ele alacağız.
+
+**Steam'e Yayın Süreci**
+
+Steamworks hesabı: tek seferlik 100 USD giriş ücreti (ilk ürün gelirine sayılır). Partner program onayı. App ID alımı. Store page hazırlığı: başlık, kısa ve uzun açıklama, capsule görseli (460x215), screenshots (minimum 5), trailer, system requirements, tag seçimi. Content Survey doldurulmalı: yaş derecelendirmesi, dil desteği, controller desteği.
+
+Coming Soon page'i erken açın: Wishlist toplamak, algoritma için kritik. Steam, launch gününde wishlist'i olan oyunlara daha fazla öneri sunar. 7.000+ wishlist, Steam algoritmasının dikkatini çekmek için hedef eşik olarak kabul edilir.
+
+Store page SEO: Steam kendi arama motoruna sahip. Başlık ve kısa açıklamada anahtar kelimeler önemli. Tag seçimi: en ilgili ve popüler tagları seçin; yanlış tag kötü derecelendirme riski taşır (yanlış beklenti).
+
+**App Store (iOS) ve Google Play Yayın Süreci**
+
+Apple App Store: App Store Connect'te yeni app oluştur. TestFlight ile beta dağıtım. Review süreci 1-3 gün. Reddedilme sebepleri: bug, eksik fonksiyonellik, kural ihlali. App Review Guidelines incelenmeli.
+
+Google Play: Console'da uygulama oluştur. Kapalı test → açık test → üretim aşamaları. Politika ihlali için otomatik sistem engelleyebilir. İçerik derecelendirmesi (ESRB/IARC) doldurulmalı.
+
+**Oyun Pazarlama Stratejisi**
+
+Lansmandan 6 ay önce başlayın. Topluluk kanalları: Discord sunucusu, Reddit (r/indiegaming, r/gamedev), Twitter/X #indiedev, YouTube devlog. Her hafta ilerleme paylaşımı community'yi büyütür; launch'ta hazır kitle oluşturur.
+
+Trailer: Steam page trailer 30-90 saniye. İlk 5 saniyede gameplay gösterin; sinematik sahneyle başlamayın. Türkçe ve İngilizce altyazı. YouTube'da optimize edin: başlık, thumbnail, açıklama.
+
+Press kit: medyakit.io veya Google Drive ile hazırlayın. Screenshots, logo, GIF, basın bülteni, launch tarihi, iletişim. Oyun medyası ve YouTuber listesi oluşturun: nişinize uygun içerik üreticilerine özelleştirilmiş email gönderin.
+
+**Key Marketing Kanalları**
+
+Influencer marketing: 100K-1M abone arası orta ölçekli YouTuber ve streamer'lar, büyük isimlerden daha iyi ROI sağlayabilir. Oyun nişine uygun seçin. Alpha/beta erişim sunun — ücretsiz key en ucuz pazarlama.
+
+TikTok ve Instagram Reels: kısa form video, viral potansiyeli yüksek. "Satisfying gameplay loop," "funny moment," "dev update" formatları iyi performans gösterir. Organic reach hâlâ güçlü.
+
+Steam festivallerine katılın: Next Fest, Sale Events. Görünürlüğü ücretsiz artırır; demo ile oyunculara deneme yaptırın. Demo çok önemlidir; oynayan oyuncular wishlist ekler.
+
+**Launch Stratejisi**
+
+Soft launch: küçük pazarda test (Kanada, Avustralya gibi). Metrikler iyi görünüyorsa global launch. Hard launch: tüm pazara eş zamanlı.
+
+Launch haftası aktiviteleri: 24/7 sosyal medya takibi, review yanıtları, hata hotfix hızı. Olumsuz review spike'ı steam algoritmasını etkiler; kritik bugları hızla düzeltin.
+
+**Launch Sonrası Büyüme**
+
+Day 1 retention, Week 1 retention metrikleri izleyin. Yama notları (patch notes) topluluğu bilgilendirir ve içerik freshi algısı yaratır. DLC ve major update'ler uzun vadeli geliri destekler. Steam sale dönemlerinde (Summer Sale, Winter Sale) fiyat indirimi yeni oyuncuları çeker. Cross-promotion: benzer nişte indie oyunlarla karşılıklı tanıtım.
+
+Bu son dersi tamamlayarak oyun geliştirme sürecinin tamamını öğrendiniz: tasarım, geliştirme, optimizasyon, ses, multiplayer ve yayın. Portfolyonuza bir oyun ekleyin, topluluğa katılın ve sonraki oyunun yapımına başlayın — deneyim birikimi gerçek uzmanlığı oluşturur.`,
+    },
+  ]
+
+  for (const lesson of gameLessons) {
+    await prisma.lesson.upsert({
+      where: { courseId_orderNo: { courseId: gameCourse.id, orderNo: lesson.orderNo } },
+      update: { title: lesson.title, transcript: lesson.transcript },
+      create: {
+        courseId: gameCourse.id,
+        title: lesson.title,
+        videoUrl: 'https://player.vimeo.com/video/76979871',
+        orderNo: lesson.orderNo,
+        transcript: lesson.transcript,
+      },
+    })
+  }
+
   // ─── KAYITLAR ────────────────────────────────────────────────────────────
 
   await prisma.courseEnrollment.upsert({
@@ -2969,6 +4071,506 @@ GitHub'da public repo: Jupyter notebook (temiz, açıklamalı), README (problem,
     }
   }
 
+  // ─── DERSLER — MUSIC PRODUCTION & TECHNOLOGY ─────────────────────────────
+
+  const musicLessons = [
+    {
+      orderNo: 1,
+      title: 'DAW Temelleri: Ableton Live ile Müzik Üretimine Giriş',
+      transcript: `Merhaba ve Music Production & Technology programına hoş geldiniz. Ben sizin eğitmeninizim ve bu ilk dersimizde DAW — yani Digital Audio Workstation — dünyasına adım atacağız.
+
+DAW, modern müzik prodüksiyonunun kalbi. Bir stüdyo ortamını bilgisayarınıza taşıyan bu yazılımlar olmadan profesyonel ses üretimi neredeyse imkânsız. Bugün endüstrinin en popüler seçeneklerinden biri olan Ableton Live ile başlayacağız.
+
+Ableton Live neden bu kadar popüler? İki temel mod sunar: Session View ve Arrangement View. Session View, canlı performans ve deney için mükemmel. Loop'ları ve clip'leri özgürce tetikleyebiliyorsunuz. Arrangement View ise geleneksel zaman çizelgesi düzenlemesi için, profesyonel parça kaydı ve kurgu burada yapılır.
+
+Temel kavramlarla başlayalım: Track (iz), Clip (klip), MIDI ve Audio farkı. Audio track'lar gerçek ses kayıtları içerir — mikrofon, enstrüman, sample. MIDI track'lar ise nota bilgisi taşır, gerçek ses değil. Bu fark kritik çünkü MIDI'yi sonradan istediğiniz enstrümanla çalabilirsiniz.
+
+Ableton'ın arayüzünde Browser panel'den başlıyoruz. Burada tüm ses dosyalarınızı, plugin'lerinizi ve preset'lerinizi bulursunuz. Bir loop'u sürükleyip bırakarak ilk clip'inizi oluşturun.
+
+Tempo ve metronom. Her parçanın bir BPM'i var. 120 BPM pop müziğin standardıyken, 140-150 drum and bass'e özgü. 90 BPM hip-hop'un rahat temposu. Doğru tempoyu seçmek prodüksiyonunuzun ruhunu belirler.
+
+Quantize kavramı hayat kurtarır. Notaları grid'e hizalayan bu özellik, ritim hatalarını otomatik düzeltir. Ama dikkat — aşırı quantize kullanmak müziğinizi robotik hissettirebilir. İnsan dokunuşunu koruyun.
+
+Bugünkü pratiğiniz: Ableton Live'ı indirin (30 günlük ücretsiz deneme mevcut), yeni bir proje açın, bir audio loop ile bir MIDI enstrüman ekleyin ve 8 barlık basit bir düzenleme yapın. Gelecek derste ses katmanlamayı ve temel mixing prensiplerini öğreneceğiz.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Ses Katmanlama ve Mix Balance: Frekans Haritası',
+      transcript: `İkinci dersimizde sesin nasıl çalıştığını ve mix'in matematiksel temellerini öğreneceğiz. Bu bilgi olmadan iyi bir prodüksiyon yapmak şansa kalmış demektir.
+
+Önce frekans spektrumu. İnsan kulağı 20 Hz'den 20.000 Hz'e kadar duyabilir. Bu aralığı bölgelere ayıralım: Sub-bass 20-60 Hz, bass impact hissedilir. Bass 60-250 Hz, kick drum ve bas gitar burada yaşar. Low-mid 250-500 Hz, dolgunluk ama çamurlanma riski. Mid 500 Hz - 2 kHz, vokal netliği ve enstrüman tanınırlığı. High-mid 2-8 kHz, presence ve netlik, aşırısı ise yorucu. Air 8-20 kHz, canlılık ve hava hissi.
+
+Her enstrümanın frekans haritada yeri vardır. Kick drum sub-bass bölgesinde güçlüdür, bas gitar ona komşudur. İkisi aynı alanda çarpışırsa müzik bulanıklaşır. Çözüm: EQ ile alanı paylaştırmak.
+
+EQ (Equalizer) mix'in en güçlü aracıdır. Parametrik EQ ile belirli frekanslara müdahale edebilirsiniz. Üç temel işlem: Boost (artırma), Cut (kısma), Shelf (aralık kesimi). Kural: Cut daha çok, boost daha az. Sorunlu frekansları kesmek, olmayan frekansları artırmaktan çok daha doğal ses verir.
+
+Volume automation neden önemli? Her parçanın her bölümünde aynı ses seviyesi olmamalı. Intro daha sessiz, chorus daha güçlü, bridge farklı bir dinamik. Automation bu geçişleri organik yapar.
+
+Pan (panorama) stereo alanı kullanır. Bütün enstrümanları ortaya koymak mono bir karışıklık yaratır. Bass ve kick drumı merkezde tutun — bunlar düşük frekanslıdır, stereo'da fazla enerji kaybeder. Gitar, synth ve backing vokalleri sola veya sağa kaydırın. Hi-hat'ı biraz sağa, tambürini biraz sola koyun. Stereo derinlik oluşur.
+
+Bugünkü egzersiz: Dört track'lı basit bir mix alın — kick, bass, pad, lead. Her birinin EQ'sunu açın ve frekans çakışmalarını belirleyin. Bass ve kick için Low-mid'de bir cut yaparak netlik yaratın. Pan'ları ayarlayın. Sonucu MP3 olarak export edin ve dinleyin.
+
+Mix'i farklı hoparlörler ve kulaklıklarda test etmeyi unutmayın. Araba hoparlörü, dizüstü bilgisayar, stüdyo monitörü — her birinde farklı duyulur. Bunların hepsinde iyi duyan mix, gerçek anlamda iyi mix'tir.`,
+    },
+    {
+      orderNo: 3,
+      title: 'Beat Making: Ritim Programlama ve Drum Pattern Tasarımı',
+      transcript: `Beat, müziğin iskeletidir. Ritim olmadan melodiler havada kalır. Bu derste profesyonel beat programlama tekniklerini öğreneceğiz.
+
+Drum machine mantığından başlayalım. Modern prodüksiyonda fiziksel davul seti çalmak zorunda değilsiniz. MIDI drum programming ile her türlü ritim yaratabilirsiniz. Ableton'ın Drum Rack'i bu iş için mükemmel.
+
+Temel drum pattern anatomisi: Kick drum genellikle 1. ve 3. beat'te. Snare 2. ve 4. beat'te. Hi-hat ise subdivisions'ı doldurur — quarter note, eighth note veya sixteenth note. Bu temel 4/4 pop beat'i oluşturur.
+
+Ama profesyoneller bu basit şablonu kırar. Syncopation yani senkop, beklenen yerden biraz erken veya geç vuruş, groovy bir his yaratır. Hip-hop'ta kick genellikle biraz öne çekilir, snare biraz geri. Bu "swing" hissi makineden değil, insan yorumundan gelir.
+
+Velocity (hız) kritiktir. MIDI'de her nota bir velocity değeri taşır, 0-127 arası. Tüm notaları aynı velocity'de bırakmak plastik bir ses yaratır. Hi-hat notalarının velocity'sini değiştirin: bazıları 100, bazıları 70, bazıları 45. Bu random değişkenlik hayata getirir.
+
+Humanize özelliği bunu otomatik yapar. Ableton'da "Humanize" komutu notaları hafifçe zamandan kaydırır ve velocity'yi değiştirir. Dikkatli kullanın — çok fazla kaydırma ritmi bozar.
+
+Fills ve transitions. Her 4 veya 8 bar sonunda kısa bir fill pattern müziği canlandırır. Basit bir fill: son bar'ın son 2 beat'inde snare'i hızlandırın. 16th note snare rush klasik bir geçiş tekniğidir.
+
+Layering drums: tek bir kick drum sesi yeterli olmayabilir. İki farklı kick sample'ını katmanlayabilirsiniz — biri body için derin, diğeri transient için tıklayan. EQ ile her birinin katkısını şekillendirin.
+
+Egzersiz: Dört farklı genre için beat programlayın. 90 BPM'de hip-hop boom-bap, 128 BPM'de house, 140 BPM'de drum and bass half-time, 170 BPM'de trap. Her birini 8 bar döngü olarak kaydedin ve farkları analiz edin.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Melodi ve Armoni: Müzik Teorisi Üretimde Nasıl Kullanılır',
+      transcript: `Müzik teorisi üretici için bir kural kitabı değil, bir araç kutusu. Bu derste teorinin pratik prodüksiyon kararlarını nasıl yönlendirdiğini öğreneceğiz.
+
+Gamlar ve akorlar. C major gamı: C, D, E, F, G, A, B. Bu yedi nota çoğu pop ve elektronik müziğin temelidir. Bu gamdan türetilen yedi akor var, her biri farklı bir duygu ifade eder. I, IV, V en sık kullanılan akor ilerlemesidir ve neden bu kadar popüler olduğunu duyarsınız.
+
+Minor tonalite melankolik hissettirip güçlü olabilir. A minor: A, B, C, D, E, F, G. Aynı notalar, farklı başlangıç noktası. C major ve A minor aynı gamı paylaşır — akraba gam.
+
+Chord progressions. I-V-vi-IV C major'da: C - G - Am - F. Bu ilerlem binlerce pop parçasında kullanılmıştır. Neden? Çünkü I akordan başlayıp V'e gitmek gerilim yaratır, vi minor'e düşmek duygusallık katar, IV ise çözüm hissi verir.
+
+MIDI Piano Roll'da akor girmek: Chord mode'u kullanabilirsiniz ya da notaları tek tek ekleyebilirsiniz. C major için C-E-G üçlüsü. Voicing önemli — hangi oktavda, hangi sırayla notalar olduğu sesi değiştirir. Spread chord (geniş voicing) zengin, full voicing (sıkışık) daha yoğun hissettirip.
+
+Inversions: C major temel pozisyon C-E-G, birinci devrimi E-G-C, ikinci devrimi G-C-E. Aynı akor, farklı denge. Bas notayı değiştirerek akor geçişlerini daha akıcı yapabilirsiniz.
+
+Melodi yazmak. Gamın notalarını kullanın ama her notayı vurmayın. Atlama ve adım hareketi dengesi önemli. Büyük atlama çarpıcıdır, küçük adım akıcı. Zirve notalar ve dip notalar melodiye şekil verir. Beklenti yaratın ve zirveyi geciktirin.
+
+Call and response. Melodi bir soru sorar, başka bir melodi yanıt verir. Bu diyalog müziği dinamik kılar. Çoğu pop hook bu yapıya dayanır.
+
+Bugünkü proje: C major'da 4 akorlu bir ilerleme seçin, üzerine 8 barlık bir melodi yazın. Melodide en az bir büyük atlama ve bir sequence (tekrarlanan ritim farklı perdede) kullanın.`,
+    },
+    {
+      orderNo: 5,
+      title: 'Synthesizer Temelleri: Ses Tasarımı ve Subtractive Synthesis',
+      transcript: `Synthesizer, müziğin sonsuz ses paleti. Bu derste synth nasıl çalışır ve istediğiniz sesi nasıl tasarlarsınız öğreneceğiz.
+
+Subtractive synthesis en yaygın synthesiş yöntemi. Mantığı basit: önce zengin harmonik içeriğe sahip bir dalga formu oluştur, sonra istemediğin frekansları filtrele.
+
+Oscillator (OSC) ses üreten kaynak. Temel dalga formları: Sine wave — düzgün, temiz, az harmonik. Sıcak ve yumuşak sesler için. Sawtooth wave — keskin, parlak, pek çok harmonik. Klasik synth bass ve lead için ideal. Square wave — içi boş, reedy bir his. Çalınma sesi ve lo-fi textures. Triangle wave — sine ile square arası, yumuşak ama daha zengin.
+
+Filter (filtre) synth'in karakterini şekillendirir. Low-pass filter en çok kullanılan tür. Cutoff frekansının üzerindeki sesleri keser. Cutoff'u düşürünce ses koyulaşır, artırınca parlaşır. Resonance ise cutoff noktasını vurgular — aşırısı "wah" etkisi yaratır.
+
+ADSR Envelope filter ve amplitude'ı zaman içinde şekillendirir:
+- Attack: Sesin başlangıçtan zirveye ulaşma süresi. Kısa attack keskin başlangıç, uzun attack yavaş giriş.
+- Decay: Zirveden sustain seviyesine düşüş süresi.
+- Sustain: Tuşa basılı tutulduğunda sesin seviyesi.
+- Release: Tuş bırakıldıktan sonra sesin kaybolma süresi.
+
+Bas patch tasarımı: Sawtooth oscillator, low-pass filter cutoff'u düşük tutun (800-1200 Hz), resonance minimal, attack 0, decay kısa, sustain yüksek, release kısa. Bu klasik analog bass sesi verir.
+
+Pad tasarımı: İki oscillator, biri biraz detuned, slow attack (200-500ms), long release, chorus efekti ekleyin. Bu dolgun, atmosferik pad yaratır.
+
+LFO (Low Frequency Oscillator) sesi zaman içinde modüle eder. Vibrato için LFO'yu pitch'e bağlayın. Tremolo için amplitude'e bağlayın. Wah efekti için filter cutoff'a bağlayın. LFO rate (hız) ve amount (miktar) bu etkinin yoğunluğunu belirler.
+
+Egzersiz: Seeed başlangıç preset olmadan sıfırdan üç patch tasarlayın: derin bir bass, parlak bir lead ve atmosferik bir pad. Her birini bir MIDI pattern üzerinde test edin.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Sampling ve Sample Manipülasyonu: Crate Digging Dijital Çağda',
+      transcript: `Sampling müziğin en demokratik sanatı. Varolan ses materyalini yaratıcı biçimde dönüştürmek. Bu derste sampling sanatını ve teknik araçlarını öğreneceğiz.
+
+Sample nedir? Başka bir kayıttan alınan ses parçası. Hip-hop'un DNA'sında sampling var — 1970'lerin funk kayıtlarından loop'lar çıkarmak kültürün doğuş noktasıydı. Bugün sample clearance yani telif hakkı izni almak yasal zorunluluk. Bu yüzden ya izin alın ya royalty-free sample kullanın ya da tamamen yeni şeyler üretin.
+
+Royalty-free kaynaklar: Splice, Loopmasters, Freesound.org, Sample Magic. Aylık abonelikle binlerce sample'a erişim hakkı sunuyorlar. Bu koleksiyonları keşfetmek "crate digging"in dijital versiyonu.
+
+Sample işleme teknikleri. Timestretching: Sample'ın uzunluğunu pitch değiştirmeden ayarlamak. BPM'i farklı bir loop'u projenize uydurmak için şart. Ableton'ın warp modu bunu otomatik yapabilir.
+
+Pitch shifting: Sample'ın tonalitesini değiştirmek. Bir vocal sample'ı istediğiniz tonaliteye transpoze edebilirsiniz. Aşırı pitch shifting robotik etkiler yaratır.
+
+Chops: Sample'ı dilimlere bölmek. Bir drum break'i alıp her vuruşu ayrı bir pad'e atamak klasik bir hip-hop tekniği. Ableton'da "Slice to MIDI" özelliği bunu otomatikleştirir.
+
+Reverse: Sample'ı tersine çevirmek. Reverse cymbal transition efekti çok popüler. Bir vokal sample'ı reverse edip ghostly bir texture olarak kullanmak atmosfer yaratır.
+
+Re-sampling kendi üretiminizi sample etmek. Karmaşık bir section'ı bounce edip tekrar bir sample olarak kullanın. Bu workflow'u basitleştirir.
+
+Granular synthesis en ileri sampling tekniği. Sample'ı küçük parçalara (grain) bölerek yeni dokular yaratır. Glitchy, atmospheric efektler için ideal. Ableton'ın Granulator III bunu mükemmel yapar.
+
+Telif hakkı pratik notları: Tanınmaz hale getirilmiş, yeterince dönüştürülmüş bir sample teorik olarak daha güvenli. Ama %100 güvenli değil. Müzik endüstrisi projelerinde hukuki risk almamak için orijinal kayıt kullanmak en iyisi.
+
+Proje: Freesound.org'dan 10 farklı ses indirin. Bunları Ableton'da işleyerek tamamen yeni bir 16 barlık beat oluşturun. Hiçbir sesi orijinal haliyle bırakmayın.`,
+    },
+    {
+      orderNo: 7,
+      title: 'Mixing Temelleri: Kompresyon, Reverb ve Delay',
+      transcript: `İyi bir mix, iyi bir kompozisyonun önüne geçemez. Ama kötü bir mix, harika bir kompozisyonu mahvedebilir. Bugün mixing'in üç temel efektini derinlemesine inceliyoruz.
+
+Kompresyon dinamik kontrolün anahtarı. Kompresör, sesin en sessiz ve en gürültülü anları arasındaki farkı azaltır. Neden gerekli? Çünkü doğal ses dinamik — vokalist bazen çok bağırır, bazen fısıldar. Kompresör bu farkı dengeleyerek mix'e yerleştirmeyi kolaylaştırır.
+
+Temel parametreler: Threshold, kompresörün devreye girdiği ses seviyesi. Ratio, sıkıştırma oranı. 4:1 dengeli, 8:1 agresif, limitör yaklaşık 20:1. Attack ve release zamanlaması. Makeup gain, sıkışma sonrası ses seviyesini geri getirmek.
+
+Vokal kompresyonu: Threshold'u ortalama vokal seviyesinin 3-6 dB üstüne ayarlayın. 3:1 ratio başlangıç için iyi. Kısa attack vocalın attack transient'ini yok etmez. Kulağa doğal gelene kadar ayarlayın.
+
+Parallel compression (New York sıkıştırma): Orijinal sinyalin yanına agresif biçimde sıkıştırılmış bir kopyasını eklemek. Hem dinamik hem punch kazanırsınız. Drums için sık kullanılır.
+
+Reverb mekân simülasyonu yapar. Sesin duvarlardan yansımaları. Room küçük mekân, Hall büyük tavan sesi, Plate metalik parlak yansıma, Spring telli yaylı efekt. Pre-delay reverb'ün başlamadan önceki gecikme. 20-40ms pre-delay vokalı kalabalıktan ayırır.
+
+Reverb miktarı hassas bir denge. Çok az — kuru ve sert. Çok fazla — bulanık ve uzak. Send/return routing kullanın: birden fazla enstrümanı aynı reverb kuyruğuna gönderin. Bu tutarlı bir mekân hissi yaratır ve CPU tasarrufu sağlar.
+
+Delay eko efekti yaratır. Tempo senkronize delay en çok kullanılan. 1/4 note, 1/8 note, dotted 1/8 note — her biri farklı rythmik his. Feedback parametresi ekoların kaç kez tekrarlandığını belirler. Yüksek feedback psychedelic etki, düşük feedback ince derinlik.
+
+Slapback delay rock ve country'de çok kullanılır: 80-120ms, feedback yok veya minimal. Vokal veya gitarda karakter katar.
+
+Mix içinde EQ + kompresyon + reverb + delay sırası önemli. Genellikle: EQ → Kompresyon → Saturasyon → Reverb/Delay. Ama bu kural değil, başlangıç noktası.`,
+    },
+    {
+      orderNo: 8,
+      title: 'Mastering Prensipleri: Yayına Hazır Ses',
+      transcript: `Mastering, prodüksiyon sürecinin son adımı. Karışımınızı tüm platformlarda ve cihazlarda en iyi şekilde duyulacak hale getirmek. Bu derste mastering kavramları ve araçlarını öğreneceğiz.
+
+Mastering neden ayrı bir süreç? Mix yaparken mikro detaylara odaklanırsınız. Mastering ise büyük resme bakar: tüm mix nasıl duyuluyor, başka parçalarla tutarlı mı, platform gereksinimlerini karşılıyor mu?
+
+Loudness savaşı ve LUFS standardı. 1990'larda radyo yayınları için parçalar giderek daha yüksek masterlanıyordu. Dinamikleri yok eden bu rekabet "loudness war" olarak bilinir. Spotify, Apple Music ve YouTube bugün LUFS (Loudness Units relative to Full Scale) standardına göre normalize ediyor: yaklaşık -14 LUFS integrated.
+
+Yani aşırı yüksek master artık otomatik kısılıyor. Dinamikleri koruyan, iyi ses veren master tercih edilmeli. Hedef: -14 LUFS integrated, -1 dBTP (True Peak) max.
+
+Mastering EQ global ton düzeltmesi. Geniş shelving EQ hareketleri tercih edilir. 50-100 Hz low shelf: biraz artırarak bas sıcaklığı. 8-12 kHz high shelf: hava ve canlılık için hafif artırma. Karanlık bir mix'e 12 kHz'de +1.5 dB hayat verebilir.
+
+Multiband kompresyon frekans bantlarını ayrı ayrı sıkıştırır. Düşük frekanslar too punchy, ortalar çok agresif, yüksekler çok sert olabilir. Her bandı bağımsız yönetmek mastering için güçlü araç.
+
+Limiter mastering zincirinin son adımı. True Peak limiter dijital kırpılmayı önler. Brickwall limiter ile parçanın hiçbir yerinin -1 dBTP'yi geçmemesini sağlayın.
+
+Stereo imaging. Stereo genişletici sesin stereo alanını artırır. Ama dikkat: aşırı genişletme mono uyumluluğunu bozar. Mid-Side EQ ile stereo alanı şekillendirebilirsiniz. Mid (center) ve Side (stereo) kanalları bağımsız işlemek mix'i daha kontrollü kılar.
+
+Referans track kullanmak. Masterladığınız parçayı, aynı genre'dan profesyonelce masterlanmış parçayla karşılaştırın. Tonal denge, loudness ve dinamikler benzer mi? Başka bir stüdyo monitöründe veya kulakfişiyle test edin. Farklı playback ortamları farklı sonuç verebilir.
+
+Metrex gibi araçlar: SPAN spectrum analyzer, Youlean Loudness Meter LUFS ölçer, Voxengo MSED mid-side işlem için ücretsiz ve etkili araçlar. Üretici olarak bu araçları kullanmak mastering kalitesini görsel olarak takip etmenizi sağlar.`,
+    },
+    {
+      orderNo: 9,
+      title: 'Elektronik Müzik Türleri: House, Techno, Trap ve Ambient Prodüksiyon',
+      transcript: `Elektronik müzik tek bir tür değil, yüzlerce alt türü olan bir ekosistem. Bu derste en etkili dört türün prodüksiyon karakteristiklerini öğreneceğiz.
+
+House müzik 1980'lerin Chicago'sundan gelen ritim ve duygu yoğunluğu. Tempo 120-130 BPM. Four-on-the-floor kick pattern — her beat'te kick. Off-beat hi-hat veya clap. Bas gitar veya synth bass groove'u. Chicago house'da soulful vokaller; deep house'da daha atmosferik.
+
+Ableton'da house pattern: Kick 1, 2, 3, 4. Hi-hat 1/8 nota off-beat. Clap 2 ve 4. Open hi-hat 1/16 her 4 bar'da bir. Chord uzun sus tutan synth pad. Bu kemik iskeleti üzerine inşa edin.
+
+Techno Alman mühendisliğin müziğe yansıması. 130-150 BPM, daha sert ve minimal. Kick daha çekiçli, daha az melodisel, daha fazla atmosfer. Genellikle vokal yok. Industrial, metalik textures. Ableton'da kick için daha uzun punch, snare yerine clap ve rim shot kombinasyonu, minimal chord kullanımı.
+
+Trap hip-hop ve elektronik müziğin kesişimi. Tempo 70-100 BPM (ama hi-hat'lar 1/32 nota subdivisions). 808 bass drum — uzun, pitch'i olan, derin bas sesi. Karakteristik hissettiren rolling hi-hat pattern. Ableton'da 808 için pitch envelope kullanın, hi-hat velocity çeşitliliği kritik.
+
+Ambient müzik ortam ve doku müziği. Tempo belirsiz veya çok yavaş. Uzun sustain ve reverb, minimal ritim. Generative ve evolving sound design. Brian Eno'nun ambient prensipleri: müzik mekânı dolduran değil, mekânla birlikte var olan. Ableton'da Reverb decay'i 6-10 saniye yapın, LFO ile yavaş modülasyonlar ekleyin, granular synthesis texture katın.
+
+Her türün sonuçlanma noktaları farklı. House ve techno dans pistini hedefler — bas ve ritim beden hissi ön planda. Trap dinleme ve vibe yaratır — 808 bas ve atmosfer. Ambient meditasyon veya arka plan amaçlıdır.
+
+Bir türde çok iyi olmak için o türün en önemli eserlerini analiz edin. Daft Punk için house, Aphex Twin için techno ve ambient, Travis Scott için trap. Dinlerken "bu ses nasıl yapıldı" sorusunu sormayı alışkanlık edinin.
+
+Proje: Dört türde birer 32 barlık loop üretin. Her birini ayrı bir Ableton projesi olarak kaydedin.`,
+    },
+    {
+      orderNo: 10,
+      title: 'Müzik Yayınlama ve Dijital Dağıtım: Spotify, SoundCloud ve Ötesi',
+      transcript: `Harika müzik üretmek yeterli değil. O müziğin doğru kanallardan doğru kitleye ulaşması gerekiyor. Son dersimizde müzik endüstrisinin dijital yüzünü inceliyoruz.
+
+Dijital dağıtım nedir? Spotify, Apple Music, Amazon Music, Deezer, Tidal gibi platformlara müziğinizi yüklemek için bir distributor aracıyla çalışmanız gerekir. Distributor sizi bu platformların tümüne aynı anda gönderir ve telif royaltilerini toplar.
+
+Popüler distributor seçenekleri: DistroKid yıllık ücretle sınırsız yükleme, hızlı ve uygun fiyatlı. TuneCore albüm başına ücret, biraz daha pahalı ama güçlü analitik. CD Baby tek seferlik ödeme seçeneği ve dağıtım gelirinden pay alır. RouteNote ücretsiz seçeneği var ama gelirden pay alır. Başlangıç için DistroKid çoğu bağımsız sanatçının tercihi.
+
+Metadata kritik öneme sahip. Parçanızın metadata'sı — başlık, sanatçı adı, albüm adı, türler, ISRC kodu — platformlarda nasıl göründüğünüzü belirler. Yanlış metadata royalty kaybına yol açabilir. ISRC (International Standard Recording Code) her kayıt için benzersiz tanımlayıcı. Distributor genellikle otomatik sağlar.
+
+SoundCloud bağımsız müzisyenler için önemli platform. Doğrudan yükleme, amatör ve profesyoneller için. SoundCloud Go+ yani SoundCloud'un premium katmanı daha geniş erişim sağlar. Yorum ve waveform üzerinde zaman damgalı feedback almak için eşsiz. Soundcloud, müzik feedback'i ve topluluk oluşturma için ideal başlangıç noktası.
+
+Bandcamp bağımsız sanatçı için en dürüst platform. Doğrudan hayranlarla ticaret. Yüksek royalty oranı, 15 ila 30 yüzde bandcamp payı. Vinyl, CD, merchandise satışı da yapılabilir. Bandcamp Friday'lerde platform payını tamamen sanatçıya bırakıyor.
+
+Playlist placement müziğin keşfedilmesinde kritik. Spotify'da editorial playlist (algoritma oluşturur) ve kullanıcı playlist'leri var. Spotify for Artists hesabı açın ve çıkış tarihinden 7 gün önce editorial playlistler için başvurun. SubmitHub bağımsız blog ve playlistr'lara ulaşmak için ücretli bir platform.
+
+Copyright ve telif hakkı tescili. ABD'de United States Copyright Office, Türkiye'de MESAM veya MÜ-YAP. Kayıt otomatik koruma sağlasa da tescil yasal süreçlerde güçlü kanıt.
+
+Sosyal medya stratejisi. TikTok müziğin viral olduğu en hızlı yol bugün. Instagram Reels kısa video içeriği için. YouTube long-form müzik videoları. Her platformun algoritması farklı — TikTok'ta hook ilk 3 saniyede olmalı.
+
+Programın sonuna geldik. Beat'ten mastera, synthesis'ten dağıtıma bir müzik prodüksiyon döngüsünü tamamladınız. Müzik üretmek teknik bilgi kadar sabır ve pratik ister. Her gün küçük bir şey üretin. Kulağınız zamanla gelişecek.`,
+    },
+  ]
+
+  for (const lesson of musicLessons) {
+    await prisma.lesson.upsert({
+      where: { courseId_orderNo: { courseId: musicCourse.id, orderNo: lesson.orderNo } },
+      update: { title: lesson.title, transcript: lesson.transcript },
+      create: { courseId: musicCourse.id, title: lesson.title, videoUrl: 'https://player.vimeo.com/video/76979871', orderNo: lesson.orderNo, transcript: lesson.transcript },
+    })
+  }
+
+  // ─── DERSLER — VIDEO PRODUCTION & CONTENT CREATION ───────────────────────
+
+  const videoLessons = [
+    {
+      orderNo: 1,
+      title: 'Video Prodüksiyona Giriş: Kamera, Çekim ve Işık Temelleri',
+      transcript: `Video Production & Content Creation programına hoş geldiniz. Ben sizin eğitmeninizim. Bu ilk dersimizde profesyonel video üretiminin temel taşlarını öğreneceğiz.
+
+Önce düşünce yapısından başlayalım. Her çekimde üç faktör bir arada çalışır: ekipman, ışık ve kurgu. Pahalı kamera kötü ışıkla kötü sonuç verir. Ama iyi ışıklandırılmış bir sahne, akıllı telefonla bile etkileyici görüntüler üretebilir. Yani öncelikli yatırımınız ışık bilgisi olsun.
+
+Kamera ayarları: Exposure üçgeni her video üreticisinin anlaması gereken kavram.
+
+Aperture (diyafram) lensin açıklığı, f-number ile ifade edilir. f/1.8 geniş açıklık, çok ışık girer, arka plan bulanık (bokeh). f/11 dar açıklık, az ışık girer, her şey net. Sinematik görüntü için geniş diyafram tercih edilir.
+
+Shutter speed (enstantane hızı) sensörün ışığa ne kadar süre maruz kaldığı. Video için altın kural: 180 derece kapatıcı açısı. Bu, FPS'nin iki katı enstantane anlamına gelir. 25 FPS çekiyorsanız 1/50 saniye enstantane. Bu doğal hareket bulanıklığı (motion blur) yaratır.
+
+ISO sensör hassasiyeti. ISO 100 az gürültü, çok ışık gerekli. ISO 6400 çok gürültü, az ışık gerekli. Gece çekimlerinde veya düşük ışık ortamında ISO'yu artırırsınız ama görüntü grain'li olur. Her kameranın "native ISO"su en temiz sonucu verdiği değerdir.
+
+Üç nokta ışıklandırma standart video ışık kurulumu. Key light ana ışık kaynağı, yüzün bir tarafını aydınlatır. Fill light key light'ın gölgelerini yumuşatır. Back light özneyi arka plandan ayırır, derinlik yaratır.
+
+Composition (kompozisyon) görüntü çerçeveleme sanatı. Üçler kuralı: ekranı 9 eşit kareye bölün. Özneyi bu çizgilerin kesişim noktalarına yerleştirin. Ortada konumlandırmak çoğu zaman sıradan görünür.
+
+Kamera hareketi anlatım aracıdır. Pan yatay hareket, tilt dikey hareket, dolly kamerayı ileriye-geri hareket ettirmek, handheld organik ve gerçekçi his, gimbal stabilize edilmiş smooth hareket. Her hareketin dramatik amacı olmalı.
+
+Pratik ödev: Bir iPhone veya kameranızla üç farklı ışık ortamında aynı sahneyi çekin: gündüz doğal ışık, akşam iç mekan ve gece düşük ışık. Her üçünü karşılaştırın ve hangisinin neden daha iyi göründüğünü analiz edin.`,
+    },
+    {
+      orderNo: 2,
+      title: 'Kurgu Temelleri: Adobe Premiere Pro ile Profesyonel Montaj',
+      transcript: `Görüntüler çekildi, şimdi onları bir hikâyeye dönüştürme zamanı. Kurgu, ham materyali izleyiciyi etkileyen bir deneyime çeviren sanat.
+
+Adobe Premiere Pro endüstrinin en yaygın kullanılan kurgu yazılımı. YouTube içerik üreticilerinden Hollywood prodüksiyonlarına kadar her ölçekte tercih edilir. Arayüzünü tanıyalım.
+
+Project panel tüm medya dosyalarınız burada. Import yaparak çekimlerinizi projeye ekleyin. Organize etmek için bin klasörler oluşturun: A-cam, B-cam, Ses, Grafik, Müzik.
+
+Timeline ana çalışma alanı. Video track'lar (V1, V2...) üst kısımda, audio track'lar (A1, A2...) alt kısımda. Sequence ayarları çıktı formatınızı belirler: 1080p 25fps Türkiye standart. 4K 24fps sinematik tercih.
+
+Program monitor neyin çıktığını gösterir. Source monitor ham klipleri gösterir.
+
+Temel kurgu araçları. Selection tool (V) klipler taşıma ve seçme. Razor tool (C) klibi kesme. Ripple edit (B) keserken boşluk bırakmama. Rate stretch klibin hızını değiştirme.
+
+Kesim prensipleri. Jump cut aynı konumdan farklı zaman dilimi. Continuity cut hareketin devamı. Cutaway başka bir görüntüye geçiş. Match cut kompozisyonel benzerlik üzerinden geçiş.
+
+J-cut ve L-cut profesyonel kurgu teknikleri. J-cut: sonraki sahnin sesini görüntü başlamadan önce duyarsınız. L-cut: sahne bitmeden yeni sahnenin sesi başlar. Bu geçişler akıcı bir anlatı yaratır.
+
+Renk grading (renk derecelendirme) kurgunun görsel tonu. Lumetri Color paneli Premiere Pro'da. Basic correction maruz kalma, kontrast, gölgeler ve yüksek ışıklar. Creative look ve film simülasyonu. Curves detaylı tonal kontrol.
+
+Color grading neden önemli? Ham video görüntüsü genellikle düz ve renksiz görünür. Grading filminizin duygusal tonunu belirler. Soğuk ve mavimsi gerilim hissi yaratırken sıcak turuncu ve kahverengi nostaljik hissettirip.
+
+LUT (Look Up Table) hazır renk profilleri. Filmik bir ton vermek için ücretsiz ve ücretli LUT'lar mevcut. Ama ham görüntüyü önce düzeltin, sonra LUT uygulayın.
+
+Ses kurgusu sık ihmal edilir. Ses kalitesi videonun %50'si. Ses seviyesi tutarsızlıkları profesyonel olmayan his verir. EQ ile arka gürültüyü kısın. De-noise plug-in arka gürültü temizler. Müzik ses seviyesini konuşmanın altında tutun — -18 dB müzik, -12 dB konuşma genel kural.
+
+İlk proje: Bir aile üyeniz veya arkadaşınızla 3-5 dakikalık kısa bir röportaj çekin ve kurgulayın. J-cut ile başlayın, iki cutaway ekleyin, renk correction yapın.`,
+    },
+    {
+      orderNo: 3,
+      title: 'Ses Tasarımı ve Ses Kaydı: Mikrofon Tekniği ve Post-Production',
+      transcript: `İzleyiciler zayıf görüntüyü affedebilir ama zayıf sesi affetmez. Bu derste ses kayıt tekniklerini ve post-production ses tasarımını öğreneceğiz.
+
+Mikrofon türleri ve kullanım senaryoları. Dynamic microphone canlı çekim için sağlam. Shure SM58 vokal için klasik. Condensenser microphone stüdyo kayıtlar için hassas. Rode NT1-A neredeyse hiç ses olmayan studyo ortamında şahanedir ama sahada gürültü toplar. Lavalier (yaka mikrofonu) görünmez kayıt için ideal. Yaka veya gömleğe sabitlenir. Belgesel ve röportaj için standart. Shotgun mikrofon kameraya bağlı yönlü mikrofon. Belirli bir yönden sesi toplar, arka ve yan sesleri reddeder.
+
+Ses kayıt düzey kontrolü. Ses seviyesi çok yüksekse distorsyon — dijital kırpılma telafi edilemez. Ses seviyesi çok düşükse zemin gürültüsü problemi. Hedef: -18 dB ile -12 dB arası ortalama, peak -6 dB'yi geçmemeli. Kamera veya recorder'da gain/input level ayarlayın. Pre-amplifier hassas sinyali line seviyesine yükseltir.
+
+Akustik ortam. Oda yankısı sesi mahvedebilir. Koridorlar ve banyo ciddi echo. Halılı odalar, kitaplıklar ses için iyi. DIY çözüm: yastık ve battaniyeler geçici akustik emici. Dışarıda rüzgar sesi lavalier'de büyük problem, rüzgar koruyucu (deadcat) çözüm.
+
+Adobe Audition ve Premiere'de ses post-production. Gürültü azaltma: önce "gürültü profili" öğretin, sonra efekti uygulayın. Çok agresif kullanmak metalik ses artıkları bırakır. EQ ile düşük frekans gürültü, hum veya air conditioner humını kısın — 80-100 Hz altını shelving ile kesin. Kompresyon ses seviyesini dengeler.
+
+Room tone kayıtın gizli kahramanı. Her çekimde 30 saniye sessiz oda sesi kaydedin. Kurgu sırasında kesimler arasındaki boşlukları doldurmak için kullanırsınız. Aksi halde ani sessizlik dikkat çeker.
+
+Voiceover kayıt en iyi sesi almak için: ses kartını — interface, Focusrite Scarlett 2i2 popüler seçim — kullanın. Condensenser mikrofonu 20-30 cm mesafeden kurun. Ses kartı gain'ini -18 ile -12 dB peak'te tutun. Bir şemsiye veya kaldırılmış yastıklar yansıma azaltır. En az üç farklı ses ile her cümleyi tekrarlayın — seçenekleriniz olsun.
+
+Foley sanat sesi. Adım sesleri, kap kapanma, kıyafet hışırtısı — bunlar post-production'da çekilir ve eklenir. Büyük prodüksiyonlar foley artist kullanır, bağımsız yapımlar ses kütüphanelerini tercih eder. Freesound.org ve ZapSplat royalty-free ses efektleri için kaynaktır.`,
+    },
+    {
+      orderNo: 4,
+      title: 'Motion Graphics ve Başlık Animasyonu: After Effects Temelleri',
+      transcript: `Harika video içeriği sadece ham görüntü değil. Animasyonlu başlıklar, lower thirds, geçişler ve grafik elementler videonuzu profesyonel kılar. Bu derste After Effects temellerini öğreneceğiz.
+
+After Effects Premiere Pro ile neden ayrı? Premiere zaman çizelgesi tabanlı kurgu aracı. After Effects compositing ve animasyon aracı. İkisi birlikte çalışır: After Effects'ten hazır grafikleri Premiere'e aktarabilirsiniz. Dynamic link ile birini değiştirince diğeri otomatik güncellenir.
+
+After Effects arayüzü. Project panel medya dosyaları. Composition ana çalışma alanı. Timeline animasyon keyframe'leri. Effect Controls seçili katmanın efektleri. Preview render önizleme.
+
+Composition ayarları: 1920x1080, 25fps, çıktıya göre süre. Her comp birden fazla katman içerir. Layer order önemli — üstteki alttakini maskeler.
+
+Keyframe animasyonu After Effects'in kalbi. Stopwatch icon'una tıklayarak bir özellik için keyframe oluşturursunuz. Farklı zaman noktalarında farklı değerler ayarlarsınız. After Effects aralarındaki geçişi interpolate eder.
+
+Beş temel animasyon özelliği: Position (P), Scale (S), Rotation (R), Opacity (T), Anchor Point (A). Bir metnin soldan girerek ortaya gelip kaybolmasını istiyorsunuz: Position keyframe ile başlangıç dışarıda, bitiş ortada. Opacity ile fade in ve fade out ekleyin.
+
+Easing animasyonu doğal kılar. Easy Ease (F9) animasyonların başlangıç ve bitişini yavaşlatır. Linear easing mekanik ve robotik hissettirir. Bezier curve ile tam kontrol. Graph Editor ileri animasyon eğrileri düzenleme.
+
+Text animation presets hızlı başlangıç için. Effects → Animation Presets → Text çok sayıda hazır animasyon. Bunları anlayıp customize etmek yerine sıfırdan öğrenmek daha değerlidir.
+
+Lower third nedir? Ekranın alt üçte birinde görünen isim/unvan grafiği. Haber programlarında ve belgesellerde standart. Kısa iki satır metin, sade tasarım, 5-10 saniye ekranda kalır. After Effects'te bir rectangle shape, iki text layer ve position/opacity animasyonuyla yapılır.
+
+Illustrator ve Photoshop entegrasyonu. Vektörel grafikler Illustrator'dan After Effects'e aktararak animasyon yapabilirsiniz. Her Illustrator katmanı ayrı layer olarak gelir. Logolar, ikonlar ve karmaşık grafikler için güçlü bir workflow.
+
+Export ayarları. After Effects'ten render almak yerine Adobe Media Encoder kullanın. H.264 codec, yüksek bit rate, çıkış platformuna uygun ayar. After Effects + Premiere + Media Encoder üçlüsü profesyonel workflow'un omurgası.
+
+İlk proje: Adınız ve unvanınız için bir lower third animasyonu oluşturun. Soldan giren bir çizgi, içinde metin belirir. 5 saniyede tüm animasyon tamamlanır.`,
+    },
+    {
+      orderNo: 5,
+      title: 'YouTube İçerik Stratejisi: SEO, Thumbnail ve Analitik',
+      transcript: `Milyonlarca video yükleniyor her gün. Sizinkinin öne çıkması için teknik kalite yetmez. Bu derste YouTube'u bir platform olarak nasıl anlayacağımızı ve kanalınızı büyüteceğinizi öğreneceğiz.
+
+YouTube algoritmasını anlamak. YouTube'un amacı: izleyiciyi platformda tutmak. Algoritma bunu yapan videoları ödüllendirir. İzlenme süresi, tıklanma oranı (CTR), beğeni, yorum, paylaşım ve yeni abone. Bunlar ana sinyal.
+
+CTR (Click-Through Rate) tıklanma oranı. İzleyiciler thumbnail görür ve tıklar mı? Ortalama CTR yüzde 2-10 arası. Yüzde 6 ve üzeri iyi performans. CTR'yi artırmak: ilgi çekici thumbnail, merak uyandıran başlık.
+
+Thumbnail tasarım prensipleri. Büyük yüz ifadesi merak ve duygu yansıtır. Büyük okunabilir metin en fazla 3-5 kelime. Yüksek kontrast renk şeması dikkat çeker. Tutarlı stil kanal kimliği oluşturur. Canva veya Adobe Express ücretsiz thumbnail tasarım için yeterli.
+
+Başlık SEO için kritik. İzleyicilerin arama yaptığı kelimeleri kullanın. Google Trends ve YouTube'un arama önerileri keyword research için. Başlığa keyword başa ya da erken koyun. Merak açan başlıklar: "neden", "nasıl", sayılar. Clickbait değil, gerçekten içeriği yansıtan başlık.
+
+Açıklama (description) SEO altın madeni. İlk 150 karakter arama sonuçlarında görünür — en önemli kısım. Keyword'leri doğal şekilde kullanın. Zaman damgaları (0:00 Giriş, 2:30 Konu X) izleyiciyi bölüme atlar. Sosyal medya linkleri, kaynaklar, ürün linkleri.
+
+Tags etkinliği azaldı ama hâlâ yardımcı. Ana keyword, geniş kategori keywordları, branded tags (kanal adınız). 10-15 tag yeterli.
+
+Video yapısı izlenme süresini artırır. Hook ilk 30 saniye en kritik. Neden izlemeli? Ne öğrenecekler? Giriş müziği ve logonuzu ilk 30 saniye içine sıkıştırmayın — izleyici ayrılır. İçerik bölümleri aralarında geçiş montajları veya "preview" klipler izleyiciyi tutar. Son beş dakika izlenme süresi düşer — bu normal ama ending screen ile kanal gezisine devam ettirin.
+
+Upload zamanlaması. Hedef kitlenizin ne zaman aktif olduğunu analiz edin. YouTube Analytics → Audience → When your viewers are on YouTube. Sabah yayını o gün daha fazla view alır. Tutarlı yayın takvimi abone sadakati oluşturur.
+
+Analitik okumak. YouTube Studio → Analytics. Impressions (gösterim) kaç kişi thumbnail gördü. CTR tıklama oranı. Watch time toplam izlenme süresi. Average view duration ortalama izlenme süresi. Audience retention grafiği hangi anda izleyici kaybettiğinizi gösterir.
+
+Retention grafiğini düzenli inceleyin. Ani düşüş noktaları içeriğin zayıf anları. Bu anları gelecek videolarda iyileştirin. Yüzde 50 average retention iyi, yüzde 60 ve üzeri mükemmel kabul edilir.
+
+Topluluk kurma yorumları okuyun ve yanıtlayın. Özellikle ilk 24-48 saatte. Soru soranlara yanıt geri dönüş oranını artırır. Topluluk sekmesi anket, içerik preview ve duyurular için kullanın.`,
+    },
+    {
+      orderNo: 6,
+      title: 'Sosyal Medya Video Formatları: TikTok, Reels ve Shorts Prodüksiyon',
+      transcript: `Video içeriği artık sadece YouTube değil. TikTok, Instagram Reels ve YouTube Shorts kısa form video ekosistemi 2020'lerin en etkili içerik kanalı oldu. Bu derste her platformun nüanslarını öğreneceğiz.
+
+Kısa form videonun psikolojisi. Dikkat süresi kısalıyor değil — rekabet artıyor. İzleyici beklentisi ilk 1-2 saniyede karar verir. Swiping refleksi passif, dikkat çekmek aktif olmalı. Hook (kanca) kavramı burada doruk noktasına ulaşır.
+
+TikTok algoritması. "For You Page" en güçlü keşif mekanizması. Kişisel network gerekmeden viral olabilirsiniz. Algoritma sinyalleri: video tamamlanma oranı, yeniden izlenme, paylaşma, yorum. Trend ses ve hashtag kullanımı keşfedilebilirliği artırır.
+
+TikTok çekim teknikleri. Dikey format, 9:16 en iyi görünüm. Birinci saniyede ilgi çekici açılış. Jump cut hızlı tempo. On-screen metin izlemeyi kolaylaştırır — sessize alarak da izlenebilir. Trend ses üzerinden orijinal içerik. 15-30 saniyelik kısa form en yüksek tamamlanma oranı verdi. 60 saniye de iyi. 3 dakika hedef kitleye bağlı.
+
+Trend'leri takip etmek. TikTok Discover sayfası aktif trend'ler. Erkenden trendin farkına varmak avantaj. Trend formatı taklit etmek ama özgün içerikle doldurmak. Sesleri kullanmak algoritmada o sese bağlı videoları tetikler.
+
+Instagram Reels TikTok'un Instagram versiyonu. Mevcut takipçilerinize ulaşır ve yeni keşfedilebilirlik. 30 saniyeye kadar optimal. Hashtag stratejisi Reels'ta hâlâ etkili. Cover frame dikkat çekici bir kare seçin. Reels, Stories'den daha uzun ömürlüdür.
+
+YouTube Shorts algoritma desteği güçlü. Bir kanalı büyütmenin hızlı yolu Shorts. Long-form videodan highlight kesmek işe yarıyor. 60 saniye max. Altyazı açılabilir — erişilebilirlik ve keşfedilebilirlik için ekleyin.
+
+Dikey video prodüksiyon pratikleri. Kamera telefon dikey çekim. Çift kamera kurulumu: hem ön hem arka kamera. Tripod ve gimbal dikey format için ayarlayın. Çerçeveleme: yüz üst üçte bir kısımda, alt kısım metin ve grafik için.
+
+CapCut kısa form video için en popüler mobil editor. Otomatik altyazı, efekt şablonları ve trend geçişler. Ücretsiz ve kullanımı kolay. Profesyonel içerikler için premiere mobil versiyonu veya LumaFusion da seçenek.
+
+Viral formüller. Problem-çözüm formatı. Şaşırtan bilgi. Before-after dönüşüm. POV anlatı. Hız time-lapse. Bu formatlar tekrar eden yüksek performans verir çünkü izleyici beyni bu yapıyı tanır ve izlemeye devam eder.
+
+Cross-posting aynı içeriği farklı platformlara paylaşmak. Dikkat: TikTok watermark'ı (filigranı) olan video Instagram Reels'da suppress edilir. Watermark'sız export yapın ve her platforma ayrı yükleyin.`,
+    },
+    {
+      orderNo: 7,
+      title: 'Marka ve Kurumsal Video Prodüksiyon: Brief, Storyboard ve Teslimat',
+      transcript: `Freelance veya ajans dünyasında video prodüksiyon, bireysel içerikten farklı bir süreç izler. Müşteri yönetimi, brief alma ve profesyonel teslimat bu dersin konusu.
+
+Müşteri brief'i almak projenin en kritik adımı. Yanlış anlaşılmış brief yeniden çekime ve zaman kaybına yol açar. Sormanız gereken sorular: Videonun amacı nedir? Kim izleyecek? Nerede yayınlanacak? Süre kısıtı var mı? Ton nedir — ciddi, eğlenceli, heyecan verici? Referans video var mı? Teslimat tarihi? Bütçe?
+
+Creative brief belgesi. Aldığınız bilgileri yazılı olarak müşteriye onaylatın. Bu sonradan "ben bunu istemedim" tartışmalarını önler. Proje adı, hedef kitle, mesaj, ton, teknik gereksinimler, onay tarihleri.
+
+Storyboard videonun görsel planı. Her sahneyi kare kare çizin. Profesyonel storyboard sanatçı gerekmez — çubuk figürler yeterli. Müşteriye çekim öncesi onaylattırın. Bu, çekimde "aah, bunu düşünmemiştim" sürprizlerini azaltır. Canva'da veya basit bir çizim uygulamasında yapabilirsiniz.
+
+Shot list çekim günü planı. Her sahne için: sahne numarası, konum, kamera açısı, lens, ışık notu, çekim süresi. Shot list olmadan çekim alanında zaman kaybı, kaçırılan sahneler riski.
+
+Çekim günü yönetimi. Call time herkesin ne zaman geleceği. Location hazır ve izinler alınmış. Ekipman checklist: kamera pil dolu, hafıza kartı boş, mikrofon test edildi, ışık kurulu. Her sahneyi en az iki take çekin — safety take her zaman değerlidir.
+
+B-roll önemini abartmayın. Tek açıdan uzun süre konuşan birinin görüntüsü izlenmez. B-roll'lar anlatıyı zenginleştirir. Ürün detayı, mekan, kalabalık, eller, yüz ifadesi, çevre. B-roll için ayrı zaman planlayın.
+
+Revizyon süreci müşteriyle önceden netleştirin. "İki revizyon hakkı" standarttır. Revizyon sayısını kontrat ile sınırlayın yoksa sonsuz döngüye girebilirsiniz. Her revizyonu yazılı olarak alın.
+
+Dosya teslimatı. Müşteri genellikle hangi format istediğini bilmez. Sorularınız: Web yayını için H.264 MP4 genellikle standart. TV yayını için daha yüksek bitrate, belki ProRes. Sosyal medya için her platform için ayrı format. Orijinal proje dosyalarını da isteyebilirler — bu ayrı ücretlendirilmeli.
+
+Fiyatlandırma bir freelancer'ın en zorlandığı konu. Saatlik, günlük veya proje bazlı. Türkiye'de giriş seviyesi günlük rate 1500-3000 TL. Deneyim ve ekipmanla bu hızla artar. Değer fiyatlandırması nedir? Müşterinin bu videodan ne kazanacağı. Ürün lansmanı videosu milyonlarca TL satışı etkileyebilir — günlük rate değil, değer bazlı fiyat.
+
+Portföy oluşturma. Ücretli iş yapmadan önce portföy gerekiyor ama portföy olmadan ücretli iş yok. Çözüm: kendi projelerinizi yapın, kar amacı gütmeyen kuruluşlara ücretsiz veya sembolik ücretle yapın, kısa film veya belgesel çekin. Vimeo profesyonel portföy için standarttır.`,
+    },
+    {
+      orderNo: 8,
+      title: 'Renk Bilimi ve Sinematik Grading: DaVinci Resolve ile Profesyonel Renk',
+      transcript: `Renk, görsel hikâyeciliğin en güçlü araçlarından biri. Bu derste renk teorisi ve DaVinci Resolve ile profesyonel color grading öğreneceğiz.
+
+Renk neden bu kadar önemli? Renk duygusal tepkiyi doğrudan etkiler. Soğuk mavi tonlar gerilim ve yalnızlık. Sıcak sarı-turuncu tonlar güven ve mutluluk. Desaturated yani renksizleştirilmiş tonlar gerçekçilik ve ağırlık. Yüksek satürasyon enerji ve eğlence. Hollywood'un renk dili bilinçli bir seçimdir.
+
+Color grading workflow iki aşamadan oluşur. Color correction: teknik düzeltme. Görüntünün doğru renkleri yansıtması. White balance, exposure, gölge ve yüksek ışık dengesi. Color grading: yaratıcı stil. İstenen duygusal tonu yaratmak için renkleri bilinçli manipüle etmek.
+
+DaVinci Resolve neden tercih edilmeli? Ücretsiz sürümü Hollywood standartlarında araçlar sunar. Renk bilimi açısından Premiere ve Final Cut'ın önünde. Colorist iş ilanlarının büyük çoğunluğu Resolve bilgisi ister.
+
+Renk bileşenleri: Waveform vectorscope ve parade monitörler rengi görsel olarak gösterir. Waveform luminance (parlaklık) seviyelerini gösterir. Vectorscope renk satürasyonu ve tonunu gösterir. Skin tone çizgisi vektörskop'ta cilt tonlarının doğru yerleşimi için kılavuz.
+
+Node tabanlı grading Resolve'nin güçlü yanı. Her düzeltme için ayrı node. Serial nodes sıralı işlem. Parallel nodes farklı ayarları karıştırma. Layer nodes maskeleme ve seçici düzeltme.
+
+Primaries correction temel kadran kontrolü. Lift gölgeler (siyah), Gamma orta tonlar, Gain yüksek ışıklar. Offset tüm aralığı eşit olarak etkiler. Bu dört kontrol color grading'in temelidir.
+
+Log footage ve LUT'lar. Modern kameralar log format çekerek daha fazla dinamik aralık yakalar. S-Log Sony, Log-C Arri, C-Log Canon formatları flat ve renksiz görünür. Creative LUT uygulamadan önce base LUT ile log'u standart renk aralığına dönüştürün.
+
+Power Windows ve maskeleme. Bir karakterin yüzünü ayrı renklendirmek için Power Window. Arka planı farklı tonlamak için qualifier. HSL qualifier belirli rengi seçerek o rengi değiştirmenizi sağlar. Mavi gökyüzünü daha derin yapmak, çimleri daha yeşil göstermek.
+
+Sinematik tonlar pratikte. Orange and teal look: ciltleri turuncu ve sıcak, arka planı soğuk ve mavimsi. Muted desaturated look: düşük satürasyon, hafif fade. High contrast dramatic: siyahlar gerçekten siyah, yüksek ışıklar keskin. Pastel vintage: düşük kontrast, fade siyahlar, hafif renk cast.
+
+Export ayarları. Delivery sayfasında timeline export. Premiere render formatlarına benzer. YouTube için H.264 veya H.265 4K, yüksek bit rate. Teslimat için ProRes 422 veya DNxHR.
+
+Bu ders sonunda DaVinci Resolve indirin ve bir test klibini color grade edin. Önce düz renk correction, ardından tercih ettiğiniz sinematik stili yaratın.`,
+    },
+    {
+      orderNo: 9,
+      title: 'Belgesel ve Röportaj Çekimi: Hikâye Anlatımı ve Sahne Yönetimi',
+      transcript: `Belgesel ve röportaj formatı gerçekliği sanatsal biçimde aktarır. Bu derste gerçek hikâyeleri çekmenin hem teknik hem de insani boyutlarını öğreneceğiz.
+
+Belgesel türleri. Gözlemci tür en saf — film ekibi sadece izler, müdahale etmez. Partizan tür ekip hikâyenin bir parçası olur, Michael Moore tarzı. Estetik tür görüntünün kendisi sanatsal ifade aracı. Karma yapı çoğu modern belgesel bunları birleştirir.
+
+Röportaj kurulumu. Kamera kurulumu: konu yüzünün biraz sola veya sağa bakması. Kamera üçte bir boşluk bırakarak kurun. Look room yani bakış boşluğu. İki kamera kurulumu daha zengin kurgu seçeneği sunar. B-cam omuz üstü (over-the-shoulder) açısı veya yakın plan.
+
+Işıklandırma röportaj için. Pencere ışığı en doğal. İçeride üç nokta ışıklandırma. Soft box veya LED panel. Arka plan odaktan dışarıda kalsın — bokeh derinlik yaratır.
+
+Ses röportaj için kritik. Lavalier en temiz ses verir, kırışıklık gürültüsüne dikkat. Shotgun boom mikrofon daha doğal ama uzak ses riski. İkisini birlikte kaydedin — mix'te seçin. Arka gürültü AC, trafik, buzdolabı — mümkünse kapatın.
+
+Röportaj sorma sanatı. Açık uçlu sorular tercih edin. "Evet/Hayır" cevabı olan sorular kaçının. Tekrarlama: anlatıcının sorunuzu cevabına dahil etmesini isteyin ("Benim için ne ifade ediyor diye sordunuz, bunun benim için anlamı şu..."). Sessizliğe katlanın — konuşmacı doldurmak için daha derin yanıt verebilir. Not almak yerine göz teması kurun.
+
+B-roll belgesel için can simidi. Anlattıkları yerleri, nesneleri, aktiviteleri çekin. Ekstra hands-working detay çekimi. Genel plan establisher shot hikâyeye bağlam verir. Röportajdan sonra konuşmacıyı aktivite yaparken çekin.
+
+Verité çekimi sahne farkındalığı olmadan gerçek anları yakalamak. Küçük kamera avantaj sağlar — insanlar farkında olsalar da davranışları daha doğal. Güven oluşturmak için çekim öncesinde uzun zaman geçirin.
+
+Etik boyutlar. Onay: çekilenlerin rızası alınmış mı? Hassas konular özel dikkat gerektirir. Bağlam: alıntı montaj yoluyla çarpıtılmaz olmalı. Zor kararlar: bazı çekimleri kullanmamak dürüstlüğün gereği olabilir.
+
+Post-production interview editing. Cevapların en güçlü kısımlarını seçin. Uhm ve fillerları kesin ama doğal ses ritmini koruyun. B-roll ile cover yapın. Ses akar hale getirmek kritik. Röportaj kurgusu "fısıldayan kurgu" — izleyici editi fark etmemeli.
+
+Müzik belgesel atmosferini belirler. Diegetik ses sahne içindeki sesler. Non-diegetik ses dışarıdan eklenen müzik. Denge önemli — müzik anlatının önüne geçmemeli.`,
+    },
+    {
+      orderNo: 10,
+      title: 'İçerik Üretici Olarak Kariyer: Marka Anlaşmaları, Ajans ve Freelance Büyüme',
+      transcript: `Son dersimizde video prodüksiyon kariyerinizi inşa etmenin pratik yollarını inceliyoruz. Teknik beceri yeterli değil — bunun bir işe dönüşmesi için strateji gerekiyor.
+
+İçerik üretici ekonomisi. YouTube monetizasyon için 1000 abone ve 4000 saat izlenme. Bu eşiği geçtikten sonra reklam geliri başlar. Ortalama RPM (1000 izlenme başına gelir) Türkiye'de 1-3 dolar civarı düşük, ABD hedef kitle için 5-20 dolar. YouTube tek gelir kaynağı olmamalı.
+
+Gelir çeşitlendirmesi. Sponsorluk ve marka anlaşmaları en büyük gelir. Affiliate marketing ürün linki komisyonu. Kendi ürün veya kurs satışı. Üyelik ve Patreon destekçi geliri. Freelance hizmet video prodüksiyon işi. Live yayın süper chat. Bu altı koldan birini yapan içerik üreticisi var, hepsini yapan az ama en istikrarlı olanlar.
+
+Marka anlaşmaları nasıl bulunur? Marka size gelecekse: niş ve abone sayısı önemli. Organik olmayan sponsorluklar izleyiciyi kaybettirir. Siz markaya gidecekseniz: medya kiti hazırlayın — kanal istatistikleri, hedef kitle demografisi, geçmiş marka işbirlikleri. YouTube Analytics'ten export edin.
+
+Medya kiti içeriği. Kanal istatistikleri: abone sayısı, ortalama izlenme, engagement rate. Hedef kitle: yaş, cinsiyet, coğrafya. İçerik kategorisi ve tone. Paket seçenekleri ve fiyatlar. Geçmiş işbirliği örnekleri.
+
+Fiyatlandırma. 10K abone: 1000-3000 TL dedicated sponsorluk. 100K: 5000-15000 TL. Bu rakamlar kanal niş, engagement rate ve marka bütçesine göre çok değişir. Tech ve finans markası sağlık veya gıda markasından daha yüksek ödeme yapabilir.
+
+Ajans yolu. Prodüksiyon ajansı kurumsal video, reklam filmi, event çekimi. Junior asistan — orta seviye prodüksiyon koordinatörü — kıdemli prodüktör — yapımcı kariyer çizgisi. Ajans deneyimi teknik ve müşteri yönetimi becerisini paralel geliştirir.
+
+Freelance büyüme stratejisi. Bir niş seçin. Genel "videographer" yerine "ürün videoları için e-ticaret video uzmanı" veya "startup tanıtım filmi prodüksiyonu" gibi spesifik. Uzmanlaşma daha yüksek fiyat komuta eder.
+
+Referral network kritik. İlk işlerinizin büyük çoğunluğu referansla gelir. Her müşteriyle ilişkiyi mükemmel yönetin. LinkedIn profili portfolyo ve testimonials için. Türkiye'de özellikle LinkedIn prodüksiyon iş fırsatları için güçlü.
+
+Sürekli öğrenme. Video endüstrisi hızla değişiyor. AI araçları artık video editing otomatikleştiriyor — otomatik altyazı, sahne seçimi, renk correction. Bu araçlar sizi gereksiz kılmaz, verimliliğinizi artırır. Ama erken adapte olanlar avantaj kazanır.
+
+Programın sonuna geldik. Kamera tutuşundan kurguya, ses tasarımından renk grading'e, platformlardan kariyer stratejisine bir içerik üreticisinin ihtiyacı olan tüm temel kavramları işledik. Artık sahaya çıkma zamanı. İlk videonuz mükemmel olmak zorunda değil — sadece var olması yeterli. Pratik yaparak gelişiyor bu alan.
+
+Başarılar dilerim.`,
+    },
+  ]
+
+  for (const lesson of videoLessons) {
+    await prisma.lesson.upsert({
+      where: { courseId_orderNo: { courseId: videoCourse.id, orderNo: lesson.orderNo } },
+      update: { title: lesson.title, transcript: lesson.transcript },
+      create: { courseId: videoCourse.id, title: lesson.title, videoUrl: 'https://player.vimeo.com/video/76979871', orderNo: lesson.orderNo, transcript: lesson.transcript },
+    })
+  }
+
   // ─── BİLDİRİMLER ─────────────────────────────────────────────────────────
 
   const notifExists = await prisma.notification.findFirst({ where: { userId: student.id } })
@@ -3012,6 +4614,11 @@ GitHub'da public repo: Jupyter notebook (temiz, açıklamalı), README (problem,
   console.log(`  CLOUD      → ${cloudCourse.title}      (${cloudLessons.length} ders)`)
   console.log(`  BLOCKCHAIN → ${blockchainCourse.title}  (${blockchainLessons.length} ders)`)
   console.log(`  DATA       → ${dataCourse.title}        (${dataLessons.length} ders)`)
+  console.log(`  DESIGN     → ${designCourse.title}        (${designLessons.length} ders)`)
+  console.log(`  BUSINESS   → ${businessCourse.title}  (${businessLessons.length} ders)`)
+  console.log(`  GAME       → ${gameCourse.title}    (${gameLessons.length} ders)`)
+  console.log(`  MUSIC      → ${musicCourse.title}  (${musicLessons.length} ders)`)
+  console.log(`  VIDEO      → ${videoCourse.title}  (${videoLessons.length} ders)`)
   console.log('\nCANLI OTURUMLAR: 3 adet (önümüzdeki 5 gün içinde)')
   console.log('ROZETLER: 5 adet tanımlandı')
   console.log('DUYURULAR: 3 adet')

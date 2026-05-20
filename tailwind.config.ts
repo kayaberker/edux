@@ -96,12 +96,12 @@ const config: Config = {
         'success-text': '#40efb7',
       },
       fontFamily: {
-        sans:     ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
-        body:     ['Manrope', 'system-ui', 'sans-serif'],
-        display:  ['Syne', 'system-ui', 'sans-serif'],
-        headline: ['Syne', 'system-ui', 'sans-serif'],
-        mono:     ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
-        label:    ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+        sans:     ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+        body:     ['Poppins', 'system-ui', 'sans-serif'],
+        display:  ['Poppins', 'system-ui', 'sans-serif'],
+        headline: ['Poppins', 'system-ui', 'sans-serif'],
+        mono:     ['Poppins', 'system-ui', 'sans-serif'],
+        label:    ['Poppins', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         card:  '0.75rem',
