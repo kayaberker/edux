@@ -45,10 +45,18 @@ COPY --from=builder /app/prisma                     ./prisma
 RUN mkdir -p storage/uploads storage/logs && \
     chown -R nextjs:nodejs storage
 
+# Entrypoint: migrate then start
+COPY --chown=nextjs:nodejs scripts/entrypoint.sh ./entrypoint.sh
+RUN chmod +x ./entrypoint.sh
+
+# Prisma CLI for migrate deploy at runtime
+COPY --from=builder /app/node_modules/.bin/prisma         ./node_modules/.bin/prisma
+COPY --from=builder /app/node_modules/prisma              ./node_modules/prisma
+
 USER nextjs
 
 EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
-CMD ["node", "server.js"]
+ENTRYPOINT ["./entrypoint.sh"]
